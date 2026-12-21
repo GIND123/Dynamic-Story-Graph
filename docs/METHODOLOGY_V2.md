@@ -271,7 +271,7 @@ Caveat to state in the paper: the ladder covered six models
 and **not** Qwen2.5-3B, the generator. The ~7.3K figure is a nearby proxy, not a
 measurement of our generator. E2 should ladder the generator itself first.
 
-### 3.1 E2 on the laptop (fixed 2026-12-21, before any of its chapters existed)
+### 3.1 E2 on the laptop (fixed 2026-12-21, after the run started, before any chapter was saved or scored)
 
 **The premise above does not hold for this baseline.** `full-context` is not the
 raw transcript: `_truncate_head_and_tail` (`dsg/generate/conditions.py`) caps it
