@@ -14,7 +14,7 @@ character `s`, a system may condition on `text[0:s]` and on state derived from
 `text[0:s]`, and on nothing else. It is enforced in code, on every item, and
 raises rather than warns.
 
-515 tests pass, 2 skipped, 34 expected failures (strict: the published v1 detector's
+520 tests pass, 2 skipped, 34 expected failures (strict: the published v1 detector's
 known defects). No LLM judge appears in any primary metric. No paid
 API is used anywhere in the pipeline. Every number below is generated from a
 committed artifact by the command printed beside it.
@@ -536,7 +536,7 @@ follow the evidence.
 
 ```bash
 python -m dsg doctor                      # environment check
-python -m pytest tests/ -q                # 515 passed, 2 skipped, 34 expected failures
+python -m pytest tests/ -q                # 520 passed, 2 skipped, 34 expected failures
 python -m dsg.eval.causal_audit --report tag-position   # §1
 python -m dsg report                      # regenerates every table from results.json
 ```
@@ -612,7 +612,9 @@ audited and replaced (§4.1).
    pairs are left out).
 2. **The canon-seeded engine at scale.** `python -m dsg.generate.local` runs a
    ladder on an 8 GB laptop GPU through Ollama. The 8-story pilot of the
-   `canon-*` arms is too small to settle anything. The test that settles it is
+   `canon-*` arms is too small to settle anything; its comparisons, family and
+   test (an exact sign-flip test, Holm over six) were fixed in `dsg/eval/pilot.py`
+   and committed while it ran. The test that settles it is
    the 30-story run at lengths where the full transcript no longer fits (E2,
    [`docs/METHODOLOGY_V2.md`](docs/METHODOLOGY_V2.md) §3).
 3. **Citation verification** for the 2026 preprints the positioning rests on
