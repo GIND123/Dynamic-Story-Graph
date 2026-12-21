@@ -419,7 +419,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(json.dumps(result, indent=2))
+        args.out.write_text(json.dumps(result, indent=2), encoding="utf-8")
         print(f"\nwrote {args.out}")
     else:
         json.dump(result, sys.stdout, indent=2)

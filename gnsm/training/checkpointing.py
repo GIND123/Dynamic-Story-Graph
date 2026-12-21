@@ -228,7 +228,7 @@ def _read_pointer(
 
     try:
         path = hf_hub_download(repo_id=hf_repo_id, filename=pointer_filename, token=token)
-        return dict(json.loads(Path(path).read_text()))
+        return dict(json.loads(Path(path).read_text(encoding="utf-8")))
     except _not_found_errors():
         pass
 
@@ -237,7 +237,7 @@ def _read_pointer(
         path = hf_hub_download(repo_id=hf_repo_id, filename=legacy_filename, token=token)
     except _not_found_errors():
         return None
-    pointer = dict(json.loads(Path(path).read_text()))
+    pointer = dict(json.loads(Path(path).read_text(encoding="utf-8")))
     return pointer if pointer.get("run_id") == run_id else None
 
 
@@ -308,7 +308,7 @@ def read_heartbeat(hf_repo_id: str, run_id: str, token: str | None = None) -> di
         )
     except _not_found_errors():
         return None
-    return json.loads(Path(path).read_text())
+    return json.loads(Path(path).read_text(encoding="utf-8"))
 
 
 CheckpointCallback = Callable[[int, float, dict[str, Any], dict[str, Any]], None]

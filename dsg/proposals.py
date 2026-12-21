@@ -489,14 +489,14 @@ def extract_book(
 def save_proposals(path: Path, proposals: Iterable[WindowProposal], meta: dict) -> None:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w") as fh:
+    with path.open("w", encoding="utf-8") as fh:
         fh.write(json.dumps({"meta": meta}) + "\n")
         for p in proposals:
             fh.write(json.dumps(p.to_json()) + "\n")
 
 
 def load_proposals(path: Path) -> tuple[dict, list[WindowProposal]]:
-    lines = Path(path).read_text().splitlines()
+    lines = Path(path).read_text(encoding="utf-8").splitlines()
     meta = json.loads(lines[0]).get("meta", {})
     return meta, [
         WindowProposal.from_json(json.loads(row)) for row in lines[1:] if row.strip()

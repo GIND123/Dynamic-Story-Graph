@@ -47,7 +47,7 @@ def resolve(name_or_path: str | Path, manifest_path: Path = MANIFEST,
     path = Path(name_or_path)
     if path.exists():
         return path
-    manifest = json.loads(Path(manifest_path).read_text())
+    manifest = json.loads(Path(manifest_path).read_text(encoding="utf-8"))
     entry = next((e for e in manifest["files"] if e["name"] == str(name_or_path)), None)
     if entry is None:
         raise ArtifactError(f"{name_or_path} is neither a file nor in {manifest_path}")

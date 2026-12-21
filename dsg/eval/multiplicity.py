@@ -72,7 +72,7 @@ def _interval(means: np.ndarray, alpha: float) -> tuple[float, float]:
 def collect(generation_dir: Path) -> list[dict]:
     rows = []
     for run in RUNS:
-        payload = json.loads((generation_dir / f"{run}.json").read_text())
+        payload = json.loads((generation_dir / f"{run}.json").read_text(encoding="utf-8"))
         by = defaultdict(dict)
         for s in score_runs(payload):
             by[s.condition][s.story_id] = s.as_dict()
@@ -138,7 +138,7 @@ def main(argv: list[str] | None = None) -> int:
     }
     path = Path(args.out)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(out, indent=2) + "\n")
+    path.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     vr = families["violation_rate"]
     print(f"violation_rate family size {vr['family_size']}")
     for r in vr["comparisons"]:

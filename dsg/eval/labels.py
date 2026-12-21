@@ -124,7 +124,8 @@ def split(sheet_dir: Path, n: int, seed: int = SEED) -> dict:
         "assignment": assignment,
         "content_sha256": {i: _content_hash(by_id[i], set(schema)) for i in by_id},
     }
-    (sheet_dir / "annotators" / "assignment.json").write_text(json.dumps(plan, indent=2) + "\n")
+    (sheet_dir / "annotators" / "assignment.json").write_text(
+        json.dumps(plan, indent=2) + "\n", encoding="utf-8")
     return plan
 
 
@@ -138,7 +139,7 @@ def _canonical(value: str, allowed: tuple[str, ...]) -> str | None:
 
 def check(sheet_dir: Path, partial: bool = False) -> tuple[list[str], dict[str, list[dict]]]:
     """Every problem found, and the cleaned rows per annotator."""
-    plan = json.loads((sheet_dir / "annotators" / "assignment.json").read_text())
+    plan = json.loads((sheet_dir / "annotators" / "assignment.json").read_text(encoding="utf-8"))
     _, blind = _read(sheet_dir / plan["sheet"])
     blind_by_id = {r["item_id"]: r for r in blind}
     schema = SCHEMAS[schema_of(list(blind[0]))]
@@ -209,7 +210,7 @@ def merge(sheet_dir: Path) -> Path:
     problems, cleaned = check(sheet_dir)
     if problems:
         raise SystemExit("refusing to merge:\n  " + "\n  ".join(problems))
-    plan = json.loads((sheet_dir / "annotators" / "assignment.json").read_text())
+    plan = json.loads((sheet_dir / "annotators" / "assignment.json").read_text(encoding="utf-8"))
     columns, blind = _read(sheet_dir / plan["sheet"])
     schema = SCHEMAS[schema_of(columns)]
     decisions = decision_columns(schema)

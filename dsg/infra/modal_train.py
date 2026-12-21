@@ -138,7 +138,8 @@ def train(
     dataset_repo = dataset_repo or DATASET_REPO
     hub_repo = f"{MODEL_REPO}-{run_id.split('-')[-1]}"
     path = hf_hub_download(dataset_repo, "train.jsonl", repo_type="dataset")
-    rows = [json.loads(line) for line in Path(path).read_text().splitlines() if line.strip()]
+    lines = Path(path).read_text(encoding="utf-8").splitlines()
+    rows = [json.loads(line) for line in lines if line.strip()]
     print(f"[train] {len(rows)} rows from {dataset_repo}", flush=True)
 
     # Split by book so no novel appears on both sides.
@@ -207,7 +208,7 @@ def train(
                 "global_step": state.global_step,
                 "epoch": state.epoch,
                 "log_history": state.log_history[-20:],
-            }, indent=2))
+            }, indent=2), encoding="utf-8")
             results.commit()
             print(f"[train] checkpoint at step {state.global_step}", flush=True)
             if push:
@@ -246,7 +247,7 @@ def train(
     peft_model.save_pretrained(str(out_dir))
     tokenizer.save_pretrained(str(out_dir))
     history = [h for h in trainer.state.log_history if "loss" in h or "eval_loss" in h]
-    (out_dir / "history.json").write_text(json.dumps(history, indent=2))
+    (out_dir / "history.json").write_text(json.dumps(history, indent=2), encoding="utf-8")
     meta = {
         "model": model_id, "run_id": run_id, "rows": len(rows),
         "train_examples": len(train_ds), "val_examples": len(val_ds),
@@ -256,7 +257,7 @@ def train(
         "seconds": round(elapsed, 1),
         "held_out_books": sorted(held_out),
     }
-    (out_dir / "meta.json").write_text(json.dumps(meta, indent=2))
+    (out_dir / "meta.json").write_text(json.dumps(meta, indent=2), encoding="utf-8")
     results.commit()
     print(f"[train] val loss {meta['val_loss_before']} -> {meta['val_loss_after']} "
           f"in {elapsed / 60:.1f} min", flush=True)

@@ -460,7 +460,7 @@ def _prose_section(payload: dict, comparisons: dict) -> str:
 
 
 def build_report(generation_json: Path, out_dir: Path) -> Path:
-    payload = json.loads(Path(generation_json).read_text())
+    payload = json.loads(Path(generation_json).read_text(encoding="utf-8"))
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     figs = out_dir / "figures"
@@ -499,8 +499,8 @@ def build_report(generation_json: Path, out_dir: Path) -> Path:
     ]
     templates = compare_templates(scores)
     if templates:
-        (out_dir / "prose.json").write_text(json.dumps(templates, indent=2))
+        (out_dir / "prose.json").write_text(json.dumps(templates, indent=2), encoding="utf-8")
         body += [_prose_section(payload, templates), ""]
     path = out_dir / "generation.md"
-    path.write_text("\n".join(body))
+    path.write_text("\n".join(body), encoding="utf-8")
     return path

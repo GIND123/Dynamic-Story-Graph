@@ -105,9 +105,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out", type=Path, default=Path("audit/e1/published_itemset.json"))
     args = p.parse_args(argv)
     args.raw, args.scored = resolve(args.raw), resolve(args.scored)
-    raw = json.loads(args.raw.read_text())
+    raw = json.loads(args.raw.read_text(encoding="utf-8"))
     result = rescore(raw, args.pdnc, args.condition)
-    scored = json.loads(args.scored.read_text())["per_novel"]
+    scored = json.loads(args.scored.read_text(encoding="utf-8"))["per_novel"]
     reported = sum(v[args.condition]["accuracy"] for v in scored.values()) / len(scored)
     assert abs(reported - result["all"]["macro"]["accuracy"]) < 1e-9, "does not reproduce"
     out = {"provenance": provenance("dsg.eval.e1_itemset", argv, {}, [args.raw, args.scored]),
@@ -115,7 +115,7 @@ def main(argv: list[str] | None = None) -> int:
            "second_release_excluded": sorted(SECOND_RELEASE),
            "reproduces_reported_macro": reported, **result}
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(out, indent=2) + "\n")
+    args.out.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     for name in ("all", "published"):
         r = result[name]
         print(name, r["novels"], "novels", r["quotes"], "quotes | macro",

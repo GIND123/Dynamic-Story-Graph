@@ -268,7 +268,7 @@ def adapter_experiment(
     )
     out_path = Path("/tmp/experiment") / "summary.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(summary, indent=2))
+    out_path.write_text(json.dumps(summary, indent=2), encoding="utf-8")
     manager.push_artifact(out_path, f"experiments/{run_id}/summary.json")
     return summary
 

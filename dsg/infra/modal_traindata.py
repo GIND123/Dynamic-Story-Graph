@@ -144,7 +144,7 @@ def build(
     cache: dict[str, str] = {}
     start_step = 0
     if ckpt_path.exists():
-        saved = json.loads(ckpt_path.read_text())
+        saved = json.loads(ckpt_path.read_text(encoding="utf-8"))
         rows = saved.get("rows", [])
         cache = saved.get("extractions", {})
         start_step = int(saved.get("completed_steps", 0))
@@ -160,7 +160,7 @@ def build(
         ckpt_path.write_text(json.dumps({
             "rows": rows, "extractions": cache, "completed_steps": completed,
             "run_id": run_id, "model": model_id,
-        }))
+        }), encoding="utf-8")
         results.commit()
 
     t0 = time.time()
@@ -216,7 +216,7 @@ def build(
         "books": [p["book"].to_json() for p in plans],
     }
     out = Path("/results") / f"{run_id}.json"
-    out.write_text(json.dumps({"meta": meta, "rows": rows}))
+    out.write_text(json.dumps({"meta": meta, "rows": rows}), encoding="utf-8")
     results.commit()
     print(f"[data] done: {len(rows)} rows from {len(plans)} novels in "
           f"{elapsed / 60:.1f} min", flush=True)

@@ -25,7 +25,10 @@ class GitSync:
     def __init__(self, root: Path, paths: list[Path], me: str, branch: str = "main",
                  remote: str = "origin", enabled: bool = True):
         self.root, self.me, self.branch, self.remote = Path(root), me, branch, remote
-        self.paths = [str(Path(p).relative_to(self.root)) for p in paths]
+        # Posix form: git reports paths with forward slashes on every platform,
+        # so a Windows-style relative path would never match and _only_ours
+        # would mistake the annotator's own file for someone else's work.
+        self.paths = [Path(p).relative_to(self.root).as_posix() for p in paths]
         self.enabled = enabled
         self.lock = threading.RLock()     # held by saves too, so git never sees half a file
         self.dirty = False

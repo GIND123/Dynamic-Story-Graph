@@ -275,11 +275,11 @@ class Source:
     def __init__(self, path_of, trend_lexicon: str):
         self.path_of, self.trend_lexicon = path_of, trend_lexicon
         self._cache: dict[str, dict] = {}
-        self._trend = json.loads(Path(TREND).read_text())
+        self._trend = json.loads(Path(TREND).read_text(encoding="utf-8"))
 
     def run(self, name: str) -> dict:
         if name not in self._cache:
-            self._cache[name] = json.loads(Path(self.path_of(name)).read_text())
+            self._cache[name] = json.loads(Path(self.path_of(name)).read_text(encoding="utf-8"))
         return self._cache[name]
 
     def _excl(self, run: str, label: str) -> dict:
@@ -388,7 +388,7 @@ def write_manifest(local: Path, revision: str | None) -> dict:
                 "files": [{"name": f"{r}/results.json", "hub_path": f"{HUB_DIR}/{r}/results.json",
                            "bytes": (local / r / "results.json").stat().st_size,
                            "sha256": _sha256(local / r / "results.json")} for r in RUNS]}
-    MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n")
+    MANIFEST.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest
 
 
@@ -435,8 +435,9 @@ def main(argv: list[str] | None = None) -> int:
                                for r in RUNS},
            "manifest": str(MANIFEST), "rows": rows}
     Path(args.out).parent.mkdir(parents=True, exist_ok=True)
-    Path(args.out).write_text(json.dumps(out, indent=2, ensure_ascii=False) + "\n")
-    Path(args.out).with_suffix(".md").write_text(table(rows) + "\n")
+    Path(args.out).write_text(
+        json.dumps(out, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    Path(args.out).with_suffix(".md").write_text(table(rows) + "\n", encoding="utf-8")
     print(table(rows))
     return 0
 

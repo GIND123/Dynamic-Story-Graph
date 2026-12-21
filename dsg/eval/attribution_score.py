@@ -62,12 +62,12 @@ def main(argv: list[str] | None = None) -> int:
 
     named = not Path(args.raw).exists()
     raw_path = resolve(args.raw)
-    blob = json.loads(raw_path.read_text())
+    blob = json.loads(raw_path.read_text(encoding="utf-8"))
     scored = score_raw(blob)
     stem = Path(args.raw).name.replace("-raw", "")
     dest = args.out or (Path("artifacts/e1") / stem if named else raw_path.with_name(stem))
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(json.dumps(scored, indent=2))
+    dest.write_text(json.dumps(scored, indent=2), encoding="utf-8")
 
     for novel in sorted(scored["per_novel"]):
         for cond, s in sorted(scored["per_novel"][novel].items()):

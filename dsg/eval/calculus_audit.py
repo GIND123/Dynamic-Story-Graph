@@ -365,7 +365,7 @@ def export(out_dir: Path, seed: int = SEED, argv: list[str] | None = None) -> di
         ev, c = replay(corpus, Path(run_dir))
         events += ev
         census[corpus] = c
-    with (out_dir / "events.jsonl").open("w") as fh:
+    with (out_dir / "events.jsonl").open("w", encoding="utf-8") as fh:
         for e in events:
             fh.write(json.dumps(e) + "\n")
     rows, design = sample(events, seed)
@@ -377,7 +377,7 @@ def export(out_dir: Path, seed: int = SEED, argv: list[str] | None = None) -> di
         "provenance": provenance("dsg.eval.calculus_audit", argv, {"sample": seed}, inputs),
         "runs": RUNS, "policy": "dsg-full", "census": census, **design,
     }
-    (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest
 
 

@@ -144,13 +144,13 @@ def build_packet(
         for side in ("A", "B"):
             lines += [f"### Text {side}", "", pair[side], ""]
     packet = out_dir / "packet.md"
-    packet.write_text("\n".join(lines))
+    packet.write_text("\n".join(lines), encoding="utf-8")
     (out_dir / "pairs.jsonl").write_text(
-        "".join(json.dumps(p) + "\n" for p in pairs)
-    )
+        "".join(json.dumps(p) + "\n" for p in pairs), encoding="utf-8")
     # One file per reviewer, so neither can see the other's answers.
     for reviewer in REVIEWERS:
-        with (out_dir / f"ratings_{reviewer}.csv").open("w", newline="") as handle:
+        ratings = out_dir / f"ratings_{reviewer}.csv"
+        with ratings.open("w", newline="", encoding="utf-8") as handle:
             writer = csv.writer(handle)
             writer.writerow(RATING_COLUMNS)
             for pair in pairs:
@@ -158,7 +158,7 @@ def build_packet(
     (out_dir / "KEY.json").write_text(json.dumps({
         "seed": seed, "unit": unit, "classic": classic,
         "prose": prose_twin(classic), "pairs": key,
-    }, indent=2))
+    }, indent=2), encoding="utf-8")
     return packet
 
 
@@ -189,7 +189,7 @@ def _arm(choice: str, prose_side: str, where: str, column: str) -> str | None:
 def read_ratings(path: Path, key: dict) -> tuple[str, dict[str, dict]]:
     """One reviewer's file -> (reviewer, {pair_id: unblinded answers})."""
     reviewer, answers = "", {}
-    with Path(path).open(newline="") as handle:
+    with Path(path).open(newline="", encoding="utf-8") as handle:
         for row_number, row in enumerate(csv.DictReader(handle), start=2):
             where = f"{Path(path).name} row {row_number}"
             name = (row.get("reviewer") or "").strip()
@@ -248,7 +248,7 @@ def unblind(ratings: list[Path], key_json: Path) -> dict:
     so their rows are never pooled. A pair counts for an arm only when both
     reviewers prefer it; anything else, a tie included, is a split.
     """
-    key = json.loads(Path(key_json).read_text())["pairs"]
+    key = json.loads(Path(key_json).read_text(encoding="utf-8"))["pairs"]
     by_reviewer: dict[str, dict[str, dict]] = {}
     for path in ratings:
         reviewer, answers = read_ratings(path, key)

@@ -274,7 +274,8 @@ def _sentence_of(spans: list[tuple[int, int]], at: int) -> tuple[int, int]:
 
 
 def load_runs(generation_dir: Path) -> list[tuple[str, dict]]:
-    return [(p.stem, json.loads(p.read_text())) for p in sorted(generation_dir.glob("*.json"))]
+    paths = sorted(generation_dir.glob("*.json"))
+    return [(p.stem, json.loads(p.read_text(encoding="utf-8"))) for p in paths]
 
 
 def collect(runs: list[tuple[str, dict]]):
@@ -525,7 +526,7 @@ def export(generation_dir: Path, out_dir: Path, seed: int = SEED,
             for (run, cond, kind), xs in sorted(exposure_kind.items())
         ],
     }
-    (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n")
+    (out_dir / "manifest.json").write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return manifest
 
 
@@ -573,7 +574,7 @@ def bound(generation_dir: Path, out_dir: Path, argv: list[str] | None = None) ->
         "comparisons": {},
     }
     for run, focal, baseline in BOUND_PAIRS:
-        payload = json.loads((generation_dir / f"{run}.json").read_text())
+        payload = json.loads((generation_dir / f"{run}.json").read_text(encoding="utf-8"))
         premises = {p["story_id"]: Premise.from_json(p) for p in payload["premises"]}
         stripped = {**payload, "records": []}
         removed: Counter = Counter()
@@ -596,7 +597,7 @@ def bound(generation_dir: Path, out_dir: Path, argv: list[str] | None = None) ->
         entry["chapter_flags_removed"] = {focal: removed[focal], baseline: removed[baseline]}
         out["comparisons"][f"{run}:{focal}_minus_{baseline}"] = entry
     out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "bound.json").write_text(json.dumps(out, indent=2) + "\n")
+    (out_dir / "bound.json").write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     return out
 
 

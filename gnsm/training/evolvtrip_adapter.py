@@ -157,7 +157,7 @@ def load_examples(path: Path) -> list[EvolvTripExample]:
     """Pair consecutive plot points for the same (book, character) in
     ``all_books_current.json`` into supervised transition examples."""
 
-    records = json.loads(Path(path).read_text())
+    records = json.loads(Path(path).read_text(encoding="utf-8"))
     by_character: dict[tuple[str, str], list[dict]] = {}
     for record in records:
         by_character.setdefault(_record_key(record), []).append(record)

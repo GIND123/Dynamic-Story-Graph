@@ -201,7 +201,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--stem", default="adapter-experiment")
     args = parser.parse_args(argv)
 
-    summary = json.loads(args.summary.read_text())
+    summary = json.loads(args.summary.read_text(encoding="utf-8"))
     png_path, pdf_path = plot_conditions(summary, args.out_dir, args.stem)
     print(f"wrote {png_path}\nwrote {pdf_path}")
     return 0

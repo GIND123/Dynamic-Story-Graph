@@ -195,7 +195,7 @@ def _entry(
     )
     out = Path("/results") / f"{run_id}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(payload))
+    out.write_text(json.dumps(payload), encoding="utf-8")
     results.commit()
     return payload
 
@@ -234,18 +234,18 @@ def read_result(run_id: str) -> dict:
     path = Path("/results") / f"{run_id}.json"
     if not path.exists():
         raise FileNotFoundError(f"no result for run_id '{run_id}' in the volume")
-    return json.loads(path.read_text())
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def _write_local(result: dict, out_dir: str, run_id: str) -> Path:
     out_root = Path(out_dir) / run_id
     out_root.mkdir(parents=True, exist_ok=True)
     for book_id, windows in result["books"].items():
-        with (out_root / f"{book_id}.jsonl").open("w") as fh:
+        with (out_root / f"{book_id}.jsonl").open("w", encoding="utf-8") as fh:
             fh.write(json.dumps({"meta": {**result["meta"], "book_id": book_id}}) + "\n")
             for w in windows:
                 fh.write(json.dumps(w) + "\n")
-    (out_root / "meta.json").write_text(json.dumps(result["meta"], indent=2))
+    (out_root / "meta.json").write_text(json.dumps(result["meta"], indent=2), encoding="utf-8")
     return out_root
 
 

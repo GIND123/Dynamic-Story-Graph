@@ -96,7 +96,7 @@ def _gen_blind(args: argparse.Namespace) -> int:
 
     from dsg.generate.blind import build_packet
 
-    payload = json.loads(Path(args.generation).read_text())
+    payload = json.loads(Path(args.generation).read_text(encoding="utf-8"))
     path = build_packet(
         payload, Path(args.out), classic=args.memory, unit=args.unit,
         max_pairs=args.max_pairs, seed=args.seed,
@@ -114,7 +114,7 @@ def _gen_unblind(args: argparse.Namespace) -> int:
     result = unblind([Path(r) for r in args.ratings], Path(args.key))
     print(summary_markdown(result))
     if args.out:
-        Path(args.out).write_text(json.dumps(result, indent=2))
+        Path(args.out).write_text(json.dumps(result, indent=2), encoding="utf-8")
     return 0
 
 
@@ -123,7 +123,7 @@ def _gen_handcheck(args: argparse.Namespace) -> int:
 
     from dsg.generate.handcheck import build_sheet
 
-    payload = json.loads(Path(args.generation).read_text())
+    payload = json.loads(Path(args.generation).read_text(encoding="utf-8"))
     path = build_sheet(payload, Path(args.out), per_arm=args.per_arm, seed=args.seed)
     print(f"hand-check sheet -> {path}  (keep {path.parent / 'HANDCHECK_KEY.json'} "
           f"from the rater)")
@@ -138,7 +138,7 @@ def _gen_handcheck_unblind(args: argparse.Namespace) -> int:
     result = unblind_sheet(Path(args.sheet), Path(args.key))
     print(summary_markdown(result))
     if args.out:
-        Path(args.out).write_text(json.dumps(result, indent=2))
+        Path(args.out).write_text(json.dumps(result, indent=2), encoding="utf-8")
     return 0
 
 

@@ -35,7 +35,7 @@ def load_runs(root: Path, names: list[str]) -> dict[str, dict]:
     for name in names:
         path = Path(root) / name / "results.json"
         if path.exists():
-            out[name] = json.loads(path.read_text())
+            out[name] = json.loads(path.read_text(encoding="utf-8"))
     return out
 
 
@@ -203,5 +203,5 @@ def build(results_root: Path, out_dir: Path, names: list[str] | None = None) -> 
         "",
     ]
     path = out_dir / "comparison.md"
-    path.write_text("\n".join(body))
+    path.write_text("\n".join(body), encoding="utf-8")
     return path

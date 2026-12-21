@@ -139,7 +139,8 @@ def main(argv: list[str] | None = None) -> int:
     out = {"provenance": provenance("dsg.eval.elaboration_trend", argv, {"shuffle": 0}, inputs),
            "pre_lexicon_rev": PRE_LEXICON, "runs": {}}
     for name, run_dir in RUNS.items():
-        inst = json.loads((Path(args.results) / name / "results.json").read_text())["instrument"]
+        results = Path(args.results) / name / "results.json"
+        inst = json.loads(results.read_text(encoding="utf-8"))["instrument"]
         reported = {label: {op: inst[key][op]["rho"] for op in ("elaboration", "revision")}
                     for label, key in (("narrative", "position_trend"),
                                        ("shuffled", "position_trend_shuffled"))}
@@ -158,7 +159,7 @@ def main(argv: list[str] | None = None) -> int:
                                                    for op, x in ops.items()}
                                              for lab, ops in r.items()}, flush=True)
         out["runs"][name] = entry
-    Path(args.out).write_text(json.dumps(out, indent=2) + "\n")
+    Path(args.out).write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     return 0
 
 

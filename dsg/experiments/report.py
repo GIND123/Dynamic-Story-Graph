@@ -404,7 +404,7 @@ def _examples_table(rows: list[dict]) -> str:
 
 def build_report(results_dir: Path, out_dir: Path) -> Path:
     results_dir, out_dir = Path(results_dir), Path(out_dir)
-    payload = json.loads((results_dir / "results.json").read_text())
+    payload = json.loads((results_dir / "results.json").read_text(encoding="utf-8"))
     records = payload["records"]
     out_dir.mkdir(parents=True, exist_ok=True)
     figs = out_dir / "figures"
@@ -468,5 +468,5 @@ def build_report(results_dir: Path, out_dir: Path) -> Path:
         "",
     ]
     path = out_dir / "results.md"
-    path.write_text("\n".join(body))
+    path.write_text("\n".join(body), encoding="utf-8")
     return path

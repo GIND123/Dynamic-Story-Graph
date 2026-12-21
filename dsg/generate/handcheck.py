@@ -120,7 +120,7 @@ def build_sheet(
     key: dict[str, list[str]] = {}
     ids: set[str] = set()
     sheet = out_dir / "handcheck.csv"
-    with sheet.open("w", newline="") as handle:
+    with sheet.open("w", newline="", encoding="utf-8") as handle:
         writer = csv.writer(handle)
         writer.writerow(SHEET_COLUMNS)
         for row in rows:
@@ -130,7 +130,7 @@ def build_sheet(
             ids.add(item_id)
             key[item_id] = row["spans"]
             writer.writerow([item_id, row["statement"], row["context"], "", ""])
-    (out_dir / "HANDCHECK.md").write_text(INSTRUCTION)
+    (out_dir / "HANDCHECK.md").write_text(INSTRUCTION, encoding="utf-8")
     (out_dir / "HANDCHECK_KEY.json").write_text(json.dumps({
         "seed": seed, "per_arm": per_arm,
         "items": key,
@@ -141,7 +141,7 @@ def build_sheet(
             }
             for condition, arm in sorted(arms.items())
         },
-    }, indent=2))
+    }, indent=2), encoding="utf-8")
     return sheet
 
 
@@ -159,9 +159,9 @@ def unblind_sheet(sheet_csv: Path, key_json: Path) -> dict:
     one minus the arm's span false-positive rate; the bounds count unresolved
     facts as none and as all violated.
     """
-    key = json.loads(Path(key_json).read_text())
+    key = json.loads(Path(key_json).read_text(encoding="utf-8"))
     verdict_of: dict[str, str] = {}
-    with Path(sheet_csv).open(newline="") as handle:
+    with Path(sheet_csv).open(newline="", encoding="utf-8") as handle:
         for row_number, row in enumerate(csv.DictReader(handle), start=2):
             item_id = (row.get("item_id") or "").strip()
             if item_id not in key["items"]:

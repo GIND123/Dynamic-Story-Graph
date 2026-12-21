@@ -154,7 +154,7 @@ def main(argv: list[str] | None = None) -> int:
     blob = {"model": args.model if args.backend != "mock" else "mock", "per_novel": result}
     if args.out:
         args.out.parent.mkdir(parents=True, exist_ok=True)
-        args.out.write_text(json.dumps(blob, indent=2))
+        args.out.write_text(json.dumps(blob, indent=2), encoding="utf-8")
         print(f"\nwrote {args.out}")
     else:
         json.dump(blob, sys.stdout, indent=2)

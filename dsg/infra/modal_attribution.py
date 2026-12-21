@@ -110,7 +110,7 @@ def store(run_id: str, blob: dict) -> str:
     """Persist a finished run remotely, so a dropped client loses nothing."""
     out = Path("/results") / "attribution" / f"{run_id}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(blob))
+    out.write_text(json.dumps(blob), encoding="utf-8")
     results.commit()
     return str(out)
 
@@ -120,7 +120,7 @@ def read_result(run_id: str) -> dict:
     path = Path("/results") / "attribution" / f"{run_id}.json"
     if not path.exists():
         raise FileNotFoundError(f"no stored run at {path}")
-    return json.loads(path.read_text())
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 @app.local_entrypoint()
@@ -175,7 +175,7 @@ def main(
 
     dest = Path(out) / f"{run}-raw.json"
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(json.dumps(blob))
+    dest.write_text(json.dumps(blob), encoding="utf-8")
     print(f"wrote {dest}")
     print(f"score with: python -m dsg.eval.attribution_score --raw {dest}")
 
@@ -186,5 +186,5 @@ def fetch(run_id: str, out: str = "artifacts/e1") -> None:
     blob = read_result.remote(run_id)
     dest = Path(out) / f"{run_id}-raw.json"
     dest.parent.mkdir(parents=True, exist_ok=True)
-    dest.write_text(json.dumps(blob))
+    dest.write_text(json.dumps(blob), encoding="utf-8")
     print(f"wrote {dest}")

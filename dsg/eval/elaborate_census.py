@@ -85,7 +85,7 @@ def main(argv: list[str] | None = None) -> int:
     inputs = [f for d in RUNS.values() for f in sorted(Path(d).glob("*.jsonl"))]
     out = {"provenance": provenance("dsg.eval.elaborate_census", argv, {}, inputs),
            "policy": "dsg-full", "runs": {n: census(Path(d)) for n, d in RUNS.items()}}
-    Path(args.out).write_text(json.dumps(out, indent=2) + "\n")
+    Path(args.out).write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     for name, c in out["runs"].items():
         print(name, json.dumps({k: c[k] for k in c if k != "ops"}))
     return 0

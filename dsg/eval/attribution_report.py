@@ -317,7 +317,7 @@ def write_markdown(result: dict, rows: list[dict], figures: list[Path], out: Pat
         lines += [f"![{f.stem}]({f.name})" for f in figures]
 
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text("\n".join(lines) + "\n")
+    out.write_text("\n".join(lines) + "\n", encoding="utf-8")
     return out
 
 
@@ -328,7 +328,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--cloze", type=Path, help="name-cloze result for the G3 control")
     args = ap.parse_args(argv)
 
-    result = json.loads(args.result.read_text())
+    result = json.loads(args.result.read_text(encoding="utf-8"))
     figs = [
         figure_ladder(result, args.out / "e1-ladder"),
         figure_causality_cost(result, args.out / "e1-causality-cost"),
@@ -336,7 +336,7 @@ def main(argv: list[str] | None = None) -> int:
     rows = comparisons(result)
     memo = None
     if args.cloze and args.cloze.exists():
-        memo = memorization_check(result, json.loads(args.cloze.read_text()))
+        memo = memorization_check(result, json.loads(args.cloze.read_text(encoding="utf-8")))
         print(f"  G3 memorization: {memo}")
     md = write_markdown(result, rows, figs, args.out / "attribution.md", memo=memo)
     print(f"wrote {md}")

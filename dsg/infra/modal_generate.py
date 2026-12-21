@@ -227,7 +227,7 @@ def _run_generation(
         # mismatch here rather than as an opaque shape error mid-run.
         try:
             cfg = _json.loads(
-                Path(hf_hub_download(lora_repo, "adapter_config.json")).read_text()
+                Path(hf_hub_download(lora_repo, "adapter_config.json")).read_text(encoding="utf-8")
             )
             trained_on = cfg.get("base_model_name_or_path", "")
             if trained_on and trained_on != model_id:
@@ -301,12 +301,12 @@ def _run_generation(
                 for r in runs
             ],
             "extractions": extraction_log,
-        }))
+        }), encoding="utf-8")
         results.commit()
 
     start_chapter = 0
     if ckpt_path.exists():
-        saved = json.loads(ckpt_path.read_text())
+        saved = json.loads(ckpt_path.read_text(encoding="utf-8"))
         if saved.get("meta", {}).get("conditions") == list(conditions):
             start_chapter = int(saved.get("chapters_done", 0))
             records.extend(saved.get("records", []))
@@ -488,7 +488,7 @@ def _entry(premise_dicts, model_id, conditions, chapters, words, max_model_len,
     )
     out = RESULTS_DIR / f"{run_id}.json"
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(payload))
+    out.write_text(json.dumps(payload), encoding="utf-8")
     results.commit()
     try:
         from dsg.hub import ARTIFACT_REPO, push_file
@@ -538,13 +538,13 @@ def read_result(run_id: str) -> dict:
     path = RESULTS_DIR / f"{run_id}.json"
     if not path.exists():
         raise FileNotFoundError(f"no generation result for '{run_id}'")
-    return json.loads(path.read_text())
+    return json.loads(path.read_text(encoding="utf-8"))
 
 
 def _write_local(payload: dict, out_dir: str, run_id: str) -> Path:
     root = Path(out_dir) / run_id
     root.mkdir(parents=True, exist_ok=True)
-    (root / "generation.json").write_text(json.dumps(payload, indent=2))
+    (root / "generation.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
     return root
 
 

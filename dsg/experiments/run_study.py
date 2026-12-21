@@ -204,7 +204,7 @@ def run_study(
         },
         "comparisons": compare(records, policies),
     }
-    (out_dir / "results.json").write_text(json.dumps(payload, indent=2))
+    (out_dir / "results.json").write_text(json.dumps(payload, indent=2), encoding="utf-8")
     return payload
 
 

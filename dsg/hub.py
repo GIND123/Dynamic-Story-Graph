@@ -74,7 +74,7 @@ def push_jsonl(
 
     with tempfile.TemporaryDirectory() as tmp:
         local = Path(tmp) / Path(path_in_repo).name
-        with local.open("w") as fh:
+        with local.open("w", encoding="utf-8") as fh:
             for row in rows:
                 fh.write(json.dumps(row) + "\n")
         return push_file(local, repo_id, path_in_repo, repo_type, token, message)

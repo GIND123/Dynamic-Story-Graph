@@ -117,7 +117,7 @@ def dump(
         rows.extend(e.as_dict() for e in collect(result, novel, limit=per_book))
     out_path = Path(out_path)
     out_path.parent.mkdir(parents=True, exist_ok=True)
-    out_path.write_text(json.dumps(rows, indent=2))
+    out_path.write_text(json.dumps(rows, indent=2), encoding="utf-8")
     return out_path
 
 

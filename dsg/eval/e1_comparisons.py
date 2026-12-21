@@ -97,9 +97,9 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--out", type=Path, required=True)
     args = p.parse_args(argv)
     args.raw, args.scored = resolve(args.raw), resolve(args.scored)
-    blob = json.loads(args.raw.read_text())
+    blob = json.loads(args.raw.read_text(encoding="utf-8"))
     per_novel = score_raw(blob)["per_novel"]
-    stored = json.loads(args.scored.read_text())["per_novel"]
+    stored = json.loads(args.scored.read_text(encoding="utf-8"))["per_novel"]
     for n, conds in per_novel.items():
         for c, s in conds.items():
             assert abs(s["accuracy"] - stored[n][c]["accuracy"]) < 1e-12, (n, c)
@@ -115,7 +115,7 @@ def main(argv: list[str] | None = None) -> int:
         "comparisons": compare(per_novel),
     }
     args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(out, indent=2) + "\n")
+    args.out.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
     for c, v in arms.items():
         print(f"{c:18} {v:.4f}")
     print("reply identity with text-causal:",
