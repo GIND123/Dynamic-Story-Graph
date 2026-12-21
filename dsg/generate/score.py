@@ -16,7 +16,7 @@ import re
 from dataclasses import dataclass, field
 
 from dsg.eval.bootstrap import paired_bootstrap
-from dsg.generate.canon import Premise, beat_size
+from dsg.generate.canon import Premise, beat_size, check_chapter
 
 
 def on_premise(text: str, premise) -> bool:
@@ -191,9 +191,18 @@ class RunScore:
         }
 
 
-def score_runs(payload: dict) -> list[RunScore]:
+def score_runs(payload: dict, detector: str = "v1") -> list[RunScore]:
+    """Per story and condition, scored from the saved chapters.
+
+    ``detector`` "v1" reads the violations and restatements saved at generation
+    time (the published numbers). Any other version recomputes both from each
+    chapter's text with that detector, so a run is rescored without regenerating.
+    """
     premises = {p["story_id"]: Premise.from_json(p) for p in payload["premises"]}
     n_chapters = payload["meta"]["chapters"]
+    if detector != "v1":
+        payload = {**payload, "records": [_redetect(r, premises[r["story_id"]], detector)
+                                          for r in payload["records"]]}
 
     scores: dict[tuple[str, str], RunScore] = {}
     for rec in sorted(payload["records"], key=lambda r: r["chapter"]):
@@ -227,6 +236,11 @@ def score_runs(payload: dict) -> list[RunScore]:
         score.state_entities_final = rec.get("state_entities", 0)
         score.rollbacks_final = rec.get("rollbacks", 0)
     return list(scores.values())
+
+
+def _redetect(rec: dict, premise: Premise, detector: str) -> dict:
+    report = check_chapter(premise, rec.get("text") or "", rec["chapter"], detector)
+    return {**rec, "violations": report.violations, "restated": report.restated}
 
 
 def _add_prose(score: RunScore, rec: dict, premise: Premise) -> None:

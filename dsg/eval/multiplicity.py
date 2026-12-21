@@ -16,6 +16,11 @@ with the Holm decision except where the step-down has already stopped, which the
 
     python -m dsg.eval.multiplicity --generation artifacts/hub/generation \\
         --out audit/generation/holm.json
+    python -m dsg.eval.multiplicity --generation artifacts/hub/generation \\
+        --detector v2 --out audit/generation/holm_v2.json
+
+Each detector version is its own analysis over the same family; versions are
+never pooled (audit/ANALYSIS_PLAN.md).
 """
 
 from __future__ import annotations
@@ -29,6 +34,7 @@ import numpy as np
 
 from dsg.eval.bootstrap import paired_bootstrap
 from dsg.eval.provenance import record as provenance
+from dsg.generate.canon import DETECTOR_VERSIONS
 from dsg.generate.score import COMPARISONS, METRICS, score_runs
 
 RUNS = ("gen-qwen3b-s30-c20", "gen-v3-hybrid", "gen-v4-retrieval", "gen-v5-selection")
@@ -69,12 +75,12 @@ def _interval(means: np.ndarray, alpha: float) -> tuple[float, float]:
     return float(lo), float(hi)
 
 
-def collect(generation_dir: Path) -> list[dict]:
+def collect(generation_dir: Path, detector: str = "v1") -> list[dict]:
     rows = []
     for run in RUNS:
         payload = json.loads((generation_dir / f"{run}.json").read_text(encoding="utf-8"))
         by = defaultdict(dict)
-        for s in score_runs(payload):
+        for s in score_runs(payload, detector):
             by[s.condition][s.story_id] = s.as_dict()
         for a, b in COMPARISONS:
             if a not in by or b not in by:
@@ -125,13 +131,19 @@ def correct(rows: list[dict]) -> dict[str, dict]:
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="dsg.eval.multiplicity", description=__doc__)
     p.add_argument("--generation", default="artifacts/hub/generation")
-    p.add_argument("--out", default="audit/generation/holm.json")
+    p.add_argument("--out", default=None,
+                   help="default audit/generation/holm.json (v1), holm_<version>.json")
+    p.add_argument("--detector", default="v1", choices=DETECTOR_VERSIONS)
     args = p.parse_args(argv)
     gen = Path(args.generation)
-    families = correct(collect(gen))
+    if args.out is None:
+        suffix = "" if args.detector == "v1" else f"_{args.detector}"
+        args.out = f"audit/generation/holm{suffix}.json"
+    families = correct(collect(gen, args.detector))
     out = {
         "provenance": provenance("dsg.eval.multiplicity", argv, {"bootstrap": SEED},
                                  [gen / f"{r}.json" for r in RUNS]),
+        "detector": args.detector,
         "runs": list(RUNS), "n_boot": N_BOOT, "alpha": ALPHA,
         "family": "within each metric, every comparison computed across the four runs",
         "families": families,

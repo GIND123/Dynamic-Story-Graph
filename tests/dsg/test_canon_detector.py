@@ -42,6 +42,14 @@ INNOCENT: list[tuple[str, str]] = [
     ("rowena_home", "Rowena rode beside Cormac, who had come down from Ravensmoor."),
     # 'silver' inside the hair value 'silver-white' is not a metal.
     ("locket_gold", "Maud pushed back her silver-white hair and opened the locket."),
+    # Patterns from the dev half of the detector audit: another person's value.
+    ("miriam_eyes", "Miriam's eyes met Perpetua's, and Perpetua's blue eyes narrowed."),
+    ("miriam_eyes", "Halloran stepped inside. His grey eyes met Miriam's."),
+    ("miriam_eyes", "Thaddeus, his grey eyes narrowed, turned to Miriam."),
+    ("tobias_trade", "Odell, the village blacksmith, stood beside Tobias."),
+    ("tobias_trade", "Tobias had been sent by Silas, a cartographer of some fame."),
+    ("locket_silver", "The locket, with its small gleaming gold key, sat on the table."),
+    ("tobias_hair", "Tobias, his eyes red-rimmed from worry, sat by the fire."),
 ]
 
 # (fact, text): the subject's own attribute is given a wrong value.
@@ -58,6 +66,20 @@ VIOLATIONS: list[tuple[str, str]] = [
     ("tobias_trade", "Tobias worked as a blacksmith."),
     ("rowena_home", "Rowena was born in Ravensmoor."),
     ("rowena_home", "Rowena, who came from Thornbury, said nothing."),
+    # Patterns from the dev half of the detector audit.
+    ("miriam_eyes", "Miriam, the blue-eyed clockmaker, led them."),
+    ("miriam_eyes", "Miriam's expression was grim, her hazel eyes pleading."),
+    ("tobias_hair", "Tobias, a young man with red hair that was always in disarray."),
+    ("locket_gold", "There was a locket. It was an ornate piece, with a silver cap."),
+    ("locket_gold", "He had fashioned a locket of brass for a wealthy man."),
+]
+
+# (fact, text): a wrong value from outside the planted vocabulary. v1 only knows
+# the vocabulary, so it cannot see these.
+OUT_OF_VOCABULARY: list[tuple[str, str]] = [
+    ("tobias_hair", "Tobias, with his golden hair tousled, stood before them."),
+    ("tobias_trade", "Tobias, the young potter, was not happy about the road."),
+    ("miriam_eyes", "Miriam's violet eyes narrowed."),
 ]
 
 # (fact, text): the true value appears near the subject but does not describe
@@ -77,10 +99,6 @@ RESTATED: list[tuple[str, str]] = [
 _V1_DEFECT = pytest.mark.xfail(
     strict=True, reason="v1 counts any vocabulary word inside the window"
 )
-# Removed when v2 lands; strict, so a v2 that passes forces its removal.
-_V2_NOT_BUILT = pytest.mark.xfail(
-    strict=True, raises=NotImplementedError, reason="detector v2 is built in phase 1c"
-)
 
 
 def _by_version(cases: list[tuple[str, str]], v1_defect: bool) -> list:
@@ -91,8 +109,6 @@ def _by_version(cases: list[tuple[str, str]], v1_defect: bool) -> list:
             marks = []
             if version == "v1" and v1_defect:
                 marks.append(_V1_DEFECT)
-            if version == "v2":
-                marks.append(_V2_NOT_BUILT)
             params.append(
                 pytest.param(version, fact, text, marks=marks, id=f"{version}-{fact}:{text[:32]}")
             )
@@ -107,6 +123,12 @@ def test_innocent_text_is_not_a_violation(version, fact, text):
 
 @pytest.mark.parametrize(("version", "fact", "text"), _by_version(VIOLATIONS, v1_defect=False))
 def test_a_clear_violation_is_flagged(version, fact, text):
+    assert FACTS[fact].check(text, version)[0]
+
+
+@pytest.mark.parametrize(("version", "fact", "text"),
+                         _by_version(OUT_OF_VOCABULARY, v1_defect=True))
+def test_an_out_of_vocabulary_value_is_flagged(version, fact, text):
     assert FACTS[fact].check(text, version)[0]
 
 

@@ -39,6 +39,7 @@ import argparse
 import csv
 import hashlib
 import json
+import re
 from collections import Counter, defaultdict
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -49,6 +50,7 @@ import numpy as np
 from dsg.eval.agreement import EXCLUDED, agreement, grouped_split, premise_fingerprint
 from dsg.eval.labels import ADJ, NOT_ASKED, SCHEMAS, SEED, decision_columns, schema_of
 from dsg.eval.provenance import record as provenance
+from dsg.generate.canon import DETECTOR_VERSIONS, CanonFact
 
 N_BOOT = 2000
 BOOT_SEED = 0
@@ -343,8 +345,62 @@ def detector_estimates(sheet_rows: list[dict], final: dict[str, dict],
             **_violation_block(main, final, keep),
             **_restatement_block(main, final, keep),
             **_bound_block(sheet_rows, final, keep),
+            **_passage_block(main, final, keep),
         }
     return out
+
+
+_MARKS = re.compile(r"\[\[|\]\]|<<|>>")
+
+
+def passage(row: dict) -> str:
+    """The text the annotator judged, without the highlight marks."""
+    return _MARKS.sub("", row["context"]).strip(". ")
+
+
+def passage_decisions(row: dict) -> dict[str, bool]:
+    """Each detector version's call on the passage the annotator judged."""
+    fact = CanonFact(row["fact_id"], row["subject"], row["kind"], row["true_value"], "")
+    text = passage(row)
+    out = {}
+    for version in DETECTOR_VERSIONS:
+        out[f"{version}_violation"] = fact.check(text, version)[0]
+        out[f"{version}_restated"] = fact.mentioned(text, version)
+    return out
+
+
+def _passage_block(main: list[dict], final: dict, keep) -> dict:
+    """v1 and v2 on equal footing: each applied to the passage the annotator
+    judged and scored against that passage's label. A flagged row's label is
+    about the marked word, so a version that flags the passage for another word
+    is scored against a label that did not consider it (conservative for both)."""
+    block: dict[str, dict] = {}
+    calls = {r["item_id"]: passage_decisions(r) for r in main}
+    for label, types, what in (
+        ("real_violation", ("flagged_violation", "unflagged_mention"), "violation"),
+        ("real_restatement", ("flagged_restatement", "unflagged_mention"), "restated"),
+    ):
+        items = [r for r in main if r["item_type"] in types]
+        design = _detector_design(items)
+        y = _outcome([final[r["item_id"]][label] for r in items], lambda v: v == "yes")
+        here = _mask(items, keep)
+        name = "violation" if what == "violation" else "restatement"
+        for version in DETECTOR_VERSIONS:
+            flag = np.array([calls[r["item_id"]][f"{version}_{what}"] for r in items])
+            hits, misses = flag & here, ~flag & here
+            if hits.any():
+                block[f"passage|{version}_{name}_precision"] = run_estimate(
+                    design, y, Spec(proportion(hits), hits, (0.0, 1.0)))
+            block[f"passage|{version}_{name}_recall"] = run_estimate(
+                design, y, Spec(recall(hits, misses), here,
+                                (np.where(hits, 0.0, 1.0), np.where(hits, 1.0, 0.0))))
+            if what == "violation":
+                for kind in sorted({r["kind"] for r in items}):
+                    k = _eq(items, "kind", kind)
+                    if (hits & k).any():
+                        block[f"passage|{version}_{name}_precision|kind={kind}"] = run_estimate(
+                            design, y, Spec(proportion(hits & k), hits & k, (0.0, 1.0)))
+    return block
 
 
 def _detector_design(items: list[dict]) -> Design:

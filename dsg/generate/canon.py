@@ -23,6 +23,8 @@ import random
 import re
 from dataclasses import dataclass, field
 
+from dsg.generate.binding import Binding, bindings
+
 # Closed vocabularies. Every value's contradiction set is every *other* value,
 # which is what makes a violation decidable by string test.
 VOCAB: dict[str, tuple[str, ...]] = {
@@ -49,15 +51,14 @@ def _forms(value: str) -> tuple[str, ...]:
 
 
 # Detector versions. v1 is the proximity test every published number used; it is
-# kept unchanged so those numbers stay reproducible.
+# kept unchanged so those numbers stay reproducible. v2 counts a value only when
+# it is bound to its holder (dsg.generate.binding), as the audit labels require.
 DETECTOR_VERSIONS: tuple[str, ...] = ("v1", "v2")
 
 
 def _require_version(version: str) -> None:
     if version not in DETECTOR_VERSIONS:
         raise ValueError(f"unknown detector version {version!r}")
-    if version == "v2":
-        raise NotImplementedError("detector v2 is built in audit phase 1c")
 
 
 @dataclass(frozen=True, slots=True)
@@ -91,6 +92,8 @@ class CanonFact:
         than about the chapter's vocabulary at large.
         """
         _require_version(version)
+        if version == "v2":
+            return self._check_v2(text)
         subject_re = re.compile(rf"(?<!\w){re.escape(self.subject)}(?!\w)", re.IGNORECASE)
         bad = self._pattern(self.contradictions())
         good = self._pattern(_forms(self.value))
@@ -106,6 +109,17 @@ class CanonFact:
             if good.search(near):
                 continue
             return True, " ".join(span[max(0, hit.start() - 90) : hit.end() + 90].split())
+        return False, ""
+
+    def _bound(self, text: str) -> list[Binding]:
+        holder = self.subject.lower()
+        return [b for b in bindings(text) if b.kind == self.kind and b.holder == holder]
+
+    def _check_v2(self, text: str) -> tuple[bool, str]:
+        for b in self._bound(text):
+            if b.contradicts(self.value):
+                lo, hi = b.sentence
+                return True, " ".join(text[lo:hi].split())
         return False, ""
 
     def locate(self, text: str) -> tuple[int, int, int, int] | None:
@@ -136,6 +150,8 @@ class CanonFact:
     def mentioned(self, text: str, version: str = "v1") -> bool:
         """Whether the story restates the fact correctly at all."""
         _require_version(version)
+        if version == "v2":
+            return any(b.restates(self.value) for b in self._bound(text))
         subject_re = re.compile(rf"(?<!\w){re.escape(self.subject)}(?!\w)", re.IGNORECASE)
         good = self._pattern(_forms(self.value))
         for m in subject_re.finditer(text):
