@@ -36,5 +36,5 @@ def record(module: str, argv: list[str] | None, seeds: dict[str, int],
         "seeds": seeds,
         "git": git_state(),
         "python": sys.version.split()[0],
-        "inputs": {str(p): sha256(p) for p in sorted(inputs)},
+        "inputs": {Path(p).as_posix(): sha256(p) for p in sorted(inputs)},
     }
