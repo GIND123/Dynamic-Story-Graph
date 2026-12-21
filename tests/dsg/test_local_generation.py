@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import urllib.error
 
 import pytest
 
@@ -20,7 +21,7 @@ class FakeOllama:
 
     def __init__(self, premise):
         self.premise = premise
-        self.calls = self.hits = 0
+        self.calls = self.hits = self.retries = 0
         self.fact = next(f for f in premise.canon if f.kind == "eyes")
 
     def chat(self, messages, temperature, top_p, seed, max_tokens):
@@ -88,3 +89,68 @@ def test_authored_protection_leaves_unseeded_states_alone():
     op = seeded.apply_assertion(CandidateAssertion(who, "eye_colour", "blue", confidence=0.9))
     assert op is Op.NOOP and seeded.log[-1].rule == "reject:authored"
     assert [a.object for a in seeded.live_on_slot(who, "eye_colour")] == ["green"]
+
+
+class _Reply:
+    def __init__(self, body: dict):
+        self.body = json.dumps(body).encode()
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *exc):
+        return False
+
+    def read(self):
+        return self.body
+
+
+def _server(monkeypatch, failures):
+    """urlopen that raises each of ``failures`` in turn, then answers."""
+    queue = list(failures)
+    seen = []
+
+    def urlopen(req, timeout):
+        seen.append(req.full_url)
+        if queue:
+            raise queue.pop(0)
+        return _Reply({"message": {"content": "ok"}, "done_reason": "stop",
+                       "prompt_eval_count": 7})
+
+    monkeypatch.setattr(local.urllib.request, "urlopen", urlopen)
+    return seen
+
+
+def _http(code):
+    return urllib.error.HTTPError("http://x/api/chat", code, "err", None, None)
+
+
+def _client(tmp_path, waits):
+    slept = []
+    llm = local.Ollama("m", cache=tmp_path / "c.sqlite", retry_waits=waits,
+                       sleep=slept.append)
+    return llm, slept
+
+
+def test_a_server_error_is_retried_after_a_wait(tmp_path, monkeypatch):
+    """An out-of-memory 500 from Ollama must not end a run of several hours."""
+    seen = _server(monkeypatch, [_http(500), urllib.error.URLError("refused")])
+    llm, slept = _client(tmp_path, (1.0, 2.0, 3.0))
+    assert llm.chat([{"role": "user", "content": "hi"}], 0.0, 1.0, 0, 8) == ("ok", False, 7)
+    assert len(seen) == 3 and slept == [1.0, 2.0] and llm.retries == 2
+
+
+def test_a_client_error_is_not_retried(tmp_path, monkeypatch):
+    seen = _server(monkeypatch, [_http(400)])
+    llm, slept = _client(tmp_path, (1.0, 2.0))
+    with pytest.raises(urllib.error.HTTPError):
+        llm.chat([{"role": "user", "content": "hi"}], 0.0, 1.0, 0, 8)
+    assert len(seen) == 1 and slept == []
+
+
+def test_retries_are_bounded(tmp_path, monkeypatch):
+    seen = _server(monkeypatch, [_http(500)] * 5)
+    llm, slept = _client(tmp_path, (1.0, 2.0))
+    with pytest.raises(urllib.error.HTTPError):
+        llm.chat([{"role": "user", "content": "hi"}], 0.0, 1.0, 0, 8)
+    assert len(seen) == 3 and slept == [1.0, 2.0]

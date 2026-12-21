@@ -24,7 +24,9 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 import time
+import urllib.error
 import urllib.request
 from collections.abc import Callable
 from pathlib import Path
@@ -61,6 +63,17 @@ LADDERS = {"canon": CANON_LADDER, "base": BASE_LADDER, "retrieval": RETRIEVAL_LA
 CHAPTER_OPTIONS = {"temperature": 0.8, "top_p": 0.95, "seed": 0,
                    "max_tokens": int(CHAPTER_SAMPLING["max_tokens"])}
 AUX_OPTIONS = {"temperature": 0.0, "top_p": 1.0, "seed": 0, "max_tokens": 420}
+# Waits, in seconds, before each retry of a failed request. A laptop GPU shared
+# with the desktop can run out of memory mid-call; Ollama answers 500, unloads
+# the model and serves the next request, so a wait and a retry recover a run.
+RETRY_WAITS = (15.0, 60.0, 180.0)
+
+
+def _transient(err: Exception) -> bool:
+    """A server-side or connection failure worth retrying; a 4xx is not."""
+    if isinstance(err, urllib.error.HTTPError):
+        return err.code >= 500
+    return isinstance(err, urllib.error.URLError | ConnectionError | TimeoutError)
 
 
 class Ollama:
@@ -68,11 +81,30 @@ class Ollama:
 
     def __init__(self, model: str, host: str = "http://localhost:11434",
                  cache: Path = Path("artifacts/cache/ollama.sqlite"), num_ctx: int = 12288,
-                 timeout: float = 600.0):
+                 timeout: float = 600.0, retry_waits: tuple[float, ...] = RETRY_WAITS,
+                 sleep: Callable[[float], None] = time.sleep):
         self.model, self.host = model, host.rstrip("/")
         self.num_ctx, self.timeout = num_ctx, timeout
+        self.retry_waits, self.sleep = retry_waits, sleep
         self.cache = GenerationCache(cache)
-        self.calls = self.hits = 0
+        self.calls = self.hits = self.retries = 0
+
+    def _post(self, body: dict) -> dict:
+        req = urllib.request.Request(f"{self.host}/api/chat", data=json.dumps(body).encode(),
+                                     headers={"Content-Type": "application/json"})
+        for attempt in range(len(self.retry_waits) + 1):
+            try:
+                with urllib.request.urlopen(req, timeout=self.timeout) as resp:
+                    return json.loads(resp.read())
+            except Exception as err:
+                if attempt == len(self.retry_waits) or not _transient(err):
+                    raise
+                wait = self.retry_waits[attempt]
+                self.retries += 1
+                print(f"[local] {err}; retry {attempt + 1}/{len(self.retry_waits)} "
+                      f"in {wait:.0f}s", file=sys.stderr, flush=True)
+                self.sleep(wait)
+        raise AssertionError("unreachable")
 
     def chat(self, messages: list[dict], temperature: float, top_p: float, seed: int,
              max_tokens: int) -> tuple[str, bool, int]:
@@ -87,12 +119,8 @@ class Ollama:
             self.hits += 1
             out = json.loads(hit)
             return out["text"], out["truncated"], out["prompt_tokens"]
-        body = {"model": self.model, "messages": messages, "stream": False,
-                "options": options}
-        req = urllib.request.Request(f"{self.host}/api/chat", data=json.dumps(body).encode(),
-                                     headers={"Content-Type": "application/json"})
-        with urllib.request.urlopen(req, timeout=self.timeout) as resp:
-            data = json.loads(resp.read())
+        data = self._post({"model": self.model, "messages": messages, "stream": False,
+                           "options": options})
         out = {"text": data["message"]["content"],
                "truncated": data.get("done_reason") == "length",
                "prompt_tokens": int(data.get("prompt_eval_count", 0))}
@@ -183,7 +211,8 @@ def run_ladder(premises: list[Premise], conditions: tuple[str, ...], chapters: i
         out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(json.dumps(payload(chapter)) + "\n", encoding="utf-8")
         log(f"[local] chapter {chapter}/{chapters}: {len(runs)} runs, "
-            f"{llm.calls} calls ({llm.hits} cached), {time.time() - t0:.0f}s")
+            f"{llm.calls} calls ({llm.hits} cached, {llm.retries} retried), "
+            f"{time.time() - t0:.0f}s")
     return payload(chapters)
 
 
