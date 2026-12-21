@@ -405,3 +405,14 @@ def test_the_report_shows_the_copy_check(tmp_path):
     assert "**Verbatim copying**" in section and "| vs example: longest |" in section
     # The stand-in chapters repeat word for word, so the previous-chapter check fires.
     assert "Flagged: `base:" in section
+
+
+def test_end_labels_never_collide_and_never_move_down():
+    from dsg.generate.report import spread_labels
+
+    ys = [0.042, 0.042, 0.05, 0.3, 0.029]
+    placed = spread_labels(ys, 0.015)
+    assert all(p >= y for p, y in zip(placed, ys, strict=True))
+    ordered = sorted(placed)
+    assert all(b - a >= 0.015 - 1e-12 for a, b in zip(ordered, ordered[1:], strict=False))
+    assert placed[3] == 0.3 and placed[4] == 0.029  # labels with room stay put

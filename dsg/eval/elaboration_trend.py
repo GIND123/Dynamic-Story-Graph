@@ -18,6 +18,11 @@ rebound in the modules that import it), where the unmodified profile must
 reproduce every published trend exactly, and under the current lexicon.
 
     python -m dsg.eval.elaboration_trend --out audit/calculus/elaboration_trend.json
+    python -m dsg.eval.elaboration_trend --figure docs/figures/fig6-revision-profile.png
+
+``--figure`` draws the trends from the committed JSON, with no replay: the
+Spearman rho of the elaboration rate against reading position, narrative order
+against shuffled, under the published measure and with the overwrite removed.
 """
 
 from __future__ import annotations
@@ -130,11 +135,68 @@ def trends(run_dir: Path) -> dict:
     return out
 
 
+# Categorical slots 1 and 2 of the reference palette; text in neutral inks.
+_ORDER_COLOUR = {"narrative": "#257de0", "shuffled": "#f47230"}
+_INK, _INK_2, _GRID = "#191919", "#666666", "#e5e5e5"
+_VARIANTS = (("published", "counting the overwrite\n(as first published)"),
+             ("overwrite_excluded", "overwrite removed\n(as reported now)"))
+_MODELS = (("pdnc-qwen3b", "PDNC, Qwen2.5-3B"), ("pdnc-qwen7b", "PDNC, Qwen2.5-7B"))
+
+
+def figure(trend_json: Path, out: Path, lexicon: str = "lexicon_current") -> Path:
+    """Spearman rho of elaboration against position, per run, order and measure."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+
+    data = json.loads(Path(trend_json).read_text(encoding="utf-8"))["runs"]
+    fig, axes = plt.subplots(1, 2, figsize=(10, 3.4), sharey=True)
+    for ax, (run, title) in zip(axes, _MODELS, strict=True):
+        for row, (variant, _label) in enumerate(_VARIANTS):
+            y = len(_VARIANTS) - 1 - row
+            for order, dy in (("narrative", 0.13), ("shuffled", -0.13)):
+                t = data[run][lexicon][variant][order]["elaboration"]
+                ax.plot([0, t["rho"]], [y + dy, y + dy], color=_GRID, lw=2, zorder=1)
+                ax.scatter([t["rho"]], [y + dy], s=64, color=_ORDER_COLOUR[order],
+                           edgecolor="white", linewidth=2, zorder=3)
+                ha, nudge = ("right", -0.05) if t["rho"] < 0 else ("left", 0.05)
+                ax.text(t["rho"] + nudge, y + dy, f"{t['rho']:+.2f} (p {t['p_value']:.2g})",
+                        va="center", ha=ha, fontsize=8.5, color=_INK)
+        ax.axvline(0, color=_INK_2, lw=1)
+        ax.set_xlim(-1.25, 1.25)
+        ax.set_title(title, fontsize=10, color=_INK, loc="left")
+        ax.set_xlabel("Spearman rho, elaboration rate vs reading position", fontsize=9,
+                      color=_INK_2)
+        ax.grid(axis="x", color=_GRID, lw=0.8)
+        ax.set_axisbelow(True)
+        for side in ("top", "right", "left"):
+            ax.spines[side].set_visible(False)
+        ax.spines["bottom"].set_color(_GRID)
+        ax.tick_params(colors=_INK_2, labelsize=8.5, length=0)
+    axes[0].set_yticks(range(len(_VARIANTS)))
+    axes[0].set_yticklabels([label for _, label in reversed(_VARIANTS)], fontsize=8.5,
+                            color=_INK)
+    handles = [plt.Line2D([], [], marker="o", ls="", color=c, markersize=8,
+                          markeredgecolor="white", label=f"{o} order")
+               for o, c in _ORDER_COLOUR.items()]
+    fig.legend(handles=handles, loc="upper right", frameon=False, fontsize=8.5, ncol=2)
+    fig.tight_layout(rect=(0, 0, 1, 0.93))
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out, dpi=200, facecolor="white")
+    plt.close(fig)
+    return out
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="dsg.eval.elaboration_trend", description=__doc__)
     p.add_argument("--out", default="audit/calculus/elaboration_trend.json")
     p.add_argument("--results", default="artifacts/hub/results")
+    p.add_argument("--figure", default="", help="draw from --out instead of replaying")
     args = p.parse_args(argv)
+    if args.figure:
+        print(f"wrote {figure(Path(args.out), Path(args.figure)).as_posix()}")
+        return 0
     inputs = [f for d in RUNS.values() for f in sorted(Path(d).glob("*.jsonl"))]
     out = {"provenance": provenance("dsg.eval.elaboration_trend", argv, {"shuffle": 0}, inputs),
            "pre_lexicon_rev": PRE_LEXICON, "runs": {}}

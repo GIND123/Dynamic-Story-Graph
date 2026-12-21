@@ -96,11 +96,28 @@ EMPHASISED = (
 TUNED = tuple(c for c in ORDER if c.startswith("tuned:"))
 
 
-def figure_violation_curve(payload: dict, out: Path) -> Path:
+def spread_labels(ys: list[float], gap: float) -> list[float]:
+    """End-label heights at least ``gap`` apart: each label sits at its line's end
+    unless the label below it is too close, in which case it moves up just enough."""
+    placed = list(ys)
+    previous = None
+    for i in sorted(range(len(ys)), key=lambda i: ys[i]):
+        if previous is not None:
+            placed[i] = max(ys[i], previous + gap)
+        previous = placed[i]
+    return placed
+
+
+def _detector_note(detector: str) -> str:
+    return "" if detector == "v1" else f", detector {detector}"
+
+
+def figure_violation_curve(payload: dict, out: Path, detector: str = "v1") -> Path:
     """The headline: how much of the planted canon each condition has broken."""
-    scores = score_runs(payload)
+    scores = score_runs(payload, detector)
     series = curves(scores)
     fig, ax = plt.subplots(figsize=(7.0, 4.4))
+    ends = []
     for condition in ORDER:
         ys = series.get(condition)
         if not ys:
@@ -114,24 +131,29 @@ def figure_violation_curve(payload: dict, out: Path) -> Path:
             linestyle=(0, (5, 2)) if condition in TUNED else "-",
             zorder=3 if focal else 2,
         )
-        ax.text(xs[-1] + 0.12, ys[-1], LABEL[condition], fontsize=8, va="center",
-                color=COLOR_FOR[condition] if focal else INK_SOFT)
+        ends.append((xs[-1], ys[-1], condition))
     ax.set_xlim(1, len(next(iter(series.values()))) + 6.5)
     ax.set_ylim(bottom=0)
+    low, high = ax.get_ylim()
+    for (x, _y, condition), placed in zip(
+            ends, spread_labels([y for _, y, _ in ends], 0.045 * (high - low)), strict=True):
+        ax.text(x + 0.12, placed, LABEL[condition], fontsize=8, va="center",
+                color=COLOR_FOR[condition] if condition in EMPHASISED else INK_SOFT)
     _style(
         ax,
         xlabel="chapter",
         ylabel="share of planted canon contradicted",
-        title="Canon broken as the story gets longer (lower is better)",
+        title=f"Canon broken as the story gets longer (lower is better{_detector_note(detector)})",
     )
     fig.tight_layout()
     return _save(fig, out)
 
 
-def figure_final_bars(payload: dict, out: Path) -> Path:
-    scores = score_runs(payload)
+def figure_final_bars(payload: dict, out: Path, detector: str = "v1") -> Path:
+    scores = score_runs(payload, detector)
     panels = [
-        ("violation_rate", "Canon contradicted by the end", "lower is better"),
+        ("violation_rate", f"Canon contradicted by the end{_detector_note(detector)}",
+         "lower is better"),
         ("restatement_rate", "Canon actively restated", "higher is better"),
         ("prompt_tokens_last", "Context tokens at the final chapter",
          "lower is cheaper"),
@@ -459,21 +481,21 @@ def _prose_section(payload: dict, comparisons: dict) -> str:
     return "\n".join(lines)
 
 
-def build_report(generation_json: Path, out_dir: Path) -> Path:
+def build_report(generation_json: Path, out_dir: Path, detector: str = "v1") -> Path:
     payload = json.loads(Path(generation_json).read_text(encoding="utf-8"))
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
     figs = out_dir / "figures"
-    figure_violation_curve(payload, figs / "gen1-canon-violation")
-    figure_final_bars(payload, figs / "gen2-final")
+    figure_violation_curve(payload, figs / "gen1-canon-violation", detector)
+    figure_final_bars(payload, figs / "gen2-final", detector)
 
-    scores = score_runs(payload)
+    scores = score_runs(payload, detector)
     meta = payload["meta"]
     body = [
         "# Generation: consistency at length",
         "",
         f"{meta['stories']} stories × {len(meta['conditions'])} memory conditions × "
-        f"{meta['chapters']} chapters, {meta['model']}. "
+        f"{meta['chapters']} chapters, {meta['model']}, detector {detector}. "
         f"Canon is stated in chapter 1 only; from chapter 2 each condition keeps "
         f"whatever its memory carries. Violations are deterministic string tests "
         f"against facts we planted, so no model or human judgement enters the "
