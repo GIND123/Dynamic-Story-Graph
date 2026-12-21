@@ -40,16 +40,27 @@ MEMORIES = (
     "beat-retrieval",   # + only the canon the *next beat* implicates
     "beat-hybrid",      # + that, and the previous chapter
     "beat-hybrid-repair",# + both, and the graph may reject a chapter
+    "canon-state",      # + a digest of a state seeded with the planted canon
+    "canon-hybrid",     # + that digest AND the previous chapter
+    "canon-hybrid-repair",# + both, and the graph may reject a chapter
 )
 
 STATE_MEMORIES = (
     "append-only-state", "dsg-state", "dsg-repair",
     "dsg-hybrid", "dsg-hybrid-repair",
     "beat-retrieval", "beat-hybrid", "beat-hybrid-repair",
+    "canon-state", "canon-hybrid", "canon-hybrid-repair",
 )
 
 # Memories whose chapter is checked against the graph before it is accepted.
-GUARDED_MEMORIES = ("dsg-repair", "dsg-hybrid-repair", "beat-hybrid-repair")
+GUARDED_MEMORIES = ("dsg-repair", "dsg-hybrid-repair", "beat-hybrid-repair",
+                    "canon-hybrid-repair")
+
+# Memories whose state starts from the planted canon, written in as AUTHORED
+# facts before chapter 1 (``dsg.generate.run.seed_canon``). Every other state
+# reads the canon back out of chapter 1, as a reader would; a writer already
+# knows it, and under dsg-state the read-back held about 4 of 8 facts.
+SEEDED_MEMORIES = ("canon-state", "canon-hybrid", "canon-hybrid-repair")
 
 # A condition is a (backbone variant, memory) pair, written "variant:memory".
 # Pairing them inside one run keeps every comparison within-story: the effect of
@@ -92,6 +103,19 @@ SELECTION_LADDER = (
     "base:last-chapter@bo4-random",       # same budget, chosen blind
     "base:last-chapter@bo4-graph",        # same budget, ranked by the graph
     "base:full-context",                  # strong baseline, five times the context
+)
+
+# The engine as a writer would run it: the canon is authored into the graph, not
+# read back from chapter 1, and prose cannot overwrite it. Ladder for the laptop
+# pilot (dsg.generate.local), against the incumbents it has to beat.
+CANON_LADDER = (
+    "base:none",
+    "base:last-chapter",
+    "base:full-context",
+    "base:dsg-hybrid",
+    "base:canon-state",
+    "base:canon-hybrid",
+    "base:canon-hybrid-repair",
 )
 
 RETRIEVAL_LADDER = (
@@ -312,7 +336,8 @@ def build_memory(
         if condition == "beat-retrieval" or not run.chapters:
             return digest
         return f"{digest}\n\nThe previous chapter:\n{run.chapters[-1]}"
-    if condition in ("dsg-hybrid", "dsg-hybrid-repair"):
+    if condition in ("dsg-hybrid", "dsg-hybrid-repair", "canon-hybrid",
+                     "canon-hybrid-repair"):
         # A digest and the recent text are not rivals. Forcing a choice between
         # them is an artefact of the ablation, not something a real writer would
         # do: the digest carries what must stay true, the previous chapter

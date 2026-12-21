@@ -76,6 +76,10 @@ class PolicyConfig:
     # Which SUPERSEDE/REVISE rule set ``_classify`` applies. v1 is the rule set
     # every published reading-study number used, kept unchanged.
     revision_rules: str = "v1"
+    # An AUTHORED assertion (the writer's plan) is never closed or rewritten by
+    # one read back from generated text: the clash is rejected and logged. A
+    # reading study never seeds AUTHORED facts, so it is unaffected.
+    protect_authored: bool = True
 
 
 POLICIES: dict[str, PolicyConfig] = {
@@ -399,6 +403,14 @@ class NarrativeState:
         ]
         conflicts = [a for a in conflicts if not (a.object == obj and a.polarity == cand.polarity)]
 
+        authored = [a for a in conflicts if a.certainty is Certainty.AUTHORED]
+        if authored and self.policy.protect_authored and cand.certainty is not Certainty.AUTHORED:
+            return self._record(
+                Op.NOOP, authored[0].id,
+                f"rejected {subject}.{predicate} = '{obj}': contradicts authored "
+                f"'{authored[0].object}'", rule="reject:authored",
+            )
+
         if not conflicts:
             self._assert_new(subject, predicate, str(obj), cand, rule="assert:open-slot")
             return Op.ASSERT
@@ -650,8 +662,11 @@ class NarrativeState:
         nothing and dropping a durable one costs the canon, so durable facts are
         never crowded out by churn.
         """
+        authored = {a.subject for a in self.assertions.values()
+                    if a.live and a.certainty is Certainty.AUTHORED}
         nodes = sorted(
-            self.live_entities(), key=lambda n: (-n.mention_count(), n.first_seen)
+            self.live_entities(),
+            key=lambda n: (n.id not in authored, -n.mention_count(), n.first_seen),
         )[:max_entities]
         by_subject: dict[str, list[Assertion]] = {}
         for a in self.assertions.values():
@@ -678,7 +693,10 @@ class NarrativeState:
                 by_subject.setdefault(a.subject, []).append(a)
 
         def durability(a: Assertion) -> tuple[int, float, int]:
-            if a.predicate.startswith("other:"):
+            # Authored canon first, then other immutable facts, then churn.
+            if a.certainty is Certainty.AUTHORED:
+                rank = -1
+            elif a.predicate.startswith("other:"):
                 rank = 2
             elif not is_mutable(a.predicate):
                 rank = 0
@@ -745,8 +763,11 @@ class NarrativeState:
 
     def digest(self, max_entities: int = 24) -> str:
         """Bounded, entity-focused state summary -- what the model may see."""
+        authored = {a.subject for a in self.assertions.values()
+                    if a.live and a.certainty is Certainty.AUTHORED}
         nodes = sorted(
-            self.live_entities(), key=lambda n: (-n.mention_count(), n.first_seen)
+            self.live_entities(),
+            key=lambda n: (n.id not in authored, -n.mention_count(), n.first_seen),
         )[:max_entities]
         lines = []
         for n in nodes:

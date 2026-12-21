@@ -15,6 +15,7 @@ from dsg.generate.canon import Premise, check_chapter
 from dsg.generate.conditions import (
     CONDITIONS,
     GUARDED_MEMORIES,
+    SEEDED_MEMORIES,
     STATE_MEMORIES,
     StoryRun,
     build_chapter_messages,
@@ -28,8 +29,8 @@ from dsg.lexicon import is_underspecified, is_valid_object, normalize_predicate
 from dsg.matching import classify_surface
 from dsg.policies.runner import apply_window
 from dsg.proposals import FactProposal, WindowProposal, is_plausible_entity
-from dsg.schemas import Span, Window
-from dsg.store import POLICIES, NarrativeState
+from dsg.schemas import Certainty, Span, Window
+from dsg.store import POLICIES, CandidateAssertion, NarrativeState
 
 # Which reading policy backs each state-carrying condition.
 POLICY_FOR = {
@@ -41,7 +42,15 @@ POLICY_FOR = {
     "beat-retrieval": "dsg-full",
     "beat-hybrid": "dsg-full",
     "beat-hybrid-repair": "dsg-full",
+    "canon-state": "dsg-full",
+    "canon-hybrid": "dsg-full",
+    "canon-hybrid-repair": "dsg-full",
 }
+
+# Canon kinds as the write-extraction prompt names them, so a fact read back
+# from a chapter lands on the same slot as the planted one.
+CANON_PREDICATE = {"eyes": "eye_colour", "hair": "hair_colour", "metal": "material",
+                   "trade": "occupation", "home": "birthplace"}
 
 
 @dataclass(slots=True)
@@ -94,10 +103,35 @@ def init_runs(
                 if memory in STATE_MEMORIES
                 else None
             )
+            if state is not None and memory in SEEDED_MEMORIES:
+                seed_canon(state, premise)
             runs.append(
                 StoryRun(story_id=premise.story_id, condition=condition, state=state)
             )
     return runs
+
+
+def seed_canon(state: NarrativeState, premise: Premise) -> None:
+    """Write the planted canon into the state before chapter 1, as AUTHORED facts.
+
+    The author knows the canon before any text exists. Reading it back out of
+    chapter 1 instead lets the extractor drop half of it and lets the calculus
+    follow the prose when the prose drifts. AUTHORED facts are committed and
+    cannot be closed by anything read back from generated text
+    (``PolicyConfig.protect_authored``).
+    """
+    span = Span(0, 0)
+    state.step(0, 0)
+    for fact in premise.canon:
+        subject = state.observe_entity(fact.subject, span=span)
+        if not subject:
+            continue
+        state.apply_assertion(CandidateAssertion(
+            subject=subject, predicate=CANON_PREDICATE.get(fact.kind, fact.kind),
+            object=fact.value, certainty=Certainty.AUTHORED, evidence=fact.statement,
+            span=span, confidence=1.0,
+        ))
+    state.close_step()
 
 
 def chapter_prompts(

@@ -72,6 +72,9 @@ class Certainty(StrEnum):
     NARRATED = "narrated"      # the narration asserts it
     REPORTED = "reported"      # a character asserts it (may be wrong or lying)
     IMPLIED = "implied"        # inferred, not stated
+    # The author's plan, given before any text: in writing, generated prose
+    # that contradicts it is an error in the prose, not news about the world.
+    AUTHORED = "authored"
 
 
 @dataclass(frozen=True, slots=True)
