@@ -107,8 +107,10 @@ What it shows, and what it cannot:
    on which every story agreed could pass. The counts are small (1 to 8 broken
    facts an arm). Eight chapters is also short enough for the previous chapter to
    carry most of the canon, which is the regime the state was never meant to win.
-   The test that settles it is the 30-story run at lengths where the full
-   transcript no longer fits (`docs/METHODOLOGY_V2.md` §3, E2).
+   The follow-up, 16 stories × 20 chapters on the laptop, puts the seeded graph
+   against the writer's own rolling summary, where a compact memory can be told
+   apart. Its plan and falsifier were fixed before the run (`docs/METHODOLOGY_V2.md`
+   §3.1), and that section explains why the 60-chapter E2 was withdrawn.
 
 Sections 1 to 6 below are the v1 record, kept as it was published. Read their
 numbers as v1 and their conclusions through the table above.

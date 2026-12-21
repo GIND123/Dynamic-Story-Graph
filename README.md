@@ -14,7 +14,7 @@ character `s`, a system may condition on `text[0:s]` and on state derived from
 `text[0:s]`, and on nothing else. It is enforced in code, on every item, and
 raises rather than warns.
 
-523 tests pass, 2 skipped, 34 expected failures (strict: the published v1 detector's
+525 tests pass, 2 skipped, 34 expected failures (strict: the published v1 detector's
 known defects). No LLM judge appears in any primary metric. No paid
 API is used anywhere in the pipeline. Every number below is generated from a
 committed artifact by the command printed beside it.
@@ -538,7 +538,7 @@ follow the evidence.
 
 ```bash
 python -m dsg doctor                      # environment check
-python -m pytest tests/ -q                # 523 passed, 2 skipped, 34 expected failures
+python -m pytest tests/ -q                # 525 passed, 2 skipped, 34 expected failures
 python -m dsg.eval.causal_audit --report tag-position   # §1
 python -m dsg report                      # regenerates every table from results.json
 ```
@@ -637,9 +637,13 @@ audited and replaced (§4.1).
    times and cleared the clash 4 times, and did not lower the rate. With 8
    stories the smallest exact p is 2/256, which Holm over six raises to 0.047:
    only a result on which every story agreed could pass. The pilot shows the
-   arms run and sizes the effect; it does not settle it. The test that does is
-   the 30-story run at lengths where the full transcript no longer fits (E2,
-   [`docs/METHODOLOGY_V2.md`](docs/METHODOLOGY_V2.md) §3).
+   arms run and sizes the effect; it does not settle it. The follow-up is
+   running now on the laptop: 16 stories × 20 chapters, with the seeded graph
+   against the writer's own rolling summary as the primary comparison. Its
+   analysis and falsifier were fixed before any chapter existed
+   ([`docs/METHODOLOGY_V2.md`](docs/METHODOLOGY_V2.md) §3.1). That section also
+   withdraws the 60-chapter E2. The full-transcript baseline is capped and always
+   keeps chapter 1, so a longer story never pushes the canon out of its prompt.
 3. **Citation verification** for the 2026 preprints the positioning rests on
    ([`paper/RELATED_WORK.md`](paper/RELATED_WORK.md)).
 

@@ -216,6 +216,21 @@ def run_ladder(premises: list[Premise], conditions: tuple[str, ...], chapters: i
     return payload(chapters)
 
 
+def keep_awake() -> bool:
+    """Ask Windows not to idle-sleep while this process runs; released on exit.
+
+    A ladder runs for hours, longer than a laptop's idle timer. Closing the lid
+    still sleeps the machine. Elsewhere this does nothing.
+    """
+    if sys.platform != "win32":
+        return False
+    import ctypes
+
+    es_continuous, es_system_required = 0x80000000, 0x00000001
+    return bool(ctypes.windll.kernel32.SetThreadExecutionState(
+        es_continuous | es_system_required))
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="dsg.generate.local", description=__doc__,
                                 formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -232,11 +247,15 @@ def main(argv: list[str] | None = None) -> int:
     p.add_argument("--num-ctx", type=int, default=12288)
     p.add_argument("--cache", default="artifacts/cache/ollama.sqlite")
     p.add_argument("--out", required=True)
+    p.add_argument("--keep-awake", action="store_true",
+                   help="on Windows, hold off idle sleep until the run ends")
     args = p.parse_args(argv)
     conditions = (tuple(c.strip() for c in args.conditions.split(",") if c.strip())
                   or LADDERS[args.ladder])
     premises = rotate_beats(build_premises(n=args.stories, n_canon=args.n_canon,
                                            seed=args.seed), args.beat_rotation)
+    if args.keep_awake and keep_awake():
+        print("[local] idle sleep held off until this run ends", flush=True)
     llm = Ollama(args.model, args.host, Path(args.cache), args.num_ctx)
     print(f"[local] {len(premises)} stories x {len(conditions)} conditions x "
           f"{args.chapters} chapters, model={args.model}", flush=True)

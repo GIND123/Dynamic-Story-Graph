@@ -56,3 +56,30 @@ def test_refuses_an_unfinished_run(tmp_path):
                                 "premises": [], "records": []}), encoding="utf-8")
     with pytest.raises(SystemExit, match="incomplete"):
         analyse(path, n_boot=10)
+
+
+def test_e2_plan_is_a_family_of_three_with_the_summary_comparison_first():
+    from dsg.eval.pilot import PLANS
+
+    plan = PLANS["e2-laptop"]
+    arms = {c for pair in plan.comparisons for c in pair}
+    assert arms == {"base:last-chapter", "base:full-context", "base:rolling-summary",
+                    "base:canon-state", "base:canon-hybrid"}
+    rates = {c: [0.2] * 16 for c in arms}
+    rates["base:canon-state"] = [0.0] * 16
+    rows = compare(_scores(rates), n_boot=200, plan=plan)
+    assert [r["primary"] for r in rows] == [True, False, False]
+    assert rows[0]["comparison"] == "base:canon-state_vs_base:rolling-summary"
+    # 16 stories all one way: exact p = 2 / 2^16, Holm over three.
+    assert rows[0]["p_holm"] == pytest.approx(3 * 2 / 2**16)
+
+
+def test_curve_reads_the_cumulative_share_at_each_chapter(monkeypatch):
+    from types import SimpleNamespace
+
+    from dsg.eval import pilot
+
+    runs = [SimpleNamespace(condition="a", cumulative=[0.0, 0.125, 0.25]),
+            SimpleNamespace(condition="a", cumulative=[0.0, 0.0, 0.125])]
+    monkeypatch.setattr(pilot, "score_runs", lambda payload, detector: runs)
+    assert pilot.curve({}, (1, 3)) == {"a": {"1": 0.0, "3": 0.1875}}

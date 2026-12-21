@@ -271,6 +271,52 @@ Caveat to state in the paper: the ladder covered six models
 and **not** Qwen2.5-3B, the generator. The ~7.3K figure is a nearby proxy, not a
 measurement of our generator. E2 should ladder the generator itself first.
 
+### 3.1 E2 on the laptop (fixed 2026-12-21, before any of its chapters existed)
+
+**The premise above does not hold for this baseline.** `full-context` is not the
+raw transcript: `_truncate_head_and_tail` (`dsg/generate/conditions.py`) caps it
+at 24,000 characters and always keeps chapter 1, where the canon is planted.
+That cap is why v1's transcript peaked at 5.3–5.4k tokens. At 60 chapters it
+would still peak there, below the ~7.3k proxy, with the canon still verbatim
+in the prompt. Running 60 chapters would not show the baseline degrading.
+Going past 20 chapters also means writing new beats, because each premise has
+20 and they wrap. The 60-chapter falsifier above is therefore withdrawn as
+stated. A test of a baseline that degrades needs a raw-transcript arm with no
+head kept; that is not run here.
+
+**What is run.** The question the published runs left open is whether a compact
+graph loses to a compact summary because the graph never held the canon. The
+read-back digest lost to the writer's own rolling summary by 0.121 (v2, Holm p
+0.001). The seeded arms (`canon-*`) hold all of it. The run is `python -m
+dsg.generate.local --keep-awake` with Qwen2.5-3B-Instruct at 4 bits through
+Ollama. It has 16 stories × 20 chapters of about 500 words, at the published
+length, and five arms: `last-chapter`, `full-context`, `rolling-summary`,
+`canon-state` and `canon-hybrid`. It is scored by detector v2 and compared only
+within itself.
+
+**Analysis** (`dsg/eval/pilot.py`, plan `e2-laptop`). Exact paired sign-flip
+test over stories, Holm over three, on violation rate:
+
+| | comparison | question |
+|---|---|---|
+| primary | `canon-state` − `rolling-summary` | a seeded graph against the writer's own summary, both compact |
+| secondary | `canon-hybrid` − `last-chapter` | does the seeded graph add to recent prose? |
+| secondary | `canon-hybrid` − `full-context` | does it match the transcript at about a quarter of the tokens? |
+
+The share of the canon broken by chapters 5, 10, 15 and 20 is reported per arm
+as a description, with no tests.
+
+**Falsifier.** If `canon-state` does not beat `rolling-summary` (Holm p < 0.05),
+then the compact graph's loss is not explained by the state failing to hold the
+canon. Seeding fixes the state, and the writer still does no better with it than
+with a summary it keeps itself.
+
+**Prediction, stated and not tested.** `canon-hybrid` ≈ `last-chapter`. At this
+length the previous chapter already keeps the canon to 3–5% broken. With 16
+stories even a graph that broke nothing could not separate from it, because most
+stories break nothing in either arm. That comparison is reported, but it is not
+where this run has power.
+
 ---
 
 ## 4. Compute plan
