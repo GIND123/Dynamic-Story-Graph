@@ -977,6 +977,269 @@
         "n_unsure": 0,
         "unsure_by_stratum": {},
         "stratum_population": 75
+      },
+      "passage|v1_violation_precision": {
+        "estimate": 0.119799,
+        "ci95": [
+          0.075555,
+          0.175545
+        ],
+        "unsure_both_ways": [
+          0.11795,
+          0.133268
+        ],
+        "n_rows": 300,
+        "n_unsure": 5,
+        "unsure_by_stratum": {
+          "flagged_violation|base:append-only-state|trade": 1,
+          "flagged_violation|base:beat-hybrid-repair|metal": 1,
+          "flagged_violation|base:dsg-hybrid|eyes": 1,
+          "flagged_violation|base:last-chapter@bo4-graph|metal": 1,
+          "flagged_violation|tuned:full-context|eyes": 1
+        }
+      },
+      "passage|v1_violation_recall": {
+        "estimate": 0.686662,
+        "ci95": [
+          0.474557,
+          0.943651
+        ],
+        "unsure_both_ways": [
+          0.683307,
+          0.709119
+        ],
+        "n_rows": 450,
+        "n_unsure": 5,
+        "unsure_by_stratum": {
+          "flagged_violation|base:append-only-state|trade": 1,
+          "flagged_violation|base:beat-hybrid-repair|metal": 1,
+          "flagged_violation|base:dsg-hybrid|eyes": 1,
+          "flagged_violation|base:last-chapter@bo4-graph|metal": 1,
+          "flagged_violation|tuned:full-context|eyes": 1
+        }
+      },
+      "passage|v1_violation_precision|kind=eyes": {
+        "estimate": 0.065471,
+        "ci95": [
+          0.009576,
+          0.145281
+        ],
+        "unsure_both_ways": [
+          0.065406,
+          0.080976
+        ],
+        "n_rows": 77,
+        "n_unsure": 2,
+        "unsure_by_stratum": {
+          "flagged_violation|base:dsg-hybrid|eyes": 1,
+          "flagged_violation|tuned:full-context|eyes": 1
+        }
+      },
+      "passage|v1_violation_precision|kind=hair": {
+        "estimate": 0.3643,
+        "ci95": [
+          0.201115,
+          0.538887
+        ],
+        "unsure_both_ways": [
+          0.3643,
+          0.3643
+        ],
+        "n_rows": 70,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "passage|v1_violation_precision|kind=metal": {
+        "estimate": 0.257007,
+        "ci95": [
+          0.134362,
+          0.407885
+        ],
+        "unsure_both_ways": [
+          0.249845,
+          0.263431
+        ],
+        "n_rows": 77,
+        "n_unsure": 2,
+        "unsure_by_stratum": {
+          "flagged_violation|base:beat-hybrid-repair|metal": 1,
+          "flagged_violation|base:last-chapter@bo4-graph|metal": 1
+        }
+      },
+      "passage|v1_violation_precision|kind=trade": {
+        "estimate": 0.045427,
+        "ci95": [
+          0.004475,
+          0.113947
+        ],
+        "unsure_both_ways": [
+          0.045427,
+          0.064235
+        ],
+        "n_rows": 76,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "flagged_violation|base:append-only-state|trade": 1
+        }
+      },
+      "passage|v2_violation_precision": {
+        "estimate": 0.874563,
+        "ci95": [
+          0.72427,
+          0.978171
+        ],
+        "unsure_both_ways": [
+          0.860211,
+          0.875668
+        ],
+        "n_rows": 52,
+        "n_unsure": 2,
+        "unsure_by_stratum": {
+          "flagged_violation|base:last-chapter@bo4-graph|metal": 1,
+          "flagged_violation|tuned:full-context|eyes": 1
+        }
+      },
+      "passage|v2_violation_recall": {
+        "estimate": 0.621822,
+        "ci95": [
+          0.414246,
+          0.833162
+        ],
+        "unsure_both_ways": [
+          0.578786,
+          0.62783
+        ],
+        "n_rows": 450,
+        "n_unsure": 5,
+        "unsure_by_stratum": {
+          "flagged_violation|base:append-only-state|trade": 1,
+          "flagged_violation|base:beat-hybrid-repair|metal": 1,
+          "flagged_violation|base:dsg-hybrid|eyes": 1,
+          "flagged_violation|base:last-chapter@bo4-graph|metal": 1,
+          "flagged_violation|tuned:full-context|eyes": 1
+        }
+      },
+      "passage|v2_violation_precision|kind=eyes": {
+        "estimate": 0.64353,
+        "ci95": [
+          0.01111,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.641553,
+          0.644147
+        ],
+        "n_rows": 8,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "flagged_violation|tuned:full-context|eyes": 1
+        }
+      },
+      "passage|v2_violation_precision|kind=hair": {
+        "estimate": 0.986941,
+        "ci95": [
+          0.926015,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.986941,
+          0.986941
+        ],
+        "n_rows": 23,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "passage|v2_violation_precision|kind=metal": {
+        "estimate": 0.945084,
+        "ci95": [
+          0.781227,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.903561,
+          0.946414
+        ],
+        "n_rows": 17,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "flagged_violation|base:last-chapter@bo4-graph|metal": 1
+        }
+      },
+      "passage|v2_violation_precision|kind=trade": {
+        "estimate": 0.96467,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.96467,
+          0.96467
+        ],
+        "n_rows": 4,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "passage|v1_restatement_precision": {
+        "estimate": 0.90774,
+        "ci95": [
+          0.836063,
+          0.960073
+        ],
+        "unsure_both_ways": [
+          0.907281,
+          0.907969
+        ],
+        "n_rows": 160,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "unflagged_mention|metal|suppressed_by_true_value": 1
+        }
+      },
+      "passage|v1_restatement_recall": {
+        "estimate": 0.878862,
+        "ci95": [
+          0.675873,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.878808,
+          0.878889
+        ],
+        "n_rows": 250,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "unflagged_mention|metal|suppressed_by_true_value": 1
+        }
+      },
+      "passage|v2_restatement_precision": {
+        "estimate": 0.975495,
+        "ci95": [
+          0.932095,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.975481,
+          0.975481
+        ],
+        "n_rows": 98,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "passage|v2_restatement_recall": {
+        "estimate": 0.764824,
+        "ci95": [
+          0.570931,
+          0.917127
+        ],
+        "unsure_both_ways": [
+          0.764211,
+          0.76472
+        ],
+        "n_rows": 250,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "unflagged_mention|metal|suppressed_by_true_value": 1
+        }
       }
     },
     "dev": {
@@ -1885,6 +2148,246 @@
         "n_unsure": 0,
         "unsure_by_stratum": {},
         "stratum_population": 75
+      },
+      "passage|v1_violation_precision": {
+        "estimate": 0.117041,
+        "ci95": [
+          0.051578,
+          0.201677
+        ],
+        "unsure_both_ways": [
+          0.116893,
+          0.122723
+        ],
+        "n_rows": 148,
+        "n_unsure": 2,
+        "unsure_by_stratum": {
+          "flagged_violation|base:beat-hybrid-repair|metal": 1,
+          "flagged_violation|base:last-chapter@bo4-graph|metal": 1
+        }
+      },
+      "passage|v1_violation_recall": {
+        "estimate": 0.563882,
+        "ci95": [
+          0.311274,
+          0.913743
+        ],
+        "unsure_both_ways": [
+          0.561044,
+          0.572992
+        ],
+        "n_rows": 217,
+        "n_unsure": 2,
+        "unsure_by_stratum": {
+          "flagged_violation|base:beat-hybrid-repair|metal": 1,
+          "flagged_violation|base:last-chapter@bo4-graph|metal": 1
+        }
+      },
+      "passage|v1_violation_precision|kind=eyes": {
+        "estimate": 0.070359,
+        "ci95": [
+          0.0,
+          0.181299
+        ],
+        "unsure_both_ways": [
+          0.071176,
+          0.071176
+        ],
+        "n_rows": 43,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "passage|v1_violation_precision|kind=hair": {
+        "estimate": 0.210816,
+        "ci95": [
+          0.0,
+          0.518763
+        ],
+        "unsure_both_ways": [
+          0.210816,
+          0.210816
+        ],
+        "n_rows": 22,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "passage|v1_violation_precision|kind=metal": {
+        "estimate": 0.367006,
+        "ci95": [
+          0.154011,
+          0.572519
+        ],
+        "unsure_both_ways": [
+          0.357371,
+          0.385648
+        ],
+        "n_rows": 43,
+        "n_unsure": 2,
+        "unsure_by_stratum": {
+          "flagged_violation|base:beat-hybrid-repair|metal": 1,
+          "flagged_violation|base:last-chapter@bo4-graph|metal": 1
+        }
+      },
+      "passage|v1_violation_precision|kind=trade": {
+        "estimate": 0.006851,
+        "ci95": [
+          0.0,
+          0.019082
+        ],
+        "unsure_both_ways": [
+          0.007014,
+          0.007014
+        ],
+        "n_rows": 40,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "passage|v2_violation_precision": {
+        "estimate": 0.966136,
+        "ci95": [
+          0.854286,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.941882,
+          0.96661
+        ],
+        "n_rows": 22,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "flagged_violation|base:last-chapter@bo4-graph|metal": 1
+        }
+      },
+      "passage|v2_violation_recall": {
+        "estimate": 0.572795,
+        "ci95": [
+          0.283273,
+          0.861996
+        ],
+        "unsure_both_ways": [
+          0.562689,
+          0.576354
+        ],
+        "n_rows": 217,
+        "n_unsure": 2,
+        "unsure_by_stratum": {
+          "flagged_violation|base:beat-hybrid-repair|metal": 1,
+          "flagged_violation|base:last-chapter@bo4-graph|metal": 1
+        }
+      },
+      "passage|v2_violation_precision|kind=eyes": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 2,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "passage|v2_violation_precision|kind=hair": {
+        "estimate": 0.991459,
+        "ci95": [
+          0.675676,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.991459,
+          0.991459
+        ],
+        "n_rows": 7,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "passage|v2_violation_precision|kind=metal": {
+        "estimate": 0.916407,
+        "ci95": [
+          0.640871,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.855034,
+          0.91945
+        ],
+        "n_rows": 12,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "flagged_violation|base:last-chapter@bo4-graph|metal": 1
+        }
+      },
+      "passage|v2_violation_precision|kind=trade": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 1,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "passage|v1_restatement_precision": {
+        "estimate": 0.846214,
+        "ci95": [
+          0.671896,
+          0.952363
+        ],
+        "unsure_both_ways": [
+          0.846137,
+          0.846137
+        ],
+        "n_rows": 81,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "passage|v1_restatement_recall": {
+        "estimate": 0.764466,
+        "ci95": [
+          0.42213,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.764359,
+          0.764359
+        ],
+        "n_rows": 127,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "passage|v2_restatement_precision": {
+        "estimate": 0.964026,
+        "ci95": [
+          0.869574,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.964005,
+          0.964005
+        ],
+        "n_rows": 57,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "passage|v2_restatement_recall": {
+        "estimate": 0.744483,
+        "ci95": [
+          0.401113,
+          0.986827
+        ],
+        "unsure_both_ways": [
+          0.744367,
+          0.744367
+        ],
+        "n_rows": 127,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
       }
     },
     "test": {
@@ -2788,6 +3291,257 @@
         "n_unsure": 0,
         "unsure_by_stratum": {},
         "stratum_population": 75
+      },
+      "passage|v1_violation_precision": {
+        "estimate": 0.123898,
+        "ci95": [
+          0.067913,
+          0.197882
+        ],
+        "unsure_both_ways": [
+          0.119483,
+          0.148548
+        ],
+        "n_rows": 152,
+        "n_unsure": 3,
+        "unsure_by_stratum": {
+          "flagged_violation|base:append-only-state|trade": 1,
+          "flagged_violation|base:dsg-hybrid|eyes": 1,
+          "flagged_violation|tuned:full-context|eyes": 1
+        }
+      },
+      "passage|v1_violation_recall": {
+        "estimate": 0.989031,
+        "ci95": [
+          0.958374,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.988798,
+          0.99097
+        ],
+        "n_rows": 233,
+        "n_unsure": 3,
+        "unsure_by_stratum": {
+          "flagged_violation|base:append-only-state|trade": 1,
+          "flagged_violation|base:dsg-hybrid|eyes": 1,
+          "flagged_violation|tuned:full-context|eyes": 1
+        }
+      },
+      "passage|v1_violation_precision|kind=eyes": {
+        "estimate": 0.055042,
+        "ci95": [
+          0.0,
+          0.156284
+        ],
+        "unsure_both_ways": [
+          0.053527,
+          0.101152
+        ],
+        "n_rows": 34,
+        "n_unsure": 2,
+        "unsure_by_stratum": {
+          "flagged_violation|base:dsg-hybrid|eyes": 1,
+          "flagged_violation|tuned:full-context|eyes": 1
+        }
+      },
+      "passage|v1_violation_precision|kind=hair": {
+        "estimate": 0.438977,
+        "ci95": [
+          0.252505,
+          0.627196
+        ],
+        "unsure_both_ways": [
+          0.438977,
+          0.438977
+        ],
+        "n_rows": 48,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "passage|v1_violation_precision|kind=metal": {
+        "estimate": 0.15689,
+        "ci95": [
+          0.056038,
+          0.332565
+        ],
+        "unsure_both_ways": [
+          0.150395,
+          0.150395
+        ],
+        "n_rows": 34,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "passage|v1_violation_precision|kind=trade": {
+        "estimate": 0.104947,
+        "ci95": [
+          0.0,
+          0.265943
+        ],
+        "unsure_both_ways": [
+          0.101313,
+          0.147482
+        ],
+        "n_rows": 36,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "flagged_violation|base:append-only-state|trade": 1
+        }
+      },
+      "passage|v2_violation_precision": {
+        "estimate": 0.741121,
+        "ci95": [
+          0.481427,
+          0.981341
+        ],
+        "unsure_both_ways": [
+          0.739655,
+          0.741427
+        ],
+        "n_rows": 30,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "flagged_violation|tuned:full-context|eyes": 1
+        }
+      },
+      "passage|v2_violation_recall": {
+        "estimate": 0.742561,
+        "ci95": [
+          0.526796,
+          0.921551
+        ],
+        "unsure_both_ways": [
+          0.611677,
+          0.758138
+        ],
+        "n_rows": 233,
+        "n_unsure": 3,
+        "unsure_by_stratum": {
+          "flagged_violation|base:append-only-state|trade": 1,
+          "flagged_violation|base:dsg-hybrid|eyes": 1,
+          "flagged_violation|tuned:full-context|eyes": 1
+        }
+      },
+      "passage|v2_violation_precision|kind=eyes": {
+        "estimate": 0.250383,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.247658,
+          0.253104
+        ],
+        "n_rows": 6,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "flagged_violation|tuned:full-context|eyes": 1
+        }
+      },
+      "passage|v2_violation_precision|kind=hair": {
+        "estimate": 0.97754,
+        "ci95": [
+          0.91554,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.97754,
+          0.97754
+        ],
+        "n_rows": 16,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "passage|v2_violation_precision|kind=metal": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 5,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "passage|v2_violation_precision|kind=trade": {
+        "estimate": 0.940689,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.940689,
+          0.940689
+        ],
+        "n_rows": 3,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "passage|v1_restatement_precision": {
+        "estimate": 0.959351,
+        "ci95": [
+          0.916026,
+          0.986271
+        ],
+        "unsure_both_ways": [
+          0.958526,
+          0.959789
+        ],
+        "n_rows": 79,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "unflagged_mention|metal|suppressed_by_true_value": 1
+        }
+      },
+      "passage|v1_restatement_recall": {
+        "estimate": 0.98829,
+        "ci95": [
+          0.960906,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.988285,
+          0.9883
+        ],
+        "n_rows": 123,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "unflagged_mention|metal|suppressed_by_true_value": 1
+        }
+      },
+      "passage|v2_restatement_precision": {
+        "estimate": 0.986148,
+        "ci95": [
+          0.952602,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.986141,
+          0.986141
+        ],
+        "n_rows": 41,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "passage|v2_restatement_recall": {
+        "estimate": 0.784281,
+        "ci95": [
+          0.628234,
+          0.88964
+        ],
+        "unsure_both_ways": [
+          0.783168,
+          0.784188
+        ],
+        "n_rows": 123,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "unflagged_mention|metal|suppressed_by_true_value": 1
+        }
       }
     }
   },
@@ -2798,7 +3552,7 @@
       "bootstrap": 0
     },
     "git": {
-      "commit": "77977d6f1986c42048a3c6cee7374fadba93d586",
+      "commit": "32eadbda120bf1b9eb9e07e56c1604c0b6446a39",
       "dsg_tree_dirty": false
     },
     "python": "3.12.10",
