@@ -1,0 +1,179 @@
+{
+  "provenance": {
+    "command": "python -m dsg.eval.pilot",
+    "seeds": {
+      "bootstrap": 0
+    },
+    "git": {
+      "commit": "fd69479adbdbd9af1712bc71ed778778dd0d141e",
+      "dsg_tree_dirty": false
+    },
+    "python": "3.12.10",
+    "inputs": {
+      "artifacts/generation/local-canon-pilot.json": "343bbceb42e8516f59617b8df51d5afffeaf78063db1a40e04b31166d7f95942"
+    }
+  },
+  "detector": "v2",
+  "n_boot": 100000,
+  "alpha": 0.05,
+  "test": "exact paired sign-flip randomization, two-sided on the mean",
+  "family": "the six comparisons in dsg.eval.pilot.COMPARISONS, violation rate",
+  "meta": {
+    "stories": 8,
+    "chapters": 8,
+    "words": 500,
+    "model": "qwen2.5:3b-instruct",
+    "repairs_attempted": 9,
+    "repairs_accepted": 4
+  },
+  "arms": {
+    "base:last-chapter": {
+      "violation_rate": 0.015625,
+      "canon_capture": 0.0,
+      "on_premise": 1.0,
+      "restatement_rate": 0.40625,
+      "prompt_tokens_last": 1030.875,
+      "n_stories": 8
+    },
+    "base:full-context": {
+      "violation_rate": 0.078125,
+      "canon_capture": 0.0,
+      "on_premise": 1.0,
+      "restatement_rate": 0.390625,
+      "prompt_tokens_last": 4781.0,
+      "n_stories": 8
+    },
+    "base:dsg-state": {
+      "violation_rate": 0.125,
+      "canon_capture": 0.265625,
+      "on_premise": 1.0,
+      "restatement_rate": 0.390625,
+      "prompt_tokens_last": 365.375,
+      "n_stories": 8
+    },
+    "base:dsg-hybrid": {
+      "violation_rate": 0.125,
+      "canon_capture": 0.296875,
+      "on_premise": 1.0,
+      "restatement_rate": 0.375,
+      "prompt_tokens_last": 1164.5,
+      "n_stories": 8
+    },
+    "base:canon-state": {
+      "violation_rate": 0.078125,
+      "canon_capture": 1.0,
+      "on_premise": 1.0,
+      "restatement_rate": 0.6875,
+      "prompt_tokens_last": 365.75,
+      "n_stories": 8
+    },
+    "base:canon-hybrid": {
+      "violation_rate": 0.078125,
+      "canon_capture": 1.0,
+      "on_premise": 1.0,
+      "restatement_rate": 0.484375,
+      "prompt_tokens_last": 1269.0,
+      "n_stories": 8
+    },
+    "base:canon-hybrid-repair": {
+      "violation_rate": 0.09375,
+      "canon_capture": 1.0,
+      "on_premise": 1.0,
+      "restatement_rate": 0.515625,
+      "prompt_tokens_last": 1278.25,
+      "n_stories": 8
+    }
+  },
+  "comparisons": [
+    {
+      "comparison": "base:canon-state_vs_base:dsg-state",
+      "primary": true,
+      "metric": "violation_rate",
+      "n_stories": 8,
+      "mean_delta": -0.046875,
+      "ci_bootstrap": [
+        -0.140625,
+        0.0625
+      ],
+      "p_raw": 0.59375,
+      "stories_a_better": 5,
+      "stories_b_better": 2,
+      "p_holm": 1.0
+    },
+    {
+      "comparison": "base:canon-state_vs_base:last-chapter",
+      "primary": false,
+      "metric": "violation_rate",
+      "n_stories": 8,
+      "mean_delta": 0.0625,
+      "ci_bootstrap": [
+        0.015625,
+        0.125
+      ],
+      "p_raw": 0.25,
+      "stories_a_better": 0,
+      "stories_b_better": 3,
+      "p_holm": 1.0
+    },
+    {
+      "comparison": "base:canon-hybrid_vs_base:dsg-hybrid",
+      "primary": false,
+      "metric": "violation_rate",
+      "n_stories": 8,
+      "mean_delta": -0.046875,
+      "ci_bootstrap": [
+        -0.125,
+        0.03125
+      ],
+      "p_raw": 0.53125,
+      "stories_a_better": 4,
+      "stories_b_better": 2,
+      "p_holm": 1.0
+    },
+    {
+      "comparison": "base:canon-hybrid_vs_base:last-chapter",
+      "primary": false,
+      "metric": "violation_rate",
+      "n_stories": 8,
+      "mean_delta": 0.0625,
+      "ci_bootstrap": [
+        0.0,
+        0.15625
+      ],
+      "p_raw": 0.5,
+      "stories_a_better": 0,
+      "stories_b_better": 2,
+      "p_holm": 1.0
+    },
+    {
+      "comparison": "base:canon-hybrid_vs_base:full-context",
+      "primary": false,
+      "metric": "violation_rate",
+      "n_stories": 8,
+      "mean_delta": 0.0,
+      "ci_bootstrap": [
+        -0.09375,
+        0.109375
+      ],
+      "p_raw": 1.0,
+      "stories_a_better": 4,
+      "stories_b_better": 2,
+      "p_holm": 1.0
+    },
+    {
+      "comparison": "base:canon-hybrid-repair_vs_base:canon-hybrid",
+      "primary": false,
+      "metric": "violation_rate",
+      "n_stories": 8,
+      "mean_delta": 0.015625,
+      "ci_bootstrap": [
+        -0.03125,
+        0.0625
+      ],
+      "p_raw": 1.0,
+      "stories_a_better": 1,
+      "stories_b_better": 2,
+      "p_holm": 1.0
+    }
+  ]
+}

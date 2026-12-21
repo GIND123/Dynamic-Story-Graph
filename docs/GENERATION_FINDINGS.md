@@ -58,9 +58,57 @@ prose as it drifted, from 4.0 of 8 facts at chapter 1 to 2.7 at chapter 20. The
 reader's calculus treats every fact as a belief that later text may revise; a
 writer's canon is not a belief. The `canon-*` arms (`dsg/generate/conditions.py`)
 seed the graph with the planted canon as `AUTHORED` facts, which nothing read
-back from generated text can close (`PolicyConfig.protect_authored`). A laptop
-pilot of those arms (`python -m dsg.generate.local`) is reported in the README,
-§10.
+back from generated text can close (`PolicyConfig.protect_authored`).
+
+### 0.1 Laptop pilot of the seeded canon (pilot, not a result)
+
+8 stories × 8 chapters of about 500 words, Qwen2.5-3B-Instruct at 4 bits through
+Ollama on an 8 GB laptop GPU, scored by detector v2. A 4-bit local model is not
+the bf16 model of the published runs, so the pilot is compared only within
+itself. The comparisons, the family and the test were fixed in
+`dsg/eval/pilot.py` and committed while it ran, before any chapter was scored; the summary is
+`audit/generation/local_canon_pilot.{json,md}`.
+
+| arm | facts broken (of 64) | violation rate | canon in state | restated | prompt tokens |
+|---|---|---|---|---|---|
+| previous chapter | 1 | 0.016 | — | 0.406 | 1,031 |
+| full transcript | 5 | 0.078 | — | 0.391 | 4,781 |
+| state (read back) | 8 | 0.125 | 0.266 | 0.391 | 365 |
+| state + previous chapter | 8 | 0.125 | 0.297 | 0.375 | 1,164 |
+| seeded state | 5 | 0.078 | 1.000 | 0.688 | 366 |
+| seeded state + previous chapter | 5 | 0.078 | 1.000 | 0.484 | 1,269 |
+| same, with repair | 6 | 0.094 | 1.000 | 0.516 | 1,278 |
+
+| comparison (violation rate) | Δ | sign-flip p | Holm p | stories a / b better |
+|---|---|---|---|---|
+| **seeded state − state** (primary) | −0.047 | 0.594 | 1.000 | 5 / 2 |
+| seeded state − previous chapter | +0.062 | 0.250 | 1.000 | 0 / 3 |
+| seeded + previous − state + previous | −0.047 | 0.531 | 1.000 | 4 / 2 |
+| seeded + previous − previous chapter | +0.062 | 0.500 | 1.000 | 0 / 2 |
+| seeded + previous − full transcript | +0.000 | 1.000 | 1.000 | 4 / 2 |
+| repair − no repair | +0.016 | 1.000 | 1.000 | 1 / 2 |
+
+What it shows, and what it cannot:
+
+1. **Seeding fixes the state, not the writer.** The seeded arms hold every
+   planted fact at every chapter; the read-back state holds 0.27–0.30. The
+   writer still breaks 5 of 64 facts with the canon in its prompt, against 8
+   without. The direction favours seeding, in 5 of the 7 stories where the arms
+   differ, but nothing is significant.
+2. **The previous chapter is still the arm to beat.** It broke 1 fact of 64. No
+   arm with a state did better, and no story favoured a seeded arm over it.
+3. **The seeded writer restates the canon more** (0.688 of facts against
+   0.391), so it has more chances to get one wrong. A per-mention rate was not in
+   the fixed family and is not tested here.
+4. **Repair did not help.** It fired 9 times and cleared the clash on
+   re-extraction 4 times; the repaired arm broke one fact more.
+5. **The pilot cannot settle any of this.** With 8 stories the smallest exact
+   two-sided p is 2/256; Holm over six raises it to 0.047, so only a comparison
+   on which every story agreed could pass. The counts are small (1 to 8 broken
+   facts an arm). Eight chapters is also short enough for the previous chapter to
+   carry most of the canon, which is the regime the state was never meant to win.
+   The test that settles it is the 30-story run at lengths where the full
+   transcript no longer fits (`docs/METHODOLOGY_V2.md` §3, E2).
 
 Sections 1 to 6 below are the v1 record, kept as it was published. Read their
 numbers as v1 and their conclusions through the table above.

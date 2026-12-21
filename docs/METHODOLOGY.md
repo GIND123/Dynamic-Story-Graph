@@ -124,7 +124,10 @@ the moment of writing, and in the state-only arm the calculus followed the
 drifting prose, from 4.0 of 8 facts at chapter 1 to 2.7 at chapter 20. A reader's
 calculus treats every fact as revisable; a writer's canon is not. The `canon-*`
 arms seed the graph with the planted canon as `AUTHORED` facts that nothing read
-back from generated text can close; their laptop pilot is in the README, §10.
+back from generated text can close. Their 8-story laptop pilot
+(`docs/GENERATION_FINDINGS.md` §0.1) found the seeded state held all of the canon
+but the writer still broke 5 of 64 facts, against 8 read back and 1 for the
+previous chapter; nothing there is significant.
 
 **It does not replicate a published negative.** The Narrative World Model's State
 Memory condition (0.358 against 0.898 for query-conditioned retrieval) is a
