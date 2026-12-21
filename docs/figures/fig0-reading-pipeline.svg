@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1720" height="1080" viewBox="0 0 1720 1080" font-family="Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#444"/>
+    </marker>
+    <marker id="ahk" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#111"/>
+    </marker>
+    <linearGradient id="bar" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff1a00"/>
+      <stop offset="0.35" stop-color="#c24a00"/>
+      <stop offset="0.65" stop-color="#7c9a00"/>
+      <stop offset="1" stop-color="#33ff00"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1720" height="1080" fill="#ffffff"/>
+
+  <!-- ============ Row 1: window-only ============ -->
+  <text x="435" y="92" text-anchor="middle" font-size="36" font-weight="700" fill="#111">Window-only</text>
+  <rect x="30" y="140" width="170" height="80" rx="24" fill="#f3f3f3" stroke="#111" stroke-width="5"/>
+  <text x="115" y="181" text-anchor="middle" dominant-baseline="central" font-size="30" fill="#111">Window k</text>
+  <line x1="200" y1="180" x2="262" y2="180" stroke="#444" stroke-width="5" marker-end="url(#ah)"/>
+  <rect x="270" y="112" width="330" height="136" rx="12" fill="#fff" stroke="#555" stroke-width="2"/>
+  <rect x="298" y="140" width="274" height="80" fill="#dde1f4" stroke="#111" stroke-width="6"/>
+  <text x="435" y="181" text-anchor="middle" dominant-baseline="central" font-size="32" fill="#5566c0">LLM proposes</text>
+  <line x1="600" y1="180" x2="662" y2="180" stroke="#444" stroke-width="5" marker-end="url(#ah)"/>
+  <rect x="670" y="142" width="180" height="76" rx="10" fill="#a855d6" stroke="#111" stroke-width="4"/>
+  <text x="760" y="181" text-anchor="middle" dominant-baseline="central" font-size="32" font-weight="700" fill="#fff">State k</text>
+  <text x="880" y="170" font-size="21" fill="#555">Nothing carried to window k+1.</text>
+  <text x="880" y="200" font-size="21" fill="#555">Contradictory slots: <tspan font-weight="700" fill="#111">0.113</tspan></text>
+
+  <line x1="20" y1="292" x2="1370" y2="292" stroke="#777" stroke-width="3" stroke-dasharray="9 9"/>
+
+  <!-- ============ Row 2: append-only ============ -->
+  <text x="590" y="350" text-anchor="middle" font-size="36" font-weight="700" fill="#111">Append-only</text>
+  <rect x="30" y="430" width="170" height="80" rx="24" fill="#f3f3f3" stroke="#111" stroke-width="5"/>
+  <text x="115" y="471" text-anchor="middle" dominant-baseline="central" font-size="30" fill="#111">Window k</text>
+  <line x1="200" y1="470" x2="262" y2="470" stroke="#444" stroke-width="5" marker-end="url(#ah)"/>
+  <rect x="270" y="375" width="640" height="200" rx="12" fill="#fff" stroke="#555" stroke-width="2"/>
+  <text x="425" y="418" text-anchor="middle" font-size="30" fill="#111">Step 1</text>
+  <text x="750" y="418" text-anchor="middle" font-size="30" fill="#111">Step 2</text>
+  <rect x="298" y="430" width="254" height="80" fill="#dde1f4" stroke="#111" stroke-width="6"/>
+  <text x="425" y="471" text-anchor="middle" dominant-baseline="central" font-size="32" fill="#5566c0">LLM proposes</text>
+  <line x1="552" y1="470" x2="612" y2="470" stroke="#111" stroke-width="3" marker-end="url(#ahk)"/>
+  <rect x="620" y="430" width="262" height="80" rx="10" fill="#707070" stroke="#333" stroke-width="4" stroke-dasharray="7 5"/>
+  <text x="751" y="471" text-anchor="middle" dominant-baseline="central" font-size="30" fill="#fff">Append to store</text>
+  <polyline points="751,510 751,545 425,545 425,516" fill="none" stroke="#111" stroke-width="3" marker-end="url(#ahk)"/>
+  <text x="588" y="537" text-anchor="middle" font-size="20" fill="#333">digest of state k−1</text>
+  <line x1="910" y1="470" x2="972" y2="470" stroke="#444" stroke-width="5" marker-end="url(#ah)"/>
+  <rect x="980" y="432" width="180" height="76" rx="10" fill="#a855d6" stroke="#111" stroke-width="4"/>
+  <text x="1070" y="471" text-anchor="middle" dominant-baseline="central" font-size="32" font-weight="700" fill="#fff">State k</text>
+  <text x="1182" y="440" font-size="21" fill="#555">Identity F1 <tspan font-weight="700" fill="#111">+0.209</tspan></text>
+  <text x="1182" y="470" font-size="21" fill="#555">Contradictory slots:</text>
+  <text x="1182" y="500" font-size="21" font-weight="700" fill="#c43b3b">0.382</text>
+
+  <line x1="20" y1="612" x2="1370" y2="612" stroke="#777" stroke-width="3" stroke-dasharray="9 9"/>
+
+  <!-- ============ Row 3: DSG, full calculus ============ -->
+  <text x="705" y="668" text-anchor="middle" font-size="36" font-weight="700" fill="#111">DSG: revision calculus</text>
+  <rect x="30" y="760" width="170" height="80" rx="24" fill="#f3f3f3" stroke="#111" stroke-width="5"/>
+  <text x="115" y="801" text-anchor="middle" dominant-baseline="central" font-size="30" fill="#111">Window k</text>
+  <line x1="200" y1="800" x2="262" y2="800" stroke="#444" stroke-width="5" marker-end="url(#ah)"/>
+  <rect x="270" y="692" width="870" height="238" rx="12" fill="#fff" stroke="#555" stroke-width="2"/>
+  <text x="715" y="740" text-anchor="middle" font-size="22" font-weight="700" fill="#1f7f87">ELABORATE · SUPERSEDE · REVISE</text>
+  <rect x="295" y="760" width="215" height="80" fill="#dde1f4" stroke="#111" stroke-width="6"/>
+  <text x="402" y="801" text-anchor="middle" dominant-baseline="central" font-size="30" fill="#5566c0">LLM proposes</text>
+  <line x1="510" y1="800" x2="582" y2="800" stroke="#111" stroke-width="3" marker-end="url(#ahk)"/>
+  <rect x="590" y="760" width="250" height="80" rx="10" fill="#41a9b3" stroke="#14555b" stroke-width="4" stroke-dasharray="7 5"/>
+  <text x="715" y="801" text-anchor="middle" dominant-baseline="central" font-size="30" fill="#fff">Reconciler</text>
+  <line x1="840" y1="800" x2="892" y2="800" stroke="#111" stroke-width="3" marker-end="url(#ahk)"/>
+  <rect x="900" y="760" width="215" height="80" rx="10" fill="#c43b3b" stroke="#5a1111" stroke-width="4" stroke-dasharray="7 5"/>
+  <text x="1007" y="801" text-anchor="middle" dominant-baseline="central" font-size="29" fill="#fff">7 invariants</text>
+  <polyline points="1007,840 1007,885 402,885 402,846" fill="none" stroke="#111" stroke-width="3" marker-end="url(#ahk)"/>
+  <text x="705" y="912" text-anchor="middle" font-size="22" fill="#333">bounded digest of state k−1 (cast-sized, not book-sized)</text>
+  <line x1="1140" y1="800" x2="1202" y2="800" stroke="#444" stroke-width="5" marker-end="url(#ah)"/>
+  <rect x="1210" y="762" width="180" height="76" rx="10" fill="#a855d6" stroke="#111" stroke-width="4"/>
+  <text x="1300" y="801" text-anchor="middle" dominant-baseline="central" font-size="32" font-weight="700" fill="#fff">State k</text>
+
+  <!-- footnote -->
+  <path d="M600,1030 C560,1030 548,1015 548,990 L548,944" fill="none" stroke="#111" stroke-width="2.5" marker-end="url(#ahk)"/>
+  <text x="618" y="1000" font-size="24" fill="#111">The LLM <tspan font-weight="700" fill="#1f7f87">proposes</tspan>; a deterministic reconciler <tspan font-weight="700" fill="#2e8b2e">disposes</tspan>.</text>
+  <text x="618" y="1034" font-size="24" fill="#111">Contradictory slots <tspan font-weight="700">0.000</tspan>, by construction (invariant I1), not by measurement.</text>
+  <text x="618" y="1064" font-size="19" fill="#666">Numbers: PDNC, 28 novels, Qwen2.5-7B extractor, identical cached proposals for every policy.</text>
+
+  <!-- ============ gradient bar ============ -->
+  <text x="1461" y="88" text-anchor="middle" font-size="36" fill="#111">Less</text>
+  <rect x="1450" y="110" width="22" height="830" fill="url(#bar)"/>
+  <text x="1461" y="985" text-anchor="middle" font-size="36" fill="#111">More</text>
+  <text x="1598" y="512" text-anchor="middle" font-size="44" font-weight="700" fill="#2e8b2e">Memory</text>
+  <text x="1598" y="552" text-anchor="middle" font-size="28" fill="#444">(state + revision)</text>
+</svg>

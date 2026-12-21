@@ -377,6 +377,13 @@ has no write access. Whether a conflict is a world change or a reader error is
 decided by an inspectable predicate table and marker list
 ([`dsg/lexicon.py`](dsg/lexicon.py)), identical across every condition.
 
+![Three reading policies, from no memory to the full revision calculus](docs/figures/fig0-reading-pipeline.svg)
+
+*The three ends of the policy ladder in §3. Each policy replays the same cached
+proposal stream, so only the store differs. Intermediate rungs (+ identity
+merging, + deferred commitment) and the non-causal `retrospective` oracle are in
+§3.*
+
 Three update types that append-only pipelines conflate:
 
 | operation | fires when | effect |
