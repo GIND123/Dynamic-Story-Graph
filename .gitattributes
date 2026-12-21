@@ -1,0 +1,2 @@
+# Audit CSVs are hashed in provenance records: store them byte for byte.
+audit/**/*.csv -text

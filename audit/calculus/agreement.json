@@ -1,0 +1,1109 @@
+{
+  "sheet": "calculus",
+  "frozen_labels_sha256": "8a43c4193f2c0118ba17cd05dc83083ecbf75ba76e20dff50b97251667b1c04c",
+  "double_annotated": 50,
+  "inter_annotator_pairs": 46,
+  "same_person_pairs": [
+    "C0040",
+    "C0184",
+    "C0207",
+    "C0229"
+  ],
+  "note": "Computed from the two independent labels before adjudication and frozen. Same-person pairs (both labels from one labeller) are intra-annotator agreement, not inter-annotator, and are reported apart.",
+  "labels": {
+    "label": {
+      "inter_annotator": {
+        "all": {
+          "n": 46,
+          "observed": 0.4782608695652174,
+          "cohen_kappa": 0.21142857142857144,
+          "gwet_ac1": 0.3315168029064487,
+          "positive_agreement": null,
+          "negative_agreement": null,
+          "specific_agreement": {
+            "elaborate": 0.46153846153846156,
+            "extraction_error": 0.6341463414634146,
+            "revise": 0.0,
+            "supersede": 0.2608695652173913
+          },
+          "confusion": {
+            "elaborate|elaborate": 6,
+            "elaborate|extraction_error": 4,
+            "elaborate|supersede": 4,
+            "extraction_error|elaborate": 1,
+            "extraction_error|extraction_error": 13,
+            "extraction_error|revise": 2,
+            "extraction_error|supersede": 3,
+            "supersede|elaborate": 5,
+            "supersede|extraction_error": 5,
+            "supersede|supersede": 3
+          }
+        },
+        "by_rule": {
+          "elaborate:provisional": {
+            "n": 15,
+            "observed": 0.4,
+            "cohen_kappa": 0.07534246575342472,
+            "gwet_ac1": 0.11330049261083744,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "elaborate": 0.0,
+              "extraction_error": 0.7692307692307693,
+              "supersede": 0.2
+            }
+          },
+          "elaborate:refines": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "elaborate": 1.0
+            }
+          },
+          "elaborate:underspecified": {
+            "n": 2,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "extraction_error": 1.0
+            }
+          },
+          "revise:immutable": {
+            "n": 9,
+            "observed": 0.6666666666666666,
+            "cohen_kappa": 0.3249999999999999,
+            "gwet_ac1": 0.5573770491803278,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "elaborate": 0.5,
+              "extraction_error": 0.8333333333333334,
+              "supersede": 0.0
+            }
+          },
+          "revise:reported-to-narrated": {
+            "n": 5,
+            "observed": 0.2,
+            "cohen_kappa": -0.17647058823529413,
+            "gwet_ac1": -0.025641025641025626,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "elaborate": 0.0,
+              "extraction_error": 0.4,
+              "revise": 0.0,
+              "supersede": 0.0
+            }
+          },
+          "revise:revelation-marker": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "extraction_error": 0.0,
+              "revise": 0.0
+            }
+          },
+          "supersede:mutable": {
+            "n": 13,
+            "observed": 0.46153846153846156,
+            "cohen_kappa": 0.21551724137931041,
+            "gwet_ac1": 0.20350109409190378,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "elaborate": 0.7272727272727273,
+              "extraction_error": 0.0,
+              "supersede": 0.4444444444444444
+            }
+          }
+        },
+        "by_corpus": {
+          "litbank": {
+            "n": 9,
+            "observed": 0.4444444444444444,
+            "cohen_kappa": 0.1176470588235294,
+            "gwet_ac1": 0.1928251121076233,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "elaborate": 0.5,
+              "extraction_error": 0.5714285714285714,
+              "supersede": 0.0
+            }
+          },
+          "pdnc": {
+            "n": 37,
+            "observed": 0.4864864864864865,
+            "cohen_kappa": 0.22062084257206213,
+            "gwet_ac1": 0.3427859146151449,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "elaborate": 0.4444444444444444,
+              "extraction_error": 0.6470588235294118,
+              "revise": 0.0,
+              "supersede": 0.3
+            }
+          }
+        },
+        "by_stratum": {
+          "elaborate:provisional|litbank|1661_the_adventures_of_sherlock_holmes_brat": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "elaborate": 0.0,
+              "supersede": 0.0
+            }
+          },
+          "elaborate:provisional|litbank|4217_a_portrait_of_the_artist_as_a_young_man_brat": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "extraction_error": 1.0
+            }
+          },
+          "elaborate:provisional|litbank|4276_north_and_south_brat": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "extraction_error": 1.0
+            }
+          },
+          "elaborate:provisional|pdnc|APassageToIndia": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "extraction_error": 1.0
+            }
+          },
+          "elaborate:provisional|pdnc|ARoomWithAView": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "elaborate": 0.0,
+              "supersede": 0.0
+            }
+          },
+          "elaborate:provisional|pdnc|DaisyMiller": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "elaborate": 0.0,
+              "extraction_error": 0.0
+            }
+          },
+          "elaborate:provisional|pdnc|Emma": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "elaborate": 0.0,
+              "supersede": 0.0
+            }
+          },
+          "elaborate:provisional|pdnc|NorthangerAbbey": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "elaborate": 0.0,
+              "supersede": 0.0
+            }
+          },
+          "elaborate:provisional|pdnc|TheInvisibleMan": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "extraction_error": 0.0,
+              "supersede": 0.0
+            }
+          },
+          "elaborate:provisional|pdnc|TheManWhoWasThursday": {
+            "n": 2,
+            "observed": 0.5,
+            "cohen_kappa": 0.3333333333333333,
+            "gwet_ac1": 0.2727272727272727,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "elaborate": 0.0,
+              "extraction_error": 1.0,
+              "supersede": 0.0
+            }
+          },
+          "elaborate:provisional|pdnc|TheSignOfTheFour": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "extraction_error": 0.0,
+              "supersede": 0.0
+            }
+          },
+          "elaborate:provisional|pdnc|TheSportOfTheGods": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "extraction_error": 1.0
+            }
+          },
+          "elaborate:provisional|pdnc|TheSunAlsoRises": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "elaborate": 0.0,
+              "supersede": 0.0
+            }
+          },
+          "elaborate:provisional|pdnc|WhereAngelsFearToTread": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "supersede": 1.0
+            }
+          },
+          "elaborate:refines": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "elaborate": 1.0
+            }
+          },
+          "elaborate:underspecified": {
+            "n": 2,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "extraction_error": 1.0
+            }
+          },
+          "revise:immutable": {
+            "n": 9,
+            "observed": 0.6666666666666666,
+            "cohen_kappa": 0.3249999999999999,
+            "gwet_ac1": 0.5573770491803278,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "elaborate": 0.5,
+              "extraction_error": 0.8333333333333334,
+              "supersede": 0.0
+            }
+          },
+          "revise:reported-to-narrated": {
+            "n": 5,
+            "observed": 0.2,
+            "cohen_kappa": -0.17647058823529413,
+            "gwet_ac1": -0.025641025641025626,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "elaborate": 0.0,
+              "extraction_error": 0.4,
+              "revise": 0.0,
+              "supersede": 0.0
+            }
+          },
+          "revise:revelation-marker": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "extraction_error": 0.0,
+              "revise": 0.0
+            }
+          },
+          "supersede:mutable|litbank|3268_the_mysteries_of_udolpho_brat": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "elaborate": 1.0
+            }
+          },
+          "supersede:mutable|litbank|345_dracula_brat": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "elaborate": 1.0
+            }
+          },
+          "supersede:mutable|litbank|351_of_human_bondage_brat": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "elaborate": 0.0,
+              "extraction_error": 0.0
+            }
+          },
+          "supersede:mutable|pdnc|AlicesAdventuresInWonderland": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "elaborate": 0.0,
+              "supersede": 0.0
+            }
+          },
+          "supersede:mutable|pdnc|AnneOfGreenGables": {
+            "n": 2,
+            "observed": 1.0,
+            "cohen_kappa": 1.0,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "elaborate": 1.0,
+              "supersede": 1.0
+            }
+          },
+          "supersede:mutable|pdnc|DaisyMiller": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "supersede": 1.0
+            }
+          },
+          "supersede:mutable|pdnc|HardTimes": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "elaborate": 1.0
+            }
+          },
+          "supersede:mutable|pdnc|HowardsEnd": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "extraction_error": 0.0,
+              "supersede": 0.0
+            }
+          },
+          "supersede:mutable|pdnc|MansfieldPark": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "elaborate": 0.0,
+              "extraction_error": 0.0
+            }
+          },
+          "supersede:mutable|pdnc|SenseAndSensibility": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "extraction_error": 0.0,
+              "supersede": 0.0
+            }
+          },
+          "supersede:mutable|pdnc|TheInvisibleMan": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "extraction_error": 0.0,
+              "supersede": 0.0
+            }
+          },
+          "supersede:mutable|pdnc|TheSunAlsoRises": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "extraction_error": 0.0,
+              "supersede": 0.0
+            }
+          }
+        }
+      },
+      "same_person": {
+        "all": {
+          "n": 4,
+          "observed": 0.5,
+          "cohen_kappa": 0.3333333333333333,
+          "gwet_ac1": 0.2727272727272727,
+          "positive_agreement": null,
+          "negative_agreement": null,
+          "specific_agreement": {
+            "elaborate": 0.0,
+            "extraction_error": 0.0,
+            "supersede": 1.0
+          },
+          "confusion": {
+            "elaborate|extraction_error": 2,
+            "supersede|supersede": 2
+          }
+        }
+      }
+    },
+    "correct_value": {
+      "inter_annotator": {
+        "all": {
+          "n": 46,
+          "observed": 0.43478260869565216,
+          "cohen_kappa": 0.2391857506361323,
+          "gwet_ac1": 0.2496863237139272,
+          "positive_agreement": null,
+          "negative_agreement": null,
+          "specific_agreement": {
+            "both": 0.45454545454545453,
+            "neither": 0.5384615384615384,
+            "new": 0.2857142857142857,
+            "old": 0.5
+          },
+          "confusion": {
+            "both|both": 5,
+            "both|neither": 1,
+            "both|new": 3,
+            "both|old": 2,
+            "neither|both": 1,
+            "neither|neither": 7,
+            "neither|new": 2,
+            "neither|old": 2,
+            "new|both": 5,
+            "new|neither": 6,
+            "new|new": 4,
+            "new|old": 1,
+            "old|new": 3,
+            "old|old": 4
+          }
+        },
+        "by_rule": {
+          "elaborate:provisional": {
+            "n": 15,
+            "observed": 0.4666666666666667,
+            "cohen_kappa": 0.24528301886792453,
+            "gwet_ac1": 0.30300096805421106,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "both": 0.0,
+              "neither": 0.8,
+              "new": 0.36363636363636365,
+              "old": 0.6666666666666666
+            }
+          },
+          "elaborate:refines": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "both": 0.0,
+              "new": 0.0
+            }
+          },
+          "elaborate:underspecified": {
+            "n": 2,
+            "observed": 0.5,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": 0.2,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "neither": 0.6666666666666666,
+              "old": 0.0
+            }
+          },
+          "revise:immutable": {
+            "n": 9,
+            "observed": 0.6666666666666666,
+            "cohen_kappa": 0.5423728813559322,
+            "gwet_ac1": 0.5609756097560975,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "both": 0.6666666666666666,
+              "neither": 0.6666666666666666,
+              "new": 0.0,
+              "old": 1.0
+            }
+          },
+          "revise:reported-to-narrated": {
+            "n": 5,
+            "observed": 0.0,
+            "cohen_kappa": -0.25,
+            "gwet_ac1": -0.3274336283185841,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "both": 0.0,
+              "neither": 0.0,
+              "new": 0.0,
+              "old": 0.0
+            }
+          },
+          "revise:revelation-marker": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "new": 0.0,
+              "old": 0.0
+            }
+          },
+          "supersede:mutable": {
+            "n": 13,
+            "observed": 0.46153846153846156,
+            "cohen_kappa": 0.2777777777777778,
+            "gwet_ac1": 0.30089628681177977,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "both": 0.8,
+              "neither": 0.0,
+              "new": 0.4444444444444444,
+              "old": 0.0
+            }
+          }
+        },
+        "by_corpus": {
+          "litbank": {
+            "n": 9,
+            "observed": 0.4444444444444444,
+            "cohen_kappa": 0.25,
+            "gwet_ac1": 0.26829268292682923,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "both": 0.5714285714285714,
+              "neither": 0.5,
+              "new": 0.0,
+              "old": 0.6666666666666666
+            }
+          },
+          "pdnc": {
+            "n": 37,
+            "observed": 0.43243243243243246,
+            "cohen_kappa": 0.22916666666666669,
+            "gwet_ac1": 0.24842817991294536,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "both": 0.4,
+              "neither": 0.5454545454545454,
+              "new": 0.3333333333333333,
+              "old": 0.46153846153846156
+            }
+          }
+        },
+        "by_stratum": {
+          "elaborate:provisional|litbank|1661_the_adventures_of_sherlock_holmes_brat": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "both": 0.0,
+              "new": 0.0
+            }
+          },
+          "elaborate:provisional|litbank|4217_a_portrait_of_the_artist_as_a_young_man_brat": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "old": 1.0
+            }
+          },
+          "elaborate:provisional|litbank|4276_north_and_south_brat": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "neither": 1.0
+            }
+          },
+          "elaborate:provisional|pdnc|APassageToIndia": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "neither": 1.0
+            }
+          },
+          "elaborate:provisional|pdnc|ARoomWithAView": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "both": 0.0,
+              "new": 0.0
+            }
+          },
+          "elaborate:provisional|pdnc|DaisyMiller": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "both": 0.0,
+              "neither": 0.0
+            }
+          },
+          "elaborate:provisional|pdnc|Emma": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "both": 0.0,
+              "new": 0.0
+            }
+          },
+          "elaborate:provisional|pdnc|NorthangerAbbey": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "new": 1.0
+            }
+          },
+          "elaborate:provisional|pdnc|TheInvisibleMan": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "neither": 0.0,
+              "new": 0.0
+            }
+          },
+          "elaborate:provisional|pdnc|TheManWhoWasThursday": {
+            "n": 2,
+            "observed": 0.5,
+            "cohen_kappa": 0.3333333333333333,
+            "gwet_ac1": 0.2727272727272727,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "both": 0.0,
+              "neither": 1.0,
+              "new": 0.0
+            }
+          },
+          "elaborate:provisional|pdnc|TheSignOfTheFour": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "new": 0.0,
+              "old": 0.0
+            }
+          },
+          "elaborate:provisional|pdnc|TheSportOfTheGods": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "neither": 1.0
+            }
+          },
+          "elaborate:provisional|pdnc|TheSunAlsoRises": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "both": 0.0,
+              "new": 0.0
+            }
+          },
+          "elaborate:provisional|pdnc|WhereAngelsFearToTread": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "new": 1.0
+            }
+          },
+          "elaborate:refines": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "both": 0.0,
+              "new": 0.0
+            }
+          },
+          "elaborate:underspecified": {
+            "n": 2,
+            "observed": 0.5,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": 0.2,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "neither": 0.6666666666666666,
+              "old": 0.0
+            }
+          },
+          "revise:immutable": {
+            "n": 9,
+            "observed": 0.6666666666666666,
+            "cohen_kappa": 0.5423728813559322,
+            "gwet_ac1": 0.5609756097560975,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "both": 0.6666666666666666,
+              "neither": 0.6666666666666666,
+              "new": 0.0,
+              "old": 1.0
+            }
+          },
+          "revise:reported-to-narrated": {
+            "n": 5,
+            "observed": 0.0,
+            "cohen_kappa": -0.25,
+            "gwet_ac1": -0.3274336283185841,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "both": 0.0,
+              "neither": 0.0,
+              "new": 0.0,
+              "old": 0.0
+            }
+          },
+          "revise:revelation-marker": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "new": 0.0,
+              "old": 0.0
+            }
+          },
+          "supersede:mutable|litbank|3268_the_mysteries_of_udolpho_brat": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "both": 1.0
+            }
+          },
+          "supersede:mutable|litbank|345_dracula_brat": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "both": 1.0
+            }
+          },
+          "supersede:mutable|litbank|351_of_human_bondage_brat": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "both": 0.0,
+              "old": 0.0
+            }
+          },
+          "supersede:mutable|pdnc|AlicesAdventuresInWonderland": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "neither": 0.0,
+              "new": 0.0
+            }
+          },
+          "supersede:mutable|pdnc|AnneOfGreenGables": {
+            "n": 2,
+            "observed": 1.0,
+            "cohen_kappa": 1.0,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "both": 1.0,
+              "new": 1.0
+            }
+          },
+          "supersede:mutable|pdnc|DaisyMiller": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "new": 1.0
+            }
+          },
+          "supersede:mutable|pdnc|HardTimes": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "both": 1.0
+            }
+          },
+          "supersede:mutable|pdnc|HowardsEnd": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "new": 0.0,
+              "old": 0.0
+            }
+          },
+          "supersede:mutable|pdnc|MansfieldPark": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "both": 0.0,
+              "neither": 0.0
+            }
+          },
+          "supersede:mutable|pdnc|SenseAndSensibility": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "neither": 0.0,
+              "new": 0.0
+            }
+          },
+          "supersede:mutable|pdnc|TheInvisibleMan": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "neither": 0.0,
+              "new": 0.0
+            }
+          },
+          "supersede:mutable|pdnc|TheSunAlsoRises": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "neither": 0.0,
+              "new": 0.0
+            }
+          }
+        }
+      },
+      "same_person": {
+        "all": {
+          "n": 4,
+          "observed": 0.5,
+          "cohen_kappa": 0.3333333333333333,
+          "gwet_ac1": 0.2727272727272727,
+          "positive_agreement": null,
+          "negative_agreement": null,
+          "specific_agreement": {
+            "both": 0.0,
+            "neither": 0.0,
+            "new": 1.0
+          },
+          "confusion": {
+            "both|neither": 2,
+            "new|new": 2
+          }
+        }
+      }
+    }
+  },
+  "provenance": {
+    "command": "python -m dsg.eval.audit_analysis agreement --sheet audit/calculus",
+    "seeds": {},
+    "git": {
+      "commit": "77977d6f1986c42048a3c6cee7374fadba93d586",
+      "dsg_tree_dirty": false
+    },
+    "python": "3.12.10",
+    "inputs": {
+      "audit/calculus/annotators/annotator_01.csv": "a4172bd5d94ad63e25776ab87afea504d03bfb662277e95ede8d2315bcdf9fbd",
+      "audit/calculus/annotators/annotator_02.csv": "6b2ad5bbe933337a77f41cf01b489b19fba46fded0058d56ad7706bdfbff39e9",
+      "audit/calculus/sheet.csv": "23dafabe8773ff2bddd33d5ca8dfd98528c6a12900ec8bb899ff074ab386f16b"
+    }
+  }
+}

@@ -1,0 +1,2819 @@
+{
+  "sheet": "detector",
+  "status": "PROVISIONAL",
+  "pending_adjudication": {
+    "real_violation": 3,
+    "real_restatement": 1
+  },
+  "note": "Stratum-weighted (stratum_population / definite rows in the stratum), 2000 stratified bootstrap replicates (seed 0) for ci95. unsure_both_ways is the plan's sensitivity bound. Unadjudicated disagreements count as unsure; these numbers move when adjudication is done. Recall counts misses per unflagged subject mention and hits per flagged chapter-fact, so it is a lower bound on chapter-level recall.",
+  "split": {
+    "group": "premise content (premise_fingerprint)",
+    "dev_fraction": 0.5,
+    "seed": 20261018,
+    "items": {
+      "dev": 334,
+      "test": 315
+    }
+  },
+  "estimates": {
+    "all": {
+      "violation_precision": {
+        "estimate": 0.119799,
+        "ci95": [
+          0.075555,
+          0.175545
+        ],
+        "unsure_both_ways": [
+          0.11795,
+          0.133268
+        ],
+        "n_rows": 300,
+        "n_unsure": 5,
+        "unsure_by_stratum": {
+          "flagged_violation|base:append-only-state|trade": 1,
+          "flagged_violation|base:beat-hybrid-repair|metal": 1,
+          "flagged_violation|base:dsg-hybrid|eyes": 1,
+          "flagged_violation|base:last-chapter@bo4-graph|metal": 1,
+          "flagged_violation|tuned:full-context|eyes": 1
+        }
+      },
+      "violation_recall": {
+        "estimate": 0.686662,
+        "ci95": [
+          0.474557,
+          0.943651
+        ],
+        "unsure_both_ways": [
+          0.683307,
+          0.709119
+        ],
+        "n_rows": 450,
+        "n_unsure": 5,
+        "unsure_by_stratum": {
+          "flagged_violation|base:append-only-state|trade": 1,
+          "flagged_violation|base:beat-hybrid-repair|metal": 1,
+          "flagged_violation|base:dsg-hybrid|eyes": 1,
+          "flagged_violation|base:last-chapter@bo4-graph|metal": 1,
+          "flagged_violation|tuned:full-context|eyes": 1
+        }
+      },
+      "violation_rate_in_unflagged_mentions": {
+        "estimate": 0.001731,
+        "ci95": [
+          0.000226,
+          0.003574
+        ],
+        "unsure_both_ways": [
+          0.001731,
+          0.001731
+        ],
+        "n_rows": 150,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:append-only-state": {
+        "estimate": 0.134553,
+        "ci95": [
+          0.025536,
+          0.303723
+        ],
+        "unsure_both_ways": [
+          0.134553,
+          0.20122
+        ],
+        "n_rows": 20,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "flagged_violation|base:append-only-state|trade": 1
+        }
+      },
+      "violation_precision|condition=base:beat-hybrid": {
+        "estimate": 0.089465,
+        "ci95": [
+          0.0,
+          0.265175
+        ],
+        "unsure_both_ways": [
+          0.089465,
+          0.089465
+        ],
+        "n_rows": 16,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:beat-hybrid-repair": {
+        "estimate": 0.135922,
+        "ci95": [
+          0.0,
+          0.363312
+        ],
+        "unsure_both_ways": [
+          0.108738,
+          0.144984
+        ],
+        "n_rows": 17,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "flagged_violation|base:beat-hybrid-repair|metal": 1
+        }
+      },
+      "violation_precision|condition=base:beat-retrieval": {
+        "estimate": 0.485467,
+        "ci95": [
+          0.205812,
+          0.728646
+        ],
+        "unsure_both_ways": [
+          0.485467,
+          0.485467
+        ],
+        "n_rows": 20,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:dsg-hybrid": {
+        "estimate": 0.057202,
+        "ci95": [
+          0.0,
+          0.188873
+        ],
+        "unsure_both_ways": [
+          0.057202,
+          0.159585
+        ],
+        "n_rows": 19,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "flagged_violation|base:dsg-hybrid|eyes": 1
+        }
+      },
+      "violation_precision|condition=base:dsg-hybrid-repair": {
+        "estimate": 0.013098,
+        "ci95": [
+          0.0,
+          0.042921
+        ],
+        "unsure_both_ways": [
+          0.013098,
+          0.013098
+        ],
+        "n_rows": 16,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:dsg-hybrid~prose": {
+        "estimate": 0.064516,
+        "ci95": [
+          0.0,
+          0.228571
+        ],
+        "unsure_both_ways": [
+          0.064516,
+          0.064516
+        ],
+        "n_rows": 16,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:dsg-state": {
+        "estimate": 0.035877,
+        "ci95": [
+          0.0,
+          0.102525
+        ],
+        "unsure_both_ways": [
+          0.035877,
+          0.035877
+        ],
+        "n_rows": 16,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:full-context": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 16,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:last-chapter": {
+        "estimate": 0.278935,
+        "ci95": [
+          0.009001,
+          0.56634
+        ],
+        "unsure_both_ways": [
+          0.278935,
+          0.278935
+        ],
+        "n_rows": 16,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:last-chapter@bo4-graph": {
+        "estimate": 0.126554,
+        "ci95": [
+          0.0,
+          0.396535
+        ],
+        "unsure_both_ways": [
+          0.097458,
+          0.184746
+        ],
+        "n_rows": 16,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "flagged_violation|base:last-chapter@bo4-graph|metal": 1
+        }
+      },
+      "violation_precision|condition=base:last-chapter@bo4-random": {
+        "estimate": 0.137615,
+        "ci95": [
+          0.0,
+          0.346821
+        ],
+        "unsure_both_ways": [
+          0.137615,
+          0.137615
+        ],
+        "n_rows": 16,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:last-chapter~prose": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 16,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:none": {
+        "estimate": 0.317644,
+        "ci95": [
+          0.073243,
+          0.605932
+        ],
+        "unsure_both_ways": [
+          0.317644,
+          0.317644
+        ],
+        "n_rows": 16,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:rolling-summary": {
+        "estimate": 0.107201,
+        "ci95": [
+          0.007484,
+          0.295026
+        ],
+        "unsure_both_ways": [
+          0.107201,
+          0.107201
+        ],
+        "n_rows": 16,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=tuned:dsg-repair": {
+        "estimate": 0.020492,
+        "ci95": [
+          0.0,
+          0.07814
+        ],
+        "unsure_both_ways": [
+          0.020492,
+          0.020492
+        ],
+        "n_rows": 16,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=tuned:dsg-state": {
+        "estimate": 0.067308,
+        "ci95": [
+          0.0,
+          0.197206
+        ],
+        "unsure_both_ways": [
+          0.067308,
+          0.067308
+        ],
+        "n_rows": 16,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=tuned:full-context": {
+        "estimate": 0.344551,
+        "ci95": [
+          0.033816,
+          0.640945
+        ],
+        "unsure_both_ways": [
+          0.336538,
+          0.360577
+        ],
+        "n_rows": 16,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "flagged_violation|tuned:full-context|eyes": 1
+        }
+      },
+      "violation_precision|kind=eyes": {
+        "estimate": 0.065471,
+        "ci95": [
+          0.009576,
+          0.145281
+        ],
+        "unsure_both_ways": [
+          0.065406,
+          0.080976
+        ],
+        "n_rows": 77,
+        "n_unsure": 2,
+        "unsure_by_stratum": {
+          "flagged_violation|base:dsg-hybrid|eyes": 1,
+          "flagged_violation|tuned:full-context|eyes": 1
+        }
+      },
+      "violation_precision|kind=hair": {
+        "estimate": 0.3643,
+        "ci95": [
+          0.201115,
+          0.538887
+        ],
+        "unsure_both_ways": [
+          0.3643,
+          0.3643
+        ],
+        "n_rows": 70,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|kind=metal": {
+        "estimate": 0.257007,
+        "ci95": [
+          0.134362,
+          0.407885
+        ],
+        "unsure_both_ways": [
+          0.249845,
+          0.263431
+        ],
+        "n_rows": 77,
+        "n_unsure": 2,
+        "unsure_by_stratum": {
+          "flagged_violation|base:beat-hybrid-repair|metal": 1,
+          "flagged_violation|base:last-chapter@bo4-graph|metal": 1
+        }
+      },
+      "violation_precision|kind=trade": {
+        "estimate": 0.045427,
+        "ci95": [
+          0.004475,
+          0.113947
+        ],
+        "unsure_both_ways": [
+          0.045427,
+          0.064235
+        ],
+        "n_rows": 76,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "flagged_violation|base:append-only-state|trade": 1
+        }
+      },
+      "violation_precision|run=gen-qwen3b-s30-c20": {
+        "estimate": 0.107425,
+        "ci95": [
+          0.040861,
+          0.203825
+        ],
+        "unsure_both_ways": [
+          0.107339,
+          0.121122
+        ],
+        "n_rows": 109,
+        "n_unsure": 2,
+        "unsure_by_stratum": {
+          "flagged_violation|base:append-only-state|trade": 1,
+          "flagged_violation|tuned:full-context|eyes": 1
+        }
+      },
+      "violation_precision|run=gen-qwen7b-prose-s10-c5-r2": {
+        "estimate": 0.054645,
+        "ci95": [
+          0.0,
+          0.255326
+        ],
+        "unsure_both_ways": [
+          0.054645,
+          0.054645
+        ],
+        "n_rows": 12,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|run=gen-qwen7b-prose-s10-c5-r2-v2": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 10,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|run=gen-qwen7b-prose-s10-c5-r2-v3": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 8,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|run=gen-qwen7b-prose-smoke": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 1,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|run=gen-qwen7b-prose-smoke3": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 6,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|run=gen-v3-hybrid": {
+        "estimate": 0.053035,
+        "ci95": [
+          0.013377,
+          0.109591
+        ],
+        "unsure_both_ways": [
+          0.052253,
+          0.081762
+        ],
+        "n_rows": 49,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "flagged_violation|base:dsg-hybrid|eyes": 1
+        }
+      },
+      "violation_precision|run=gen-v4-retrieval": {
+        "estimate": 0.220564,
+        "ci95": [
+          0.10343,
+          0.367219
+        ],
+        "unsure_both_ways": [
+          0.216442,
+          0.221939
+        ],
+        "n_rows": 69,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "flagged_violation|base:beat-hybrid-repair|metal": 1
+        }
+      },
+      "violation_precision|run=gen-v5-selection": {
+        "estimate": 0.060308,
+        "ci95": [
+          0.001793,
+          0.177928
+        ],
+        "unsure_both_ways": [
+          0.05262,
+          0.075683
+        ],
+        "n_rows": 36,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "flagged_violation|base:last-chapter@bo4-graph|metal": 1
+        }
+      },
+      "violation_recall|kind=eyes": {
+        "estimate": 0.680258,
+        "ci95": [
+          0.209158,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.680042,
+          0.724621
+        ],
+        "n_rows": 114,
+        "n_unsure": 2,
+        "unsure_by_stratum": {
+          "flagged_violation|base:dsg-hybrid|eyes": 1,
+          "flagged_violation|tuned:full-context|eyes": 1
+        }
+      },
+      "violation_recall|kind=hair": {
+        "estimate": 0.408271,
+        "ci95": [
+          0.154085,
+          0.987202
+        ],
+        "unsure_both_ways": [
+          0.408271,
+          0.408271
+        ],
+        "n_rows": 99,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_recall|kind=home": {
+        "estimate": null,
+        "ci95": [
+          null,
+          null
+        ],
+        "unsure_both_ways": [
+          null,
+          null
+        ],
+        "n_rows": 14,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_recall|kind=metal": {
+        "estimate": 0.816072,
+        "ci95": [
+          0.523313,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.811792,
+          0.819749
+        ],
+        "n_rows": 107,
+        "n_unsure": 2,
+        "unsure_by_stratum": {
+          "flagged_violation|base:beat-hybrid-repair|metal": 1,
+          "flagged_violation|base:last-chapter@bo4-graph|metal": 1
+        }
+      },
+      "violation_recall|kind=trade": {
+        "estimate": 0.622716,
+        "ci95": [
+          0.109317,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.622716,
+          0.700047
+        ],
+        "n_rows": 116,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "flagged_violation|base:append-only-state|trade": 1
+        }
+      },
+      "violation_rate_in_unflagged_mentions|cued": {
+        "estimate": 0.014182,
+        "ci95": [
+          0.001893,
+          0.03289
+        ],
+        "unsure_both_ways": [
+          0.014182,
+          0.014182
+        ],
+        "n_rows": 100,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_rate_in_unflagged_mentions|random": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 50,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision": {
+        "estimate": 0.87901,
+        "ci95": [
+          0.78299,
+          0.954998
+        ],
+        "unsure_both_ways": [
+          0.87901,
+          0.87901
+        ],
+        "n_rows": 100,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:append-only-state": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 10,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:beat-hybrid": {
+        "estimate": 0.892499,
+        "ci95": [
+          0.621312,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.892499,
+          0.892499
+        ],
+        "n_rows": 10,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:beat-hybrid-repair": {
+        "estimate": 0.540705,
+        "ci95": [
+          0.129943,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.540705,
+          0.540705
+        ],
+        "n_rows": 5,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:beat-retrieval": {
+        "estimate": 0.842634,
+        "ci95": [
+          0.295555,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.842634,
+          0.842634
+        ],
+        "n_rows": 5,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:dsg-hybrid": {
+        "estimate": 0.8088,
+        "ci95": [
+          0.243384,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.8088,
+          0.8088
+        ],
+        "n_rows": 5,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:dsg-hybrid-repair": {
+        "estimate": 0.767586,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.767586,
+          0.767586
+        ],
+        "n_rows": 5,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:dsg-hybrid~prose": {
+        "estimate": 0.820106,
+        "ci95": [
+          0.346154,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.820106,
+          0.820106
+        ],
+        "n_rows": 5,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:dsg-state": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 5,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:full-context": {
+        "estimate": 0.893999,
+        "ci95": [
+          0.537441,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.893999,
+          0.893999
+        ],
+        "n_rows": 5,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:last-chapter": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 5,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:last-chapter@bo4-graph": {
+        "estimate": 0.722714,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.722714,
+          0.722714
+        ],
+        "n_rows": 5,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:last-chapter@bo4-random": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 5,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:last-chapter~prose": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 5,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:none": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 5,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:rolling-summary": {
+        "estimate": 0.624804,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.624804,
+          0.624804
+        ],
+        "n_rows": 5,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=tuned:dsg-repair": {
+        "estimate": 0.818182,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.818182,
+          0.818182
+        ],
+        "n_rows": 5,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=tuned:dsg-state": {
+        "estimate": 0.791667,
+        "ci95": [
+          0.333333,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.791667,
+          0.791667
+        ],
+        "n_rows": 5,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=tuned:full-context": {
+        "estimate": 0.313131,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.313131,
+          0.313131
+        ],
+        "n_rows": 5,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_recall": {
+        "estimate": 0.773308,
+        "ci95": [
+          0.49557,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.773308,
+          0.773308
+        ],
+        "n_rows": 174,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "other_subject_flags_real|gen-v3-hybrid|base:dsg-state": {
+        "estimate": 0.075,
+        "ci95": [
+          0.0,
+          0.15
+        ],
+        "unsure_both_ways": [
+          0.075,
+          0.075
+        ],
+        "n_rows": 40,
+        "n_unsure": 0,
+        "unsure_by_stratum": {},
+        "stratum_population": 532
+      },
+      "other_subject_flags_real|gen-v3-hybrid|base:none": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 10,
+        "n_unsure": 0,
+        "unsure_by_stratum": {},
+        "stratum_population": 74
+      },
+      "other_subject_flags_real|gen-v4-retrieval|base:beat-retrieval": {
+        "estimate": 0.325,
+        "ci95": [
+          0.175,
+          0.475
+        ],
+        "unsure_both_ways": [
+          0.325,
+          0.325
+        ],
+        "n_rows": 40,
+        "n_unsure": 0,
+        "unsure_by_stratum": {},
+        "stratum_population": 243
+      },
+      "other_subject_flags_real|gen-v4-retrieval|base:none": {
+        "estimate": 0.1,
+        "ci95": [
+          0.0,
+          0.3
+        ],
+        "unsure_both_ways": [
+          0.1,
+          0.1
+        ],
+        "n_rows": 10,
+        "n_unsure": 0,
+        "unsure_by_stratum": {},
+        "stratum_population": 75
+      }
+    },
+    "dev": {
+      "violation_precision": {
+        "estimate": 0.117041,
+        "ci95": [
+          0.051578,
+          0.201677
+        ],
+        "unsure_both_ways": [
+          0.116893,
+          0.122723
+        ],
+        "n_rows": 148,
+        "n_unsure": 2,
+        "unsure_by_stratum": {
+          "flagged_violation|base:beat-hybrid-repair|metal": 1,
+          "flagged_violation|base:last-chapter@bo4-graph|metal": 1
+        }
+      },
+      "violation_recall": {
+        "estimate": 0.563882,
+        "ci95": [
+          0.311274,
+          0.913743
+        ],
+        "unsure_both_ways": [
+          0.561044,
+          0.572992
+        ],
+        "n_rows": 217,
+        "n_unsure": 2,
+        "unsure_by_stratum": {
+          "flagged_violation|base:beat-hybrid-repair|metal": 1,
+          "flagged_violation|base:last-chapter@bo4-graph|metal": 1
+        }
+      },
+      "violation_rate_in_unflagged_mentions": {
+        "estimate": 0.003607,
+        "ci95": [
+          0.000428,
+          0.008008
+        ],
+        "unsure_both_ways": [
+          0.003607,
+          0.003607
+        ],
+        "n_rows": 69,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:append-only-state": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 8,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:beat-hybrid": {
+        "estimate": 0.0631,
+        "ci95": [
+          0.0,
+          0.268448
+        ],
+        "unsure_both_ways": [
+          0.0631,
+          0.0631
+        ],
+        "n_rows": 10,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:beat-hybrid-repair": {
+        "estimate": 0.114473,
+        "ci95": [
+          0.0,
+          0.37032
+        ],
+        "unsure_both_ways": [
+          0.090542,
+          0.135812
+        ],
+        "n_rows": 14,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "flagged_violation|base:beat-hybrid-repair|metal": 1
+        }
+      },
+      "violation_precision|condition=base:beat-retrieval": {
+        "estimate": 0.565504,
+        "ci95": [
+          0.0,
+          0.939771
+        ],
+        "unsure_both_ways": [
+          0.565504,
+          0.565504
+        ],
+        "n_rows": 7,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:dsg-hybrid": {
+        "estimate": 0.081019,
+        "ci95": [
+          0.0,
+          0.29689
+        ],
+        "unsure_both_ways": [
+          0.08839,
+          0.08839
+        ],
+        "n_rows": 10,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:dsg-hybrid-repair": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 10,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:dsg-hybrid~prose": {
+        "estimate": 0.156863,
+        "ci95": [
+          0.0,
+          0.580184
+        ],
+        "unsure_both_ways": [
+          0.156863,
+          0.156863
+        ],
+        "n_rows": 6,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:dsg-state": {
+        "estimate": 0.031414,
+        "ci95": [
+          0.0,
+          0.129896
+        ],
+        "unsure_both_ways": [
+          0.031414,
+          0.031414
+        ],
+        "n_rows": 9,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:full-context": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 6,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:last-chapter": {
+        "estimate": 0.343603,
+        "ci95": [
+          0.0,
+          0.698078
+        ],
+        "unsure_both_ways": [
+          0.343603,
+          0.343603
+        ],
+        "n_rows": 11,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:last-chapter@bo4-graph": {
+        "estimate": 0.01921,
+        "ci95": [
+          0.0,
+          0.101402
+        ],
+        "unsure_both_ways": [
+          0.018209,
+          0.174507
+        ],
+        "n_rows": 9,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "flagged_violation|base:last-chapter@bo4-graph|metal": 1
+        }
+      },
+      "violation_precision|condition=base:last-chapter@bo4-random": {
+        "estimate": 0.25641,
+        "ci95": [
+          0.0,
+          0.648707
+        ],
+        "unsure_both_ways": [
+          0.25641,
+          0.25641
+        ],
+        "n_rows": 8,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:last-chapter~prose": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 10,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:none": {
+        "estimate": 0.224839,
+        "ci95": [
+          0.0,
+          0.817121
+        ],
+        "unsure_both_ways": [
+          0.224839,
+          0.224839
+        ],
+        "n_rows": 5,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:rolling-summary": {
+        "estimate": 0.189189,
+        "ci95": [
+          0.0,
+          0.662162
+        ],
+        "unsure_both_ways": [
+          0.189189,
+          0.189189
+        ],
+        "n_rows": 6,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=tuned:dsg-repair": {
+        "estimate": 0.111111,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.111111,
+          0.111111
+        ],
+        "n_rows": 4,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=tuned:dsg-state": {
+        "estimate": 0.054688,
+        "ci95": [
+          0.0,
+          0.22772
+        ],
+        "unsure_both_ways": [
+          0.054688,
+          0.054688
+        ],
+        "n_rows": 9,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=tuned:full-context": {
+        "estimate": 0.60559,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.625,
+          0.625
+        ],
+        "n_rows": 6,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|kind=eyes": {
+        "estimate": 0.070359,
+        "ci95": [
+          0.0,
+          0.181299
+        ],
+        "unsure_both_ways": [
+          0.071176,
+          0.071176
+        ],
+        "n_rows": 43,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|kind=hair": {
+        "estimate": 0.210816,
+        "ci95": [
+          0.0,
+          0.518763
+        ],
+        "unsure_both_ways": [
+          0.210816,
+          0.210816
+        ],
+        "n_rows": 22,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|kind=metal": {
+        "estimate": 0.367006,
+        "ci95": [
+          0.154011,
+          0.572519
+        ],
+        "unsure_both_ways": [
+          0.357371,
+          0.385648
+        ],
+        "n_rows": 43,
+        "n_unsure": 2,
+        "unsure_by_stratum": {
+          "flagged_violation|base:beat-hybrid-repair|metal": 1,
+          "flagged_violation|base:last-chapter@bo4-graph|metal": 1
+        }
+      },
+      "violation_precision|kind=trade": {
+        "estimate": 0.006851,
+        "ci95": [
+          0.0,
+          0.019082
+        ],
+        "unsure_both_ways": [
+          0.007014,
+          0.007014
+        ],
+        "n_rows": 40,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|run=gen-qwen3b-s30-c20": {
+        "estimate": 0.105733,
+        "ci95": [
+          0.01688,
+          0.250157
+        ],
+        "unsure_both_ways": [
+          0.107536,
+          0.107536
+        ],
+        "n_rows": 48,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|run=gen-qwen7b-prose-s10-c5-r2": {
+        "estimate": 0.065041,
+        "ci95": [
+          0.0,
+          0.353982
+        ],
+        "unsure_both_ways": [
+          0.065041,
+          0.065041
+        ],
+        "n_rows": 9,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|run=gen-qwen7b-prose-s10-c5-r2-v2": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 5,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|run=gen-qwen7b-prose-s10-c5-r2-v3": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 2,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|run=gen-qwen7b-prose-smoke3": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 3,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|run=gen-v3-hybrid": {
+        "estimate": 0.027694,
+        "ci95": [
+          0.0,
+          0.09904
+        ],
+        "unsure_both_ways": [
+          0.028095,
+          0.028095
+        ],
+        "n_rows": 21,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|run=gen-v4-retrieval": {
+        "estimate": 0.220324,
+        "ci95": [
+          0.0569,
+          0.426584
+        ],
+        "unsure_both_ways": [
+          0.215529,
+          0.224168
+        ],
+        "n_rows": 40,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "flagged_violation|base:beat-hybrid-repair|metal": 1
+        }
+      },
+      "violation_precision|run=gen-v5-selection": {
+        "estimate": 0.048269,
+        "ci95": [
+          0.0,
+          0.18199
+        ],
+        "unsure_both_ways": [
+          0.047671,
+          0.084868
+        ],
+        "n_rows": 20,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "flagged_violation|base:last-chapter@bo4-graph|metal": 1
+        }
+      },
+      "violation_recall|kind=eyes": {
+        "estimate": 0.608881,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.608881,
+          0.608881
+        ],
+        "n_rows": 57,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_recall|kind=hair": {
+        "estimate": 0.115578,
+        "ci95": [
+          0.0,
+          0.953494
+        ],
+        "unsure_both_ways": [
+          0.115578,
+          0.115578
+        ],
+        "n_rows": 34,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_recall|kind=home": {
+        "estimate": null,
+        "ci95": [
+          null,
+          null
+        ],
+        "unsure_both_ways": [
+          null,
+          null
+        ],
+        "n_rows": 6,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_recall|kind=metal": {
+        "estimate": 0.75118,
+        "ci95": [
+          0.386119,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.747755,
+          0.761846
+        ],
+        "n_rows": 60,
+        "n_unsure": 2,
+        "unsure_by_stratum": {
+          "flagged_violation|base:beat-hybrid-repair|metal": 1,
+          "flagged_violation|base:last-chapter@bo4-graph|metal": 1
+        }
+      },
+      "violation_recall|kind=trade": {
+        "estimate": 0.14107,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.14107,
+          0.14107
+        ],
+        "n_rows": 60,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_rate_in_unflagged_mentions|cued": {
+        "estimate": 0.047332,
+        "ci95": [
+          0.006127,
+          0.115658
+        ],
+        "unsure_both_ways": [
+          0.047332,
+          0.047332
+        ],
+        "n_rows": 44,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_rate_in_unflagged_mentions|random": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 25,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision": {
+        "estimate": 0.864996,
+        "ci95": [
+          0.691115,
+          0.979915
+        ],
+        "unsure_both_ways": [
+          0.864996,
+          0.864996
+        ],
+        "n_rows": 58,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:append-only-state": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 7,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:beat-hybrid": {
+        "estimate": 0.93729,
+        "ci95": [
+          0.5413,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.93729,
+          0.93729
+        ],
+        "n_rows": 5,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:beat-hybrid-repair": {
+        "estimate": 0.540705,
+        "ci95": [
+          0.129943,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.540705,
+          0.540705
+        ],
+        "n_rows": 5,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:beat-retrieval": {
+        "estimate": 0.605042,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.605042,
+          0.605042
+        ],
+        "n_rows": 3,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:dsg-hybrid": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 4,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:dsg-hybrid-repair": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 1,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:dsg-hybrid~prose": {
+        "estimate": 0.820106,
+        "ci95": [
+          0.346154,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.820106,
+          0.820106
+        ],
+        "n_rows": 5,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:dsg-state": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 1,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:full-context": {
+        "estimate": 0.839239,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.839239,
+          0.839239
+        ],
+        "n_rows": 3,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:last-chapter@bo4-graph": {
+        "estimate": 0.722714,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.722714,
+          0.722714
+        ],
+        "n_rows": 5,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:last-chapter@bo4-random": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 4,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:last-chapter~prose": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 3,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:none": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 3,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:rolling-summary": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 2,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=tuned:dsg-repair": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 1,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=tuned:dsg-state": {
+        "estimate": 0.655172,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.655172,
+          0.655172
+        ],
+        "n_rows": 4,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=tuned:full-context": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 2,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_recall": {
+        "estimate": 0.629132,
+        "ci95": [
+          0.299184,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.629132,
+          0.629132
+        ],
+        "n_rows": 98,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "other_subject_flags_real|gen-v3-hybrid|base:dsg-state": {
+        "estimate": 0.038462,
+        "ci95": [
+          0.0,
+          0.121307
+        ],
+        "unsure_both_ways": [
+          0.038462,
+          0.038462
+        ],
+        "n_rows": 26,
+        "n_unsure": 0,
+        "unsure_by_stratum": {},
+        "stratum_population": 532
+      },
+      "other_subject_flags_real|gen-v3-hybrid|base:none": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 5,
+        "n_unsure": 0,
+        "unsure_by_stratum": {},
+        "stratum_population": 74
+      },
+      "other_subject_flags_real|gen-v4-retrieval|base:beat-retrieval": {
+        "estimate": 0.285714,
+        "ci95": [
+          0.095238,
+          0.5
+        ],
+        "unsure_both_ways": [
+          0.285714,
+          0.285714
+        ],
+        "n_rows": 21,
+        "n_unsure": 0,
+        "unsure_by_stratum": {},
+        "stratum_population": 243
+      },
+      "other_subject_flags_real|gen-v4-retrieval|base:none": {
+        "estimate": 0.142857,
+        "ci95": [
+          0.0,
+          0.5
+        ],
+        "unsure_both_ways": [
+          0.142857,
+          0.142857
+        ],
+        "n_rows": 7,
+        "n_unsure": 0,
+        "unsure_by_stratum": {},
+        "stratum_population": 75
+      }
+    },
+    "test": {
+      "violation_precision": {
+        "estimate": 0.123898,
+        "ci95": [
+          0.067913,
+          0.197882
+        ],
+        "unsure_both_ways": [
+          0.119483,
+          0.148548
+        ],
+        "n_rows": 152,
+        "n_unsure": 3,
+        "unsure_by_stratum": {
+          "flagged_violation|base:append-only-state|trade": 1,
+          "flagged_violation|base:dsg-hybrid|eyes": 1,
+          "flagged_violation|tuned:full-context|eyes": 1
+        }
+      },
+      "violation_recall": {
+        "estimate": 0.989031,
+        "ci95": [
+          0.958374,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.988798,
+          0.99097
+        ],
+        "n_rows": 233,
+        "n_unsure": 3,
+        "unsure_by_stratum": {
+          "flagged_violation|base:append-only-state|trade": 1,
+          "flagged_violation|base:dsg-hybrid|eyes": 1,
+          "flagged_violation|tuned:full-context|eyes": 1
+        }
+      },
+      "violation_rate_in_unflagged_mentions": {
+        "estimate": 3.3e-05,
+        "ci95": [
+          0.0,
+          0.000115
+        ],
+        "unsure_both_ways": [
+          3.3e-05,
+          3.3e-05
+        ],
+        "n_rows": 81,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:append-only-state": {
+        "estimate": 0.319498,
+        "ci95": [
+          0.068263,
+          0.790445
+        ],
+        "unsure_both_ways": [
+          0.285591,
+          0.427092
+        ],
+        "n_rows": 12,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "flagged_violation|base:append-only-state|trade": 1
+        }
+      },
+      "violation_precision|condition=base:beat-hybrid": {
+        "estimate": 0.153675,
+        "ci95": [
+          0.0,
+          0.657143
+        ],
+        "unsure_both_ways": [
+          0.153675,
+          0.153675
+        ],
+        "n_rows": 6,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:beat-hybrid-repair": {
+        "estimate": 0.217391,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.181818,
+          0.181818
+        ],
+        "n_rows": 3,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:beat-retrieval": {
+        "estimate": 0.439038,
+        "ci95": [
+          0.101003,
+          0.779911
+        ],
+        "unsure_both_ways": [
+          0.439038,
+          0.439038
+        ],
+        "n_rows": 13,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:dsg-hybrid": {
+        "estimate": 0.019326,
+        "ci95": [
+          0.0,
+          0.135404
+        ],
+        "unsure_both_ways": [
+          0.017064,
+          0.251215
+        ],
+        "n_rows": 9,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "flagged_violation|base:dsg-hybrid|eyes": 1
+        }
+      },
+      "violation_precision|condition=base:dsg-hybrid-repair": {
+        "estimate": 0.093686,
+        "ci95": [
+          0.0,
+          0.721429
+        ],
+        "unsure_both_ways": [
+          0.093686,
+          0.093686
+        ],
+        "n_rows": 6,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:dsg-hybrid~prose": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 10,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:dsg-state": {
+        "estimate": 0.041819,
+        "ci95": [
+          0.0,
+          0.199052
+        ],
+        "unsure_both_ways": [
+          0.041819,
+          0.041819
+        ],
+        "n_rows": 7,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:full-context": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 10,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:last-chapter": {
+        "estimate": 0.031075,
+        "ci95": [
+          0.0,
+          0.5
+        ],
+        "unsure_both_ways": [
+          0.031075,
+          0.031075
+        ],
+        "n_rows": 5,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:last-chapter@bo4-graph": {
+        "estimate": 0.247299,
+        "ci95": [
+          0.0,
+          0.737063
+        ],
+        "unsure_both_ways": [
+          0.197697,
+          0.197697
+        ],
+        "n_rows": 7,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:last-chapter@bo4-random": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 8,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:last-chapter~prose": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 6,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:none": {
+        "estimate": 0.350803,
+        "ci95": [
+          0.041556,
+          0.720637
+        ],
+        "unsure_both_ways": [
+          0.350803,
+          0.350803
+        ],
+        "n_rows": 11,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=base:rolling-summary": {
+        "estimate": 0.04805,
+        "ci95": [
+          0.0,
+          0.177508
+        ],
+        "unsure_both_ways": [
+          0.04805,
+          0.04805
+        ],
+        "n_rows": 10,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=tuned:dsg-repair": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 12,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=tuned:dsg-state": {
+        "estimate": 0.0875,
+        "ci95": [
+          0.0,
+          0.378767
+        ],
+        "unsure_both_ways": [
+          0.0875,
+          0.0875
+        ],
+        "n_rows": 7,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|condition=tuned:full-context": {
+        "estimate": 0.066225,
+        "ci95": [
+          0.0,
+          0.27027
+        ],
+        "unsure_both_ways": [
+          0.048077,
+          0.096154
+        ],
+        "n_rows": 10,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "flagged_violation|tuned:full-context|eyes": 1
+        }
+      },
+      "violation_precision|kind=eyes": {
+        "estimate": 0.055042,
+        "ci95": [
+          0.0,
+          0.156284
+        ],
+        "unsure_both_ways": [
+          0.053527,
+          0.101152
+        ],
+        "n_rows": 34,
+        "n_unsure": 2,
+        "unsure_by_stratum": {
+          "flagged_violation|base:dsg-hybrid|eyes": 1,
+          "flagged_violation|tuned:full-context|eyes": 1
+        }
+      },
+      "violation_precision|kind=hair": {
+        "estimate": 0.438977,
+        "ci95": [
+          0.252505,
+          0.627196
+        ],
+        "unsure_both_ways": [
+          0.438977,
+          0.438977
+        ],
+        "n_rows": 48,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|kind=metal": {
+        "estimate": 0.15689,
+        "ci95": [
+          0.056038,
+          0.332565
+        ],
+        "unsure_both_ways": [
+          0.150395,
+          0.150395
+        ],
+        "n_rows": 34,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|kind=trade": {
+        "estimate": 0.104947,
+        "ci95": [
+          0.0,
+          0.265943
+        ],
+        "unsure_both_ways": [
+          0.101313,
+          0.147482
+        ],
+        "n_rows": 36,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "flagged_violation|base:append-only-state|trade": 1
+        }
+      },
+      "violation_precision|run=gen-qwen3b-s30-c20": {
+        "estimate": 0.110131,
+        "ci95": [
+          0.031123,
+          0.251806
+        ],
+        "unsure_both_ways": [
+          0.107039,
+          0.141918
+        ],
+        "n_rows": 61,
+        "n_unsure": 2,
+        "unsure_by_stratum": {
+          "flagged_violation|base:append-only-state|trade": 1,
+          "flagged_violation|tuned:full-context|eyes": 1
+        }
+      },
+      "violation_precision|run=gen-qwen7b-prose-s10-c5-r2": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 3,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|run=gen-qwen7b-prose-s10-c5-r2-v2": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 5,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|run=gen-qwen7b-prose-s10-c5-r2-v3": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 6,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|run=gen-qwen7b-prose-smoke": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 1,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|run=gen-qwen7b-prose-smoke3": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 3,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|run=gen-v3-hybrid": {
+        "estimate": 0.08109,
+        "ci95": [
+          0.018098,
+          0.192078
+        ],
+        "unsure_both_ways": [
+          0.077425,
+          0.137682
+        ],
+        "n_rows": 28,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "flagged_violation|base:dsg-hybrid|eyes": 1
+        }
+      },
+      "violation_precision|run=gen-v4-retrieval": {
+        "estimate": 0.220982,
+        "ci95": [
+          0.077667,
+          0.437191
+        ],
+        "unsure_both_ways": [
+          0.218038,
+          0.218038
+        ],
+        "n_rows": 29,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_precision|run=gen-v5-selection": {
+        "estimate": 0.079322,
+        "ci95": [
+          0.0,
+          0.337782
+        ],
+        "unsure_both_ways": [
+          0.060695,
+          0.060695
+        ],
+        "n_rows": 16,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_recall|kind=eyes": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 57,
+        "n_unsure": 2,
+        "unsure_by_stratum": {
+          "flagged_violation|base:dsg-hybrid|eyes": 1,
+          "flagged_violation|tuned:full-context|eyes": 1
+        }
+      },
+      "violation_recall|kind=hair": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 65,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_recall|kind=home": {
+        "estimate": null,
+        "ci95": [
+          null,
+          null
+        ],
+        "unsure_both_ways": [
+          null,
+          null
+        ],
+        "n_rows": 8,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_recall|kind=metal": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 47,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_recall|kind=trade": {
+        "estimate": 0.949136,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.949136,
+          0.964494
+        ],
+        "n_rows": 56,
+        "n_unsure": 1,
+        "unsure_by_stratum": {
+          "flagged_violation|base:append-only-state|trade": 1
+        }
+      },
+      "violation_rate_in_unflagged_mentions|cued": {
+        "estimate": 0.000204,
+        "ci95": [
+          0.0,
+          0.000752
+        ],
+        "unsure_both_ways": [
+          0.000204,
+          0.000204
+        ],
+        "n_rows": 56,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "violation_rate_in_unflagged_mentions|random": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 25,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision": {
+        "estimate": 0.893327,
+        "ci95": [
+          0.779063,
+          0.971639
+        ],
+        "unsure_both_ways": [
+          0.893327,
+          0.893327
+        ],
+        "n_rows": 42,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:append-only-state": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 3,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:beat-hybrid": {
+        "estimate": 0.876454,
+        "ci95": [
+          0.483676,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.876454,
+          0.876454
+        ],
+        "n_rows": 5,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:beat-retrieval": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 2,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:dsg-hybrid": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 1,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:dsg-hybrid-repair": {
+        "estimate": 0.722789,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.722789,
+          0.722789
+        ],
+        "n_rows": 4,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:dsg-state": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 4,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:full-context": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 2,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:last-chapter": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 5,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:last-chapter@bo4-random": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 1,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:last-chapter~prose": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 2,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:none": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 2,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=base:rolling-summary": {
+        "estimate": 0.4025,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.4025,
+          0.4025
+        ],
+        "n_rows": 3,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=tuned:dsg-repair": {
+        "estimate": 0.8,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.8,
+          0.8
+        ],
+        "n_rows": 4,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=tuned:dsg-state": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 1,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_precision|condition=tuned:full-context": {
+        "estimate": 0.607843,
+        "ci95": [
+          0.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          0.607843,
+          0.607843
+        ],
+        "n_rows": 3,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "restatement_recall": {
+        "estimate": 1.0,
+        "ci95": [
+          1.0,
+          1.0
+        ],
+        "unsure_both_ways": [
+          1.0,
+          1.0
+        ],
+        "n_rows": 76,
+        "n_unsure": 0,
+        "unsure_by_stratum": {}
+      },
+      "other_subject_flags_real|gen-v3-hybrid|base:dsg-state": {
+        "estimate": 0.142857,
+        "ci95": [
+          0.0,
+          0.363636
+        ],
+        "unsure_both_ways": [
+          0.142857,
+          0.142857
+        ],
+        "n_rows": 14,
+        "n_unsure": 0,
+        "unsure_by_stratum": {},
+        "stratum_population": 532
+      },
+      "other_subject_flags_real|gen-v3-hybrid|base:none": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 5,
+        "n_unsure": 0,
+        "unsure_by_stratum": {},
+        "stratum_population": 74
+      },
+      "other_subject_flags_real|gen-v4-retrieval|base:beat-retrieval": {
+        "estimate": 0.368421,
+        "ci95": [
+          0.142857,
+          0.6
+        ],
+        "unsure_both_ways": [
+          0.368421,
+          0.368421
+        ],
+        "n_rows": 19,
+        "n_unsure": 0,
+        "unsure_by_stratum": {},
+        "stratum_population": 243
+      },
+      "other_subject_flags_real|gen-v4-retrieval|base:none": {
+        "estimate": 0.0,
+        "ci95": [
+          0.0,
+          0.0
+        ],
+        "unsure_both_ways": [
+          0.0,
+          0.0
+        ],
+        "n_rows": 3,
+        "n_unsure": 0,
+        "unsure_by_stratum": {},
+        "stratum_population": 75
+      }
+    }
+  },
+  "provenance": {
+    "command": "python -m dsg.eval.audit_analysis estimates --sheet audit/detector --generation artifacts/hub/generation",
+    "seeds": {
+      "split": 20261018,
+      "bootstrap": 0
+    },
+    "git": {
+      "commit": "77977d6f1986c42048a3c6cee7374fadba93d586",
+      "dsg_tree_dirty": false
+    },
+    "python": "3.12.10",
+    "inputs": {
+      "artifacts/hub/generation/gen-qwen3b-s30-c20.json": "8a278906faf6e4a5d6f87faf4d7bb164adf1a77bf062d9a3f09d033b1acdb541",
+      "artifacts/hub/generation/gen-qwen7b-prose-s10-c5-r2-v2.json": "879108ee8b653a649e8162b79f3d78111c3239032bf168626c0514702539ac79",
+      "artifacts/hub/generation/gen-qwen7b-prose-s10-c5-r2-v3.json": "67c5cad56109259fb40b2db6feb313577bc7de27bb0cfccf6240f1aa2b4d45e1",
+      "artifacts/hub/generation/gen-qwen7b-prose-s10-c5-r2.json": "caa84d6be238a801d3705b701c8119f06e360e0e89360b72afc4e76a7074d1b5",
+      "artifacts/hub/generation/gen-qwen7b-prose-smoke.json": "9fc89493c642821b54020b3bf7b049cab6a8442a8114baf9679dd511ad3b12e8",
+      "artifacts/hub/generation/gen-qwen7b-prose-smoke3.json": "6438b4f65fc05a9b36ce96f103a60e97af5db8c0899cd0dd43e2d9d7f9c772c7",
+      "artifacts/hub/generation/gen-v3-hybrid.json": "aa3edae56001f255208f63241662052d1c45a5d5d6a9825a579f3432b1322e9d",
+      "artifacts/hub/generation/gen-v4-retrieval.json": "08909964e5dfb1e35708555d071b61cabe90d4dad2cbb3c0a35537b636391779",
+      "artifacts/hub/generation/gen-v5-selection.json": "4f4123f1ef1beba6cf1b997944e67f342e23b796240155d2dca45286efa64321",
+      "audit/detector/labels_merged.csv": "72265805fffd4601dc94c83e67dfe6ff6b673df99b0aeffb076ce2f424fb4147",
+      "audit/detector/sheet.csv": "d91e3fb4dc9dbb9b582540428491571ea94d2366aa56101eef7ff2313bebfe86"
+    }
+  }
+}

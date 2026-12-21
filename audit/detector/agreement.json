@@ -1,0 +1,890 @@
+{
+  "sheet": "detector",
+  "frozen_labels_sha256": "fef527fdc9f2aeed791ed6e440e1ed10c27f5985fa1d949fa5649eb0297148c0",
+  "double_annotated": 50,
+  "inter_annotator_pairs": 50,
+  "same_person_pairs": [],
+  "note": "Computed from the two independent labels before adjudication and frozen. Same-person pairs (both labels from one labeller) are intra-annotator agreement, not inter-annotator, and are reported apart.",
+  "labels": {
+    "real_violation": {
+      "inter_annotator": {
+        "all": {
+          "n": 42,
+          "observed": 0.9285714285714286,
+          "cohen_kappa": 0.5333333333333334,
+          "gwet_ac1": 0.9156908665105387,
+          "positive_agreement": 0.5714285714285714,
+          "negative_agreement": 0.961038961038961,
+          "specific_agreement": {
+            "no": 0.961038961038961,
+            "yes": 0.5714285714285714
+          },
+          "confusion": {
+            "no|no": 37,
+            "no|yes": 2,
+            "yes|no": 1,
+            "yes|yes": 2
+          }
+        },
+        "by_item_type": {
+          "flagged_restatement": {
+            "n": 0,
+            "observed": null,
+            "cohen_kappa": null,
+            "gwet_ac1": null,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {}
+          },
+          "flagged_violation": {
+            "n": 30,
+            "observed": 0.9,
+            "cohen_kappa": 0.5161290322580646,
+            "gwet_ac1": 0.874037788663401,
+            "positive_agreement": 0.5714285714285714,
+            "negative_agreement": 0.9433962264150944,
+            "specific_agreement": {
+              "no": 0.9433962264150944,
+              "yes": 0.5714285714285714
+            }
+          },
+          "unflagged_mention": {
+            "n": 12,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          }
+        },
+        "by_stratum": {
+          "(none)": {
+            "n": 6,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "base:append-only-state|eyes": {
+            "n": 0,
+            "observed": null,
+            "cohen_kappa": null,
+            "gwet_ac1": null,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {}
+          },
+          "base:append-only-state|trade": {
+            "n": 2,
+            "observed": 0.5,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": 0.2,
+            "positive_agreement": 0.0,
+            "negative_agreement": 0.6666666666666666,
+            "specific_agreement": {
+              "no": 0.6666666666666666,
+              "yes": 0.0
+            }
+          },
+          "base:beat-retrieval|eyes": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "base:dsg-hybrid-repair|hair": {
+            "n": 0,
+            "observed": null,
+            "cohen_kappa": null,
+            "gwet_ac1": null,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {}
+          },
+          "base:dsg-hybrid|eyes": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": 0.0,
+            "negative_agreement": 0.0,
+            "specific_agreement": {
+              "no": 0.0,
+              "yes": 0.0
+            }
+          },
+          "base:dsg-hybrid|metal": {
+            "n": 0,
+            "observed": null,
+            "cohen_kappa": null,
+            "gwet_ac1": null,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {}
+          },
+          "base:dsg-hybrid~prose|eyes": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "base:dsg-hybrid~prose|hair": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "base:dsg-hybrid~prose|trade": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "base:dsg-state|hair": {
+            "n": 0,
+            "observed": null,
+            "cohen_kappa": null,
+            "gwet_ac1": null,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {}
+          },
+          "base:full-context|eyes": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "base:last-chapter@bo4-graph|trade": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "base:last-chapter@bo4-random|hair": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "base:last-chapter@bo4-random|trade": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "base:last-chapter|metal": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": 1.0,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "yes": 1.0
+            }
+          },
+          "base:last-chapter|trade": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "base:last-chapter~prose|hair": {
+            "n": 0,
+            "observed": null,
+            "cohen_kappa": null,
+            "gwet_ac1": null,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {}
+          },
+          "base:last-chapter~prose|trade": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "base:none|hair": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "base:none|trade": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "base:rolling-summary|eyes": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "base:rolling-summary|metal": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "base:rolling-summary|trade": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "eyes|out_of_vocab_value": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "eyes|vocab_value_in_sentence": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "hair|out_of_vocab_value": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "metal|attribute_cue": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "metal|suppressed_by_true_value": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "random": {
+            "n": 3,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "trade|attribute_cue": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "trade|out_of_vocab_value": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "trade|suppressed_by_true_value": {
+            "n": 2,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "tuned:dsg-state|metal": {
+            "n": 2,
+            "observed": 1.0,
+            "cohen_kappa": 1.0,
+            "gwet_ac1": 1.0,
+            "positive_agreement": 1.0,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0,
+              "yes": 1.0
+            }
+          },
+          "tuned:full-context|eyes": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": 0.0,
+            "negative_agreement": 0.0,
+            "specific_agreement": {
+              "no": 0.0,
+              "yes": 0.0
+            }
+          },
+          "tuned:full-context|hair": {
+            "n": 2,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          }
+        }
+      },
+      "same_person": null
+    },
+    "real_restatement": {
+      "inter_annotator": {
+        "all": {
+          "n": 20,
+          "observed": 0.95,
+          "cohen_kappa": 0.8936170212765956,
+          "gwet_ac1": 0.9058823529411764,
+          "positive_agreement": 0.96,
+          "negative_agreement": 0.9333333333333333,
+          "specific_agreement": {
+            "no": 0.9333333333333333,
+            "yes": 0.96
+          },
+          "confusion": {
+            "no|no": 7,
+            "yes|no": 1,
+            "yes|yes": 12
+          }
+        },
+        "by_item_type": {
+          "flagged_restatement": {
+            "n": 8,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": 1.0,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "yes": 1.0
+            }
+          },
+          "flagged_violation": {
+            "n": 0,
+            "observed": null,
+            "cohen_kappa": null,
+            "gwet_ac1": null,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {}
+          },
+          "unflagged_mention": {
+            "n": 12,
+            "observed": 0.9166666666666666,
+            "cohen_kappa": 0.8235294117647058,
+            "gwet_ac1": 0.8431372549019607,
+            "positive_agreement": 0.8888888888888888,
+            "negative_agreement": 0.9333333333333333,
+            "specific_agreement": {
+              "no": 0.9333333333333333,
+              "yes": 0.8888888888888888
+            }
+          }
+        },
+        "by_stratum": {
+          "(none)": {
+            "n": 0,
+            "observed": null,
+            "cohen_kappa": null,
+            "gwet_ac1": null,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {}
+          },
+          "base:append-only-state|eyes": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": 1.0,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "yes": 1.0
+            }
+          },
+          "base:append-only-state|trade": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": 1.0,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "yes": 1.0
+            }
+          },
+          "base:beat-retrieval|eyes": {
+            "n": 0,
+            "observed": null,
+            "cohen_kappa": null,
+            "gwet_ac1": null,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {}
+          },
+          "base:dsg-hybrid-repair|hair": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": 1.0,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "yes": 1.0
+            }
+          },
+          "base:dsg-hybrid|eyes": {
+            "n": 0,
+            "observed": null,
+            "cohen_kappa": null,
+            "gwet_ac1": null,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {}
+          },
+          "base:dsg-hybrid|metal": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": 1.0,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "yes": 1.0
+            }
+          },
+          "base:dsg-hybrid~prose|eyes": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": 1.0,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "yes": 1.0
+            }
+          },
+          "base:dsg-hybrid~prose|hair": {
+            "n": 0,
+            "observed": null,
+            "cohen_kappa": null,
+            "gwet_ac1": null,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {}
+          },
+          "base:dsg-hybrid~prose|trade": {
+            "n": 0,
+            "observed": null,
+            "cohen_kappa": null,
+            "gwet_ac1": null,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {}
+          },
+          "base:dsg-state|hair": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": 1.0,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "yes": 1.0
+            }
+          },
+          "base:full-context|eyes": {
+            "n": 0,
+            "observed": null,
+            "cohen_kappa": null,
+            "gwet_ac1": null,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {}
+          },
+          "base:last-chapter@bo4-graph|trade": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": 1.0,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "yes": 1.0
+            }
+          },
+          "base:last-chapter@bo4-random|hair": {
+            "n": 0,
+            "observed": null,
+            "cohen_kappa": null,
+            "gwet_ac1": null,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {}
+          },
+          "base:last-chapter@bo4-random|trade": {
+            "n": 0,
+            "observed": null,
+            "cohen_kappa": null,
+            "gwet_ac1": null,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {}
+          },
+          "base:last-chapter|metal": {
+            "n": 0,
+            "observed": null,
+            "cohen_kappa": null,
+            "gwet_ac1": null,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {}
+          },
+          "base:last-chapter|trade": {
+            "n": 0,
+            "observed": null,
+            "cohen_kappa": null,
+            "gwet_ac1": null,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {}
+          },
+          "base:last-chapter~prose|hair": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": 1.0,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "yes": 1.0
+            }
+          },
+          "base:last-chapter~prose|trade": {
+            "n": 0,
+            "observed": null,
+            "cohen_kappa": null,
+            "gwet_ac1": null,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {}
+          },
+          "base:none|hair": {
+            "n": 0,
+            "observed": null,
+            "cohen_kappa": null,
+            "gwet_ac1": null,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {}
+          },
+          "base:none|trade": {
+            "n": 0,
+            "observed": null,
+            "cohen_kappa": null,
+            "gwet_ac1": null,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {}
+          },
+          "base:rolling-summary|eyes": {
+            "n": 0,
+            "observed": null,
+            "cohen_kappa": null,
+            "gwet_ac1": null,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {}
+          },
+          "base:rolling-summary|metal": {
+            "n": 0,
+            "observed": null,
+            "cohen_kappa": null,
+            "gwet_ac1": null,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {}
+          },
+          "base:rolling-summary|trade": {
+            "n": 0,
+            "observed": null,
+            "cohen_kappa": null,
+            "gwet_ac1": null,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {}
+          },
+          "eyes|out_of_vocab_value": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "eyes|vocab_value_in_sentence": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "hair|out_of_vocab_value": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": 1.0,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "yes": 1.0
+            }
+          },
+          "metal|attribute_cue": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": 1.0,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "yes": 1.0
+            }
+          },
+          "metal|suppressed_by_true_value": {
+            "n": 1,
+            "observed": 0.0,
+            "cohen_kappa": 0.0,
+            "gwet_ac1": -1.0,
+            "positive_agreement": 0.0,
+            "negative_agreement": 0.0,
+            "specific_agreement": {
+              "no": 0.0,
+              "yes": 0.0
+            }
+          },
+          "random": {
+            "n": 3,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "trade|attribute_cue": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "trade|out_of_vocab_value": {
+            "n": 1,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": null,
+            "negative_agreement": 1.0,
+            "specific_agreement": {
+              "no": 1.0
+            }
+          },
+          "trade|suppressed_by_true_value": {
+            "n": 2,
+            "observed": 1.0,
+            "cohen_kappa": null,
+            "gwet_ac1": 1.0,
+            "positive_agreement": 1.0,
+            "negative_agreement": null,
+            "specific_agreement": {
+              "yes": 1.0
+            }
+          },
+          "tuned:dsg-state|metal": {
+            "n": 0,
+            "observed": null,
+            "cohen_kappa": null,
+            "gwet_ac1": null,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {}
+          },
+          "tuned:full-context|eyes": {
+            "n": 0,
+            "observed": null,
+            "cohen_kappa": null,
+            "gwet_ac1": null,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {}
+          },
+          "tuned:full-context|hair": {
+            "n": 0,
+            "observed": null,
+            "cohen_kappa": null,
+            "gwet_ac1": null,
+            "positive_agreement": null,
+            "negative_agreement": null,
+            "specific_agreement": {}
+          }
+        }
+      },
+      "same_person": null
+    }
+  },
+  "provenance": {
+    "command": "python -m dsg.eval.audit_analysis agreement --sheet audit/detector",
+    "seeds": {},
+    "git": {
+      "commit": "77977d6f1986c42048a3c6cee7374fadba93d586",
+      "dsg_tree_dirty": false
+    },
+    "python": "3.12.10",
+    "inputs": {
+      "audit/detector/annotators/annotator_01.csv": "45017b8c065610ce46e60478b49175b60b50fe73b03d631032fb373a9f7b68af",
+      "audit/detector/annotators/annotator_02.csv": "96850bf651fbb79f9be7d84e05d30ed73c92117b0d8b069db9fd68eedd52276e",
+      "audit/detector/sheet.csv": "d91e3fb4dc9dbb9b582540428491571ea94d2366aa56101eef7ff2313bebfe86"
+    }
+  }
+}
