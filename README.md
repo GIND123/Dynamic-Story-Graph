@@ -14,7 +14,8 @@ character `s`, a system may condition on `text[0:s]` and on state derived from
 `text[0:s]`, and on nothing else. It is enforced in code, on every item, and
 raises rather than warns.
 
-231 tests pass, 20 skipped. No LLM judge appears in any primary metric. No paid
+515 tests pass, 2 skipped, 34 expected failures (strict: the published v1 detector's
+known defects). No LLM judge appears in any primary metric. No paid
 API is used anywhere in the pipeline. Every number below is generated from a
 committed artifact by the command printed beside it.
 
@@ -275,42 +276,67 @@ what make the positive claim narrow enough to be true.
 ### 4.1 State conditioning did not help generation in this setup (draft)
 
 Five designs, four runs, **18,600 generated chapters**, 30 stories, conditions
-paired within story. Canon is planted in chapter 1 and withheld afterwards;
-violations are deterministic string tests near a mention of the subject. No
+paired within story. Canon is planted in chapter 1 and withheld afterwards. No
 language model appears in any metric.
 
-| memory at generation time | violations ↓ | prompt tokens |
-|---|---|---|
-| none | 0.487 | 112 |
-| previous chapter | 0.312 | 1,017 |
-| full transcript | 0.254 | 5,362 |
-| serialised state digest | **0.588** | 357 |
-| digest + previous chapter | 0.379 | 1,194 |
-| beat-conditioned retrieval | **0.571** | 212 |
-| retrieval + previous chapter | 0.317 | 1,098 |
-| + graph guard | 0.317 | 1,095 |
+**The violation detector had to be fixed first.** The published test (v1) flags
+any other vocabulary value within 220 characters of a mention of the subject.
+Against 649 human-labelled audit rows, its flags were real continuity errors
+about one time in eight: stratum-weighted precision **0.124** [0.068, 0.198] on
+the held-out half. They were rarer still in the state arms (0.04 for the
+digest, against 0.32 with no memory), because a digest makes the writer
+describe every character, which puts other characters' eyes beside the
+subject's name. Detector v2 (`dsg/generate/binding.py`) counts a value only when
+it is bound to its holder. On the held-out half, v2's precision is **0.741**
+[0.481, 0.981] and its recall **0.743** [0.527, 0.922]. Its rules were written
+from the dev half alone and frozen before test was scored
+(`audit/detector/estimates.md`). The figures stay provisional until four overlap
+disagreements are adjudicated. Every number below is v2; the v1 analysis is kept
+in `audit/generation/holm.json`.
 
-> **Draft wording, pending the canon-detector audit (phase 1d).** Scope: Qwen2.5-3B
-> writer, state supplied as a digest or retrieved slice, about 10K words (20
-> chapters of 500), deterministic test on planted canon. Rows in the table come
-> from different runs; compare only within a run.
+| memory at generation time | violations ↓ (v2) | v1, as published | prompt tokens |
+|---|---|---|---|
+| none | 0.271 | 0.487 | 112 |
+| previous chapter | 0.050 | 0.312 | 1,017 |
+| full transcript | 0.029 | 0.254 | 5,362 |
+| serialised state digest | 0.246 | 0.588 | 357 |
+| digest + previous chapter | 0.037 | 0.379 | 1,194 |
+| beat-conditioned retrieval | 0.304 | 0.571 | 212 |
+| retrieval + previous chapter | 0.042 | 0.317 | 1,098 |
+| + graph guard | 0.042 | 0.317 | 1,095 |
 
-Serialised state is worse than no memory in its run before correction (+0.083,
-raw CI [+0.025, +0.142]) but is not significant after Holm correction across the
-27 violation-rate comparisons (adjusted p 0.090, Holm-level CI [−0.004,
-+0.171]). Run 1, an independent run, points the same way (+0.075, raw CI
-[+0.008, +0.142], adjusted p 0.365). Beat-conditioned retrieval — the design the prior literature predicts
-should win — is worse than no memory in its run and remains significant after
-correction (+0.083, raw CI [+0.037, +0.125]; adjusted p 0.004, Holm-level CI
-[+0.017, +0.146]). Intervals use 100,000 bootstrap resamples. Neither gap
-was named before its run, and both rest on a detector under audit
-(`audit/detector/bound.json`). Stronger models judged by an LLM disagree:
-NSTAgent (Wan & Chen, 2026) finds an explicit narrative state beats a rolling
-summary at 10K words on DeepSeek-V4-Flash and from 20K to 100K words on both its
-backbones.
+> **Draft wording.** Scope: Qwen2.5-3B writer, state supplied as a digest or
+> retrieved slice, about 10K words (20 chapters of 500), deterministic test on
+> planted canon. Rows come from different runs; compare only within a run.
+> Holm correction is applied within each detector version over the same 27
+> violation-rate comparisons (`audit/generation/holm_v2.json`).
 
-**This is not an extraction ceiling.** The state held **0.492** of the planted
-canon at the moment of writing, and conditioning on it still added nothing.
+Under v2 the published headline does not survive. The state digest is no longer
+worse than no memory: −0.050, raw CI [−0.108, +0.008], Holm-adjusted p 1.0 in
+its run, and −0.029 in run 1. Beat retrieval is no longer worse either: +0.033,
+adjusted p 1.0. What the corrected detector shows instead is that **the previous
+chapter does the work**. Every arm that carries it violates 3–5% of the planted
+canon, and every arm without it violates 25–30%. Adding the digest to the
+previous chapter changes nothing: +0.008, Holm-level CI [−0.021, +0.037]. Adding
+the retrieved slice changes nothing (−0.008), and neither does the graph guard.
+A rolling summary the writer keeps for itself beats the digest by 0.121
+(adjusted p 0.001). Under v2 the arms are also stable across seeds: the full
+transcript's spread over three runs falls from 0.146 to 0.013.
+The digest alone is far worse than the full transcript at this length (+0.204,
+adjusted p 0.001). Stronger models judged by an LLM disagree: NSTAgent (Wan &
+Chen, 2026) finds an explicit narrative state beats a rolling summary at 10K
+words on DeepSeek-V4-Flash and from 20K to 100K words on both its backbones.
+
+**Why the state did not help: it never held the canon.** The state is read back
+out of chapter 1 by the 3B extractor. When it was used for writing, it held
+0.492 of the planted canon. In the state-only arm the calculus then followed the
+prose as it drifted, from 4.0 of 8 facts at chapter 1 to 2.7 at chapter 20. This
+is a reader's calculus applied to a writer's problem: a reader revises an
+earlier belief when the text contradicts it, but a writer's canon is not a
+belief. The `canon-*` arms (`dsg/generate/conditions.py`) start the graph from
+the planted canon as `AUTHORED` facts, which nothing read back from generated
+text can close (`PolicyConfig.protect_authored`). A laptop pilot of those arms
+is in §10.
 
 **It does not replicate a published negative.** The Narrative World Model's State
 Memory condition (0.358 against 0.898 for query-conditioned retrieval) is a
@@ -510,7 +536,7 @@ follow the evidence.
 
 ```bash
 python -m dsg doctor                      # environment check
-python -m pytest tests/ -q                # 289 passed, 20 skipped, 52 expected failures
+python -m pytest tests/ -q                # 515 passed, 2 skipped, 34 expected failures
 python -m dsg.eval.causal_audit --report tag-position   # §1
 python -m dsg report                      # regenerates every table from results.json
 ```
@@ -546,9 +572,10 @@ Corpora, weights, and the Modal training path:
 
 ## 10. Status and open work
 
-**The compute budget for this project is exhausted.** Everything below reflects
-a closed experimental record: no further runs are planned or possible, and the
-scope is bounded accordingly rather than deferred to future work.
+**The cloud compute budget for this project is exhausted.** The published runs
+are a closed record. What runs now fits an 8 GB laptop GPU: rescoring, the audit
+analysis, and local pilots through `dsg.generate.local`, which are compared only
+within themselves.
 
 **Complete and standing.** The causal audit of PDNC and its three annotation
 defects (§1, pure corpus analysis, no model); to our knowledge the first prefix-causal
@@ -564,21 +591,42 @@ block (§2). The corrected oracle did run (v3), so the attribution cost of
 causality is reported, from that one run.
 These are reported as limits of the study, not as pending work.
 
-**Fixable without compute, and still open.**
+**Fixed since the first draft.** The six reporting defects catalogued in
+[`docs/METHODOLOGY_V2.md`](docs/METHODOLOGY_V2.md) §5 are closed. `fig6` now
+draws the trends the prose reports, from `audit/calculus/elaboration_trend.json`
+(`python -m dsg.eval.elaboration_trend --figure ...`). The canon detector is
+audited and replaced (§4.1).
 
-1. **Six reporting defects** catalogued in
-   [`docs/METHODOLOGY_V2.md`](docs/METHODOLOGY_V2.md) §5, including a figure
-   provenance error (`fig6-revision-profile.png` is byte-identical to the LitBank
-   figure while the prose beside it reports 3B numbers). All are editorial.
-2. **Citation verification** for the 2026 preprints the positioning rests on.
+**Still open.**
+
+1. **Adjudication.** The audit's agreement is frozen
+   (`audit/*/agreement.json`), and the estimates are marked provisional until
+   the two annotators settle 3 + 1 detector rows and 26 + 28 calculus rows in
+   `audit/*/labels_merged.csv`. The provisional calculus result is unfavourable:
+   the applied operation matches the human label on 0.24 of audited clashes, and
+   0.37 of the real ones. `SUPERSEDE` is right on 0.70 of real clashes; the
+   `REVISE` rules almost never are. 34% of clashes come from extraction errors.
+   When the clash is real, keeping the new value is right 0.99 of the time
+   (`audit/calculus/estimates.md`, 7B only). Calculus agreement is low (κ 0.21,
+   AC1 0.33 over 46 pairs; `audit/calculus/PROVENANCE.md` explains why four
+   pairs are left out).
+2. **The canon-seeded engine at scale.** `python -m dsg.generate.local` runs a
+   ladder on an 8 GB laptop GPU through Ollama. The 8-story pilot of the
+   `canon-*` arms is too small to settle anything. The test that settles it is
+   the 30-story run at lengths where the full transcript no longer fits (E2,
+   [`docs/METHODOLOGY_V2.md`](docs/METHODOLOGY_V2.md) §3).
+3. **Citation verification** for the 2026 preprints the positioning rests on
+   ([`paper/RELATED_WORK.md`](paper/RELATED_WORK.md)).
 
 **What a continuation would need.** Mention-level identity gold (BookCoref) to
 replace the alias-set proxy — BookCoref's gold set already covers *Pride and
-Prejudice*, one of the PDNC novels; validation of the `SUPERSEDE`/`REVISE` decision
-against a few hundred hand-annotated conflict pairs; a second model family to
-show the negatives are not Qwen-specific; human validation that a flagged canon
-violation reads as a continuity error. The corpus-level results in §1 require no
-GPU and are the cheapest of these to extend.
+Prejudice*, one of the PDNC novels; a second model family to show the negatives
+are not Qwen-specific; a stale-state test in which canon changes mid-story, the
+case the revision calculus exists for and the planted-canon benchmark never
+exercises. Two items once listed here are now done at audit scale: the canon
+detector against human labels, and the calculus decision against 250 labelled
+conflict pairs (§10, item 1). The corpus-level results in §1 require no GPU and
+are the cheapest of these to extend.
 
 ---
 

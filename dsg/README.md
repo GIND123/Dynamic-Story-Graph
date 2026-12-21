@@ -132,49 +132,61 @@ accuracy, and the write up says so.
 Five ways of using the graph at generation time, four runs, 18,600 chapters,
 30 stories, conditions paired within story.
 
-Five ways of using the graph at generation time were tested. None helps.
+Five ways of using the graph at generation time were tested. None helps. Every
+number below is scored with detector v2, which counts a value only when it is
+bound to its holder. The published v1 detector's flags were real about one time
+in eight in a 649-row human audit (`audit/detector/estimates.md`); its numbers
+are kept in the v1 column and in `docs/GENERATION_FINDINGS.md` §1–6.
 
-| use of the graph | violations | prompt tokens | verdict |
-|---|---|---|---|
-| none, no memory at all | 0.487 | 112 | floor |
-| previous chapter, no graph | 0.312 to 0.354 | 1,017 | memory baseline |
-| full transcript, no graph | 0.254 to 0.400 | 5,362 | memory baseline, unstable |
-| carried: serialised state digest | 0.588 | 357 | worse before correction; not significant after correction |
-| carried plus recent text | 0.379 | 1,194 | worse before correction; not significant after correction (vs recent text alone) |
-| queried: beat conditioned retrieval | 0.571 | 212 | worse than no memory, significant after correction |
-| queried plus recent text | 0.317 | 1,098 | ties recent text alone |
-| used to rank four candidates | 0.300 | 1,017 | ties choosing blind |
+| use of the graph | violations (v2) | v1 | prompt tokens | verdict |
+|---|---|---|---|---|
+| none, no memory at all | 0.271 | 0.487 | 112 | floor |
+| previous chapter, no graph | 0.029 to 0.050 | 0.312 to 0.354 | 1,017 | memory baseline |
+| full transcript, no graph | 0.021 to 0.042 | 0.254 to 0.400 | 5,362 | memory baseline |
+| carried: serialised state digest | 0.246 | 0.588 | 357 | ties no memory |
+| carried plus recent text | 0.037 | 0.379 | 1,194 | ties recent text alone |
+| queried: beat conditioned retrieval | 0.304 | 0.571 | 212 | ties no memory |
+| queried plus recent text | 0.042 | 0.317 | 1,098 | ties recent text alone |
+| used to rank four candidates | 0.025 | 0.300 | 1,017 | ties choosing blind (0.042) |
 
 Paired bootstrap over stories within each run, 100,000 resamples, 95 percent
-intervals, Holm correction over the 27 violation-rate comparisons
-(`audit/generation/holm.json`, family fixed in `audit/ANALYSIS_PLAN.md`).
+intervals, Holm correction over the 27 violation-rate comparisons within each
+detector version (`audit/generation/holm_v2.json`, family fixed in
+`audit/ANALYSIS_PLAN.md`).
 
-| comparison | difference | raw interval | Holm-adjusted p | significant after correction |
+| comparison | v2 difference | raw interval | Holm-adjusted p | v1 difference |
 |---|---|---|---|---|
-| serialised digest minus none (hybrid run) | +0.083 | [+0.025, +0.142] | 0.090 | no |
-| serialised digest minus none (run 1) | +0.075 | [+0.008, +0.142] | 0.365 | no |
-| digest plus previous minus previous alone | +0.071 | [+0.021, +0.121] | 0.090 | no |
-| beat retrieval minus none | +0.083 | [+0.037, +0.125] | 0.004 | yes |
-| retrieval plus previous minus previous alone | +0.004 | [−0.042, +0.050] | 1.000 | no |
-| guard minus no guard | +0.000 | [−0.033, +0.037] | 1.000 | no |
-| **graph ranking minus choosing blind** | +0.004 | [−0.058, +0.062] | 1.000 | no |
+| serialised digest minus none (hybrid run) | −0.050 | [−0.108, +0.008] | 1.000 | +0.083 |
+| serialised digest minus none (run 1) | −0.029 | [−0.096, +0.038] | 1.000 | +0.075 |
+| digest plus previous minus previous alone | +0.008 | [−0.013, +0.029] | 1.000 | +0.071 |
+| beat retrieval minus none | +0.033 | [−0.042, +0.108] | 1.000 | +0.083 |
+| retrieval plus previous minus previous alone | −0.008 | [−0.038, +0.021] | 1.000 | +0.004 |
+| guard minus no guard | +0.000 | [−0.017, +0.017] | 1.000 | +0.000 |
+| digest minus full transcript (hybrid run) | +0.204 | [+0.158, +0.246] | 0.001 | |
+| digest minus rolling summary (run 1) | +0.121 | [+0.067, +0.179] | 0.001 | |
+| **graph ranking minus choosing blind** | −0.017 | [−0.038, +0.000] | 1.000 | +0.004 |
 
-The last row is the one the project's own negatives predicted should succeed.
-Absolute contradiction counts are extractor dominated, relative comparisons on
-identical input are sound, and ranking candidates for one chapter position is
-the relative case. It still does not work, and the blind arm is what shows it:
-without that control the result reads as a 0.054 gain that in fact belongs to
-drawing four samples.
+Under v1 the digest and beat retrieval looked worse than no memory. That was the
+detector: a digest makes the writer describe every character, and v1 charged
+other characters' eyes and hair to the subject. Under v2 neither graph design is
+worse than no memory, and neither is better. Recent prose does the work. The
+last row is the one the project's own negatives predicted should succeed:
+ranking candidates for one chapter position is the relative case, where
+extractor noise should cancel. It still does not work, and the blind arm is what
+shows it.
 
-![Canon violation over chapters](../docs/figures/fig3-canon-violation.png)
+![Canon violation over chapters, detector v2, retrieval run](../docs/figures/fig3-canon-violation.png)
 
-![Generation summary](../docs/figures/fig4-generation-final.png)
+![Generation summary, detector v2, retrieval run](../docs/figures/fig4-generation-final.png)
 
 Three things follow.
 
-**This is not an extraction ceiling.** The state held 0.492 of the planted canon
-at the moment of writing, half of it correctly, and conditioning on it still
-added nothing. Improving extraction would not have rescued the result.
+**The state did not hold the canon.** It held 0.492 of the planted canon at the
+moment of writing, and in the state-only arm the calculus followed the drifting
+prose, from 4.0 of 8 facts at chapter 1 to 2.7 at chapter 20. A reader's
+calculus treats every fact as revisable; a writer's canon is not. The `canon-*`
+arms seed the graph with the planted canon as `AUTHORED` facts that nothing read
+back from generated text can close (`PolicyConfig.protect_authored`).
 
 **It does not replicate a published negative.** The Narrative World Model's
 State Memory condition (0.358 against 0.898 for query conditioned retrieval) is a
@@ -182,16 +194,12 @@ question-answering condition, not generation; it still beats RAG and GraphRAG,
 and the authors trace most of its misses to their evidence budget truncating the
 serialised store. It is a related design, not a replication.
 
-**One baseline ordering is not established, and an earlier claim here is
-withdrawn.** Across three runs the full transcript condition moves from 0.254 to
-0.400, a spread of 0.146 that is larger than almost every effect in this
-project. Its ranking against the previous chapter is unresolved at this sample
-size. What survives the variance is that no memory is worse than both memory
-baselines in each run that has them, and that every graph design lands at or
-below the memory baselines rather than above them. No memory is not the worst
-condition overall: the digest and beat retrieval score above it, and in run 1
-the rolling summary ties it. Conditions whose prompt grows without bound need several seeds before
-effects below roughly 0.15 are reported.
+**The baselines are stable once the detector is fixed.** Under v1 the full
+transcript moved from 0.254 to 0.400 across three runs, a spread of 0.146, and
+this section once concluded that conditions whose prompt grows without bound need
+several seeds. Under v2 the same runs score 0.029 to 0.042 (spread 0.013): the
+instability was the detector's. Both memory baselines beat no memory in every
+run, and their ordering against each other is within 0.02.
 
 ### A false positive caught
 
@@ -251,8 +259,11 @@ model judge is the thing being avoided. So the gold is planted.
 
 Each premise fixes canon facts drawn from closed vocabularies whose
 contradictions are enumerable: eye colour, metal, kinship, trade, birthplace. A
-violation is a deterministic string test near a mention of its subject. A nearby
-correction, for example "not gold but silver", is correctly not counted.
+violation is a deterministic test: a contradicting value bound to the fact's
+subject (detector v2, `dsg/generate/binding.py`). A nearby correction, for example
+"not gold but silver", is correctly not counted. The first version, any
+contradicting word near a mention, was audited against human labels and replaced
+(`audit/detector/estimates.md`).
 
 Canon is stated in chapter 1 and withheld from chapter 2 onward, so the
 benchmark tests memory rather than prompt following.
@@ -264,7 +275,7 @@ it does not depend on extraction quality at all. And it ships with
 The revision trace also yields a descriptive view of where a reader's model is
 refined against where it is corrected.
 
-![Revision profile](../docs/figures/fig6-revision-profile.png)
+![Elaboration and revision trends against reading position, narrative and shuffled order, Spearman rho at 3B and 7B](../docs/figures/fig6-revision-profile.png)
 
 Reported with a shuffled window control, because state growth alone manufactures
 such trends. Elaboration declines with reading position at both 3B (ρ −0.850)

@@ -69,9 +69,11 @@ LLM judge is the thing being avoided.
 
 **Method.** Plant the gold. Each premise fixes canon facts drawn from closed
 vocabularies whose contradictions are enumerable — eye colour, metal, kinship,
-trade, birthplace. A violation becomes a deterministic string test near a
-mention of its subject, with a nearby correction ("not gold but silver")
-correctly not counted. Canon is stated in chapter 1 and withheld afterwards, so
+trade, birthplace. A violation is a deterministic test: a contradicting value
+bound to the fact's subject (detector v2, `dsg/generate/binding.py`), with a
+nearby correction ("not gold but silver") correctly not counted. The published
+v1 test, any contradicting word near a mention, was audited against 649 human
+labels and replaced (`audit/detector/estimates.md`). Canon is stated in chapter 1 and withheld afterwards, so
 the benchmark tests memory rather than prompt-following.
 
 **The metric that makes it trustworthy.** `on_premise` — does the chapter write
@@ -89,36 +91,40 @@ apparent 7× win, purely by degenerating into pastiche of its training corpus.
 ## 4. C3 — State conditioning did not help generation in this setup (negative; draft)
 
 Five designs, four runs, 30 stories, paired within story (counts in
-`docs/GENERATION_FINDINGS.md`).
+`docs/GENERATION_FINDINGS.md`). Every number here is scored with detector v2,
+which counts a value only when it is bound to its holder; the published v1
+detector's flags were real about one time in eight (§3,
+`audit/detector/estimates.md`). The v1 table is kept in
+`docs/GENERATION_FINDINGS.md` §1–6.
 
-> **Draft wording, pending the canon-detector audit (phase 1d).** Scope: Qwen2.5-3B writer, state
-> supplied as a digest or retrieved slice, about 10K words, deterministic test on
-> planted canon. The digest − no memory gap is not significant after Holm
-> correction; see
-> `docs/GENERATION_FINDINGS.md` §6.
+> **Draft wording.** Scope: Qwen2.5-3B writer, state supplied as a digest or
+> retrieved slice, about 10K words, deterministic test on planted canon. Holm
+> correction over the same 27 comparisons, per detector version
+> (`audit/generation/holm_v2.json`).
 
-| memory | violations ↓ | tokens | verdict |
-| --- | --- | --- | --- |
-| none | 0.487 | 112 | floor |
-| previous chapter | 0.312 | 1,017 | strong, cheap |
-| full transcript | 0.254 | 5,362 | memory baseline, 5× the context; unstable across runs (`GENERATION_FINDINGS.md` §3) |
-| serialised state digest | 0.588 | 357 | worse before correction; not significant after correction |
-| digest + previous chapter | 0.379 | 1,194 | worse before correction; not significant after correction (vs previous alone) |
-| beat-conditioned retrieval | 0.571 | 212 | **worse than no memory**, significant after correction |
-| retrieval + previous chapter | 0.317 | 1,098 | ties previous alone |
-| + graph guard | 0.317 | 1,095 | no effect (ns) |
+| memory | violations ↓ (v2) | v1 | tokens | verdict |
+| --- | --- | --- | --- | --- |
+| none | 0.271 | 0.487 | 112 | floor |
+| previous chapter | 0.050 | 0.312 | 1,017 | strong, cheap |
+| full transcript | 0.029 | 0.254 | 5,362 | memory baseline, 5× the context |
+| serialised state digest | 0.246 | 0.588 | 357 | ties no memory (−0.050, ns); loses to the full transcript (+0.204, sig.) |
+| digest + previous chapter | 0.037 | 0.379 | 1,194 | ties previous alone (+0.008, ns) |
+| beat-conditioned retrieval | 0.304 | 0.571 | 212 | ties no memory (+0.033, ns) |
+| retrieval + previous chapter | 0.042 | 0.317 | 1,098 | ties previous alone |
+| + graph guard | 0.042 | 0.317 | 1,095 | no effect |
 
-Serialised state is worse than no memory before correction (+0.083, raw CI
-[+0.025, +0.142]) and is not significant after Holm correction (adjusted p
-0.090). Beat-conditioned retrieval — the design the prior literature predicts
-should win — is also worse than no memory (+0.083, raw CI [+0.037, +0.125];
-Holm-adjusted p 0.004). Its rate (0.571) is close to the digest's (0.588), but
-that is a cross-run observation, not evidence: the retrieval run has no digest
-arm. Retrieval plus
-recent text ties recent text alone (+0.004, ns). The guard never moves a number.
+Under v2 neither graph design is worse than no memory; the v1 "harm" came from
+the detector charging other characters' descriptions to the subject. Neither is
+better either. Recent prose does the work: arms with the previous chapter
+violate 0.03–0.05 of the canon, arms without it 0.23–0.30. A rolling summary
+beats the digest by 0.121 (adjusted p 0.001).
 
-**This is not an extraction ceiling.** The state held **0.492** of the planted
-canon at the moment of writing and conditioning on it still added nothing.
+**The state did not hold the canon.** It held **0.492** of the planted canon at
+the moment of writing, and in the state-only arm the calculus followed the
+drifting prose, from 4.0 of 8 facts at chapter 1 to 2.7 at chapter 20. A reader's
+calculus treats every fact as revisable; a writer's canon is not. The `canon-*`
+arms seed the graph with the planted canon as `AUTHORED` facts that nothing read
+back from generated text can close; their laptop pilot is in the README, §10.
 
 **It does not replicate a published negative.** The Narrative World Model's State
 Memory condition (0.358 against 0.898 for query-conditioned retrieval) is a
@@ -163,9 +169,10 @@ how consistent a text is. We do not.
 
 1. **Hold extraction constant.** Every policy comparison replays a
    byte-identical cached stream, so representation and extractor never confound.
-2. **Gold by construction beats gold by judgement.** The planted-canon benchmark
-   needs no annotation and no model, which is why it survived when the
-   extraction-dependent metric did not.
+2. **Gold by construction beats gold by judgement, but the test still needs
+   auditing.** The planted canon needs no annotation and no model. The string
+   test that reads it did: a 649-row human audit found v1's flags real one time
+   in eight, and the bias fell hardest on the graph arms.
 3. **Every headline metric needs a denominator that can expose its artefact.**
    `on_premise` for violation rate; the human-vs-machine test for the
    contradiction rate. One caught a 7× false positive; the other invalidated a
@@ -192,9 +199,11 @@ is a contribution of the kind that saves other people months.
 ## 8. What would extend it
 
 1. **Mention-level identity gold** (BookCoref) to replace the alias-set proxy.
-2. **Validate the `SUPERSEDE`/`REVISE` decision itself** against a few hundred
-   hand-annotated conflict pairs. It is the conceptual centre and the least
-   evaluated part.
+2. **Validate the `SUPERSEDE`/`REVISE` decision itself.** Done at audit scale:
+   250 labelled conflict pairs (`audit/calculus/estimates.md`, provisional until
+   adjudication). The applied operation matches the human label on 0.24 of
+   clashes; keeping the new value is right on 0.99 of the real ones. A few
+   hundred more pairs, adjudicated, would settle the `REVISE` rules.
 3. **A second model family**, to show the negatives are not Qwen-specific.
-4. **Human validation of the planted-canon metric** — do readers agree a flagged
-   violation reads as a continuity error?
+4. **Human validation of the planted-canon metric.** Done: 649 labelled rows,
+   v1 replaced by v2 (§3).

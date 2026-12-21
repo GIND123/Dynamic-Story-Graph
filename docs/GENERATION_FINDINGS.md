@@ -1,22 +1,69 @@
 # Generation findings
 
 Four runs, 18,600 generated chapters, 30 stories, conditions paired within
-story. Canon is planted in chapter 1 and withheld afterwards; violations are
-deterministic string tests near a mention of the subject. No language model
-appears in any metric.
+story. Canon is planted in chapter 1 and withheld afterwards. Violations are
+deterministic string tests against the planted canon; no language model appears
+in any metric.
 
-> **Draft wording, pending the canon-detector audit (phase 1d).**
+## 0. Detector v2 rescoring (supersedes the v1 numbers below)
 
-**Summary. Five ways of using a narrative graph at generation time were tested,
-with Qwen2.5-3B as the writer, the graph supplied as a digest or a retrieved
-slice, a target of about 10K words, and a deterministic test against planted
-canon. None of them helped in that setup. The fifth, ranking candidates, is the
-one the project's own negative results predicted should work, and it does not
-either.** Stronger models judged by an LLM disagree: NSTAgent (Wan & Chen, 2026)
-finds an explicit narrative state beats a rolling summary at 10K words on
-DeepSeek-V4-Flash (instance CED −2.78, 95% CI [−3.65, −1.95], Holm p < 0.001,
-their Table 15) and from 20K to 100K words on both its backbones; it finds
-parity at 10K only on GPT-5.6 Luna.
+The published violation test (v1) flags any other vocabulary value within 220
+characters of a mention of the subject. Against the audit's human labels, its
+flags were real continuity errors about one time in eight: stratum-weighted
+precision 0.124 [0.068, 0.198] on the held-out half
+(`audit/detector/estimates.md`). Detector v2 (`dsg/generate/binding.py`) counts a
+value only when it is bound to its holder. On the same held-out half it has
+precision 0.741 [0.481, 0.981] and recall 0.743 [0.527, 0.922]; its rules were
+written from the dev half alone. Both figures stay provisional until the four
+pending overlap disagreements are adjudicated.
+
+Every run was rescored from its saved chapters, with no regeneration
+(`python -m dsg.eval.multiplicity --detector v2`, `audit/generation/holm_v2.json`;
+same 27 comparisons, same Holm family, the two versions never pooled).
+
+| gap (within run) | v1 Δ | v2 Δ | v2 raw 95% CI | v2 Holm p |
+|---|---|---|---|---|
+| digest − no memory (hybrid run) | +0.083 | −0.050 | [−0.108, +0.008] | 1.0 |
+| digest − no memory (run 1) | +0.075 | −0.029 | [−0.096, +0.038] | 1.0 |
+| beat retrieval − no memory | +0.083 | +0.033 | [−0.042, +0.108] | 1.0 |
+| digest + previous chapter − previous chapter | +0.071 | +0.008 | [−0.013, +0.029] | 1.0 |
+| digest − full transcript (hybrid run) | | +0.204 | [+0.158, +0.246] | 0.001 |
+| digest − rolling summary (run 1) | | +0.121 | [+0.067, +0.179] | 0.001 |
+| rolling summary − no memory (run 1) | | −0.150 | [−0.200, −0.096] | 0.001 |
+| graph ranked − blind choice | +0.004 | −0.017 | [−0.038, 0.000] | 1.0 |
+
+What changes:
+
+1. **The state is not worse than no memory.** Both "significant harm" readings in
+   the v1 draft came from the detector: a digest makes the writer describe every
+   character, and v1 then reads other characters' eyes and hair beside the
+   subject's name as violations. Under v1 the flags in the digest arm were real
+   about 0.04 of the time (`audit/detector/estimates.md`, by condition).
+2. **The state is not better than no memory either, and it loses to a rolling
+   summary.** A summary the 3B writer keeps for itself beats the 3B extractor's
+   state digest by 0.121.
+3. **Recent prose does the work.** Every arm that carries the previous chapter
+   violates 0.03 to 0.05 of the planted canon, and every arm without it 0.23 to
+   0.30. Nothing added on top of the previous chapter (digest, retrieved slice,
+   graph guard, graph ranking) moves it.
+4. **The run-to-run instability in §3 was the detector's.** Under v2 the full
+   transcript scores 0.042, 0.029 and 0.033 in runs 2 to 4 (spread 0.013, against
+   0.146 under v1); the previous chapter 0.029, 0.050, 0.037; no memory 0.296,
+   0.271. The benchmark is stable across seeds once the detector reads bindings.
+
+**Why the state did not help: it never held the canon.** The state is read back
+out of chapter 1 by the 3B extractor. When it was used for writing it held 0.492
+of the planted canon, and in the state-only arm the calculus then followed the
+prose as it drifted, from 4.0 of 8 facts at chapter 1 to 2.7 at chapter 20. The
+reader's calculus treats every fact as a belief that later text may revise; a
+writer's canon is not a belief. The `canon-*` arms (`dsg/generate/conditions.py`)
+seed the graph with the planted canon as `AUTHORED` facts, which nothing read
+back from generated text can close (`PolicyConfig.protect_authored`). A laptop
+pilot of those arms (`python -m dsg.generate.local`) is reported in the README,
+§10.
+
+Sections 1 to 6 below are the v1 record, kept as it was published. Read their
+numbers as v1 and their conclusions through the table above.
 
 ## 1. What was tried
 
@@ -105,7 +152,7 @@ conclusion.
 
 ## 5. Why the conditioning line is closed
 
-> **Draft wording, pending the canon-detector audit (phase 1d).**
+> **v1 record.** Superseded by §0 (detector v2).
 
 Five designs, four runs, 18,600 chapters. Four falsifiers were stated before the
 retrieval and selection runs, but after the first two runs (§6).
@@ -126,7 +173,7 @@ three extractor sizes.
 
 ## 6. Multiple comparisons (draft)
 
-> **Draft wording, pending the canon-detector audit (phase 1d).**
+> **v1 record.** Superseded by §0 (detector v2).
 
 No generation comparison was named before its run: the only generation
 falsifiers (commit `a34e751`, 4 September 2026, 23:46 UTC) were committed after

@@ -206,7 +206,7 @@ Core positioning:
 
 - Chen (2026). Distinguishing Revision and Delayed Elaboration in Incremental
   Narrative Interpretation. CMN. arXiv:2608.21364.
-- Wilmot (2026). Shadow-Loom: Causal Reasoning over Graphical World Model of
+- Wilmot (2026). Shadow-Loom: Causal Reasoning over Graphical World Models of
   Narratives. arXiv:2605.02475.
 - Saifullah et al. (2026). Narrative World Model: Narratology-Grounded Writer
   Memory for Long-Form Fiction. arXiv:2607.05577.

@@ -292,6 +292,12 @@ before any GPU is billed.
 
 ## 5. Reporting defects to fix in v1 (no new runs needed)
 
+**All six are fixed in the README** (§3 reports the scale range and leads with
+7B; LitBank is excluded from the mention leg; the shuffled control is stated
+per scale; `fig6` is redrawn from `audit/calculus/elaboration_trend.json`; 1.5B
+is reported with its parse yield; the test count is current). The
+list is kept as the record of what was wrong.
+
 1. **Scale-mixed headline.** v1 pairs "+0.310 mention linking" and "+0.088 CoNLL",
    both 3B — simultaneously the weakest CoNLL and strongest mention cell. The
    ordering inverts at 7B (+0.209 CoNLL, +0.152 mention). Report the range across
@@ -418,14 +424,17 @@ span is penalised more. A planted cast that shares a vocabulary (two
 characters with eye-colour facts, as every premise has) makes the collision
 routine, not rare.
 
-Not yet measured: the false-positive rate. A fix would bind each value to the
-nearest named subject, or to the subject of its clause, and should be scored
-against a small hand-labelled sample before any published number is restated.
-Until then, the published rates are not upper bounds either: these false
-positives inflate them, while contradictions outside the closed vocabularies
-are never counted at all. The net direction is unknown, so compare conditions
-only with this shared bias in mind.
-
-The measurement is now set up, not done: labelling sheets and the
-other-subject bound are in `audit/detector/`, and the analysis rules are fixed in
-`audit/ANALYSIS_PLAN.md`; labels are pending.
+**Measured, and fixed `[measured]`.** The audit (`audit/detector/`, rules in
+`audit/ANALYSIS_PLAN.md`) labelled 649 rows. v1's stratum-weighted precision is
+0.120 [0.076, 0.176] over all rows and 0.124 [0.068, 0.198] on the held-out
+half; by condition it is 0.036 in the digest arm and 0.318 with no memory, so
+the bias was not shared: it fell hardest on the arms that describe many
+characters. Detector v2 (`dsg/generate/binding.py`) binds each value to its
+holder (possessive, nearest name in the sentence, or the previous sentence) and
+scores 0.741 [0.481, 0.981] precision and 0.743 [0.527, 0.922] recall on the
+held-out half, with rules written from the dev half only
+(`audit/detector/estimates.md`). Every published run is rescored under v2
+without regeneration; the restated findings are in
+`docs/GENERATION_FINDINGS.md` §0. v2 also reads synonyms and out-of-vocabulary
+values (`golden` hair, a `potter`), which v1 never counted. Its figures stay
+provisional until the remaining overlap disagreements are adjudicated.
