@@ -1,0 +1,5296 @@
+{
+ "benchmark": "FactConsolidation (MemoryAgentBench, Conflict_Resolution)",
+ "metric": "substring exact match, MemoryAgentBench utils/eval_other_utils.py",
+ "model": "qwen3.5:4b",
+ "policy": "dsg-full",
+ "think": false,
+ "orientation": "surface",
+ "kind_check": true,
+ "argv": [
+  "E:\\Dynamic-Narration-Graph\\dsg\\bench\\factconsolidation.py",
+  "--splits",
+  "sh_6k,mh_6k,sh_32k,mh_32k,sh_64k,mh_64k,sh_262k,mh_262k",
+  "--model",
+  "qwen3.5:4b",
+  "--out",
+  "audit/bench/factconsolidation.json"
+ ],
+ "results": [
+  {
+   "split": "sh_6k",
+   "questions": 100,
+   "subem": 99.0,
+   "correct": 99,
+   "unanswered": 0,
+   "kind_check": true,
+   "repairs": {
+    "stopped": 6,
+    "extended": 1
+   },
+   "kind_calls": 126,
+   "misses_whose_gold_follows_a_replaced_fact": 0,
+   "facts": 455,
+   "extraction": {
+    "triples": 455,
+    "unread": 0,
+    "model_calls": 6,
+    "statements_to_model": 107,
+    "orient_calls": 0,
+    "patterns_absorbed": 1,
+    "patterns_reversed_from_sentence_order": 0,
+    "patterns_active": 34,
+    "read_by_pattern": 455,
+    "seconds": 0.3
+   },
+   "state": {
+    "assertions": 455,
+    "live": 294,
+    "ops": {
+     "assert": 294,
+     "supersede": 161,
+     "monotone": 294
+    }
+   },
+   "relations": [
+    {
+     "id": "R1",
+     "relation": "The Prime Minister of X is Y.",
+     "label": "prime minister of the country of",
+     "support": 1,
+     "reads": 2
+    },
+    {
+     "id": "R2",
+     "relation": "The author of X is Y.",
+     "label": "author of",
+     "support": 3,
+     "reads": 19
+    },
+    {
+     "id": "R3",
+     "relation": "The capital of X is Y.",
+     "label": "capital of",
+     "support": 3,
+     "reads": 24
+    },
+    {
+     "id": "R4",
+     "relation": "The chairperson of X is Y.",
+     "label": "chairperson of",
+     "support": 3,
+     "reads": 6
+    },
+    {
+     "id": "R5",
+     "relation": "The chief executive officer of X is Y.",
+     "label": "chief executive officer",
+     "support": 2,
+     "reads": 12
+    },
+    {
+     "id": "R6",
+     "relation": "The company that produced X is Y.",
+     "label": "producing company",
+     "support": 2,
+     "reads": 5
+    },
+    {
+     "id": "R7",
+     "relation": "The director of X is Y.",
+     "label": "director",
+     "support": 2,
+     "reads": 9
+    },
+    {
+     "id": "R8",
+     "relation": "The headquarters of X is located in the city of Y.",
+     "label": "headquarters location city",
+     "support": 4,
+     "reads": 10
+    },
+    {
+     "id": "R9",
+     "relation": "The name of the current head of state in X is Y.",
+     "label": "current head of state name",
+     "support": 4,
+     "reads": 6
+    },
+    {
+     "id": "R10",
+     "relation": "The name of the current head of the X government is Y.",
+     "label": "current head name",
+     "support": 4,
+     "reads": 7
+    },
+    {
+     "id": "R11",
+     "relation": "The official language of X is Y.",
+     "label": "official language",
+     "support": 4,
+     "reads": 10
+    },
+    {
+     "id": "R12",
+     "relation": "The origianl broadcaster of X is Y.",
+     "label": "origianl broadcaster of",
+     "support": 2,
+     "reads": 2
+    },
+    {
+     "id": "R13",
+     "relation": "The type of music that X plays is Y.",
+     "label": "type of music plays",
+     "support": 2,
+     "reads": 8
+    },
+    {
+     "id": "R14",
+     "relation": "The univeristy where X was educated is Y.",
+     "label": "university educated at",
+     "support": 2,
+     "reads": 13
+    },
+    {
+     "id": "R15",
+     "relation": "X died in the city of Y.",
+     "label": "place of death",
+     "support": 2,
+     "reads": 22
+    },
+    {
+     "id": "R16",
+     "relation": "X is a citizen of Y.",
+     "label": "citizen of",
+     "support": 5,
+     "reads": 47
+    },
+    {
+     "id": "R17",
+     "relation": "X is affiliated with the religion of Y.",
+     "label": "affiliated with the religion of",
+     "support": 2,
+     "reads": 18
+    },
+    {
+     "id": "R18",
+     "relation": "X is associated with the sport of Y.",
+     "label": "sport associated with",
+     "support": 2,
+     "reads": 46
+    },
+    {
+     "id": "R19",
+     "relation": "X is employed by Y.",
+     "label": "employed by",
+     "support": 2,
+     "reads": 6
+    },
+    {
+     "id": "R20",
+     "relation": "X is famous for Y.",
+     "label": "famous for",
+     "support": 2,
+     "reads": 10
+    },
+    {
+     "id": "R21",
+     "relation": "X is located in the continent of Y.",
+     "label": "continent",
+     "support": 2,
+     "reads": 20
+    },
+    {
+     "id": "R22",
+     "relation": "X is married to Y.",
+     "label": "spouse",
+     "support": 2,
+     "reads": 23
+    },
+    {
+     "id": "R23",
+     "relation": "X plays the position of Y.",
+     "label": "position played",
+     "support": 3,
+     "reads": 12
+    },
+    {
+     "id": "R24",
+     "relation": "X speaks the language of Y.",
+     "label": "language speaks",
+     "support": 4,
+     "reads": 9
+    },
+    {
+     "id": "R25",
+     "relation": "X was born in the city of Y.",
+     "label": "place of birth",
+     "support": 2,
+     "reads": 7
+    },
+    {
+     "id": "R26",
+     "relation": "X was created by Y.",
+     "label": "created by",
+     "support": 3,
+     "reads": 4
+    },
+    {
+     "id": "R27",
+     "relation": "X was created in the country of Y.",
+     "label": "created in the country of",
+     "support": 2,
+     "reads": 26
+    },
+    {
+     "id": "R28",
+     "relation": "X was developed by Y.",
+     "label": "developed by",
+     "support": 5,
+     "reads": 6
+    },
+    {
+     "id": "R29",
+     "relation": "X was founded by Y.",
+     "label": "founded by",
+     "support": 3,
+     "reads": 20
+    },
+    {
+     "id": "R30",
+     "relation": "X was founded in the city of Y.",
+     "label": "founded in the city of",
+     "support": 3,
+     "reads": 8
+    },
+    {
+     "id": "R31",
+     "relation": "X was performed by Y.",
+     "label": "performed by",
+     "support": 4,
+     "reads": 17
+    },
+    {
+     "id": "R32",
+     "relation": "X was written in the language of Y.",
+     "label": "written in the language of",
+     "support": 3,
+     "reads": 5
+    },
+    {
+     "id": "R33",
+     "relation": "X worked in the city of Y.",
+     "label": "place worked in",
+     "support": 2,
+     "reads": 5
+    },
+    {
+     "id": "R34",
+     "relation": "X works in the field of Y.",
+     "label": "field of work",
+     "support": 2,
+     "reads": 6
+    },
+    {
+     "id": "R35",
+     "relation": "X's child is Y.",
+     "label": "child of",
+     "support": 2,
+     "reads": 5
+    }
+   ],
+   "predictions": [
+    {
+     "id": "factconsolidation_sh_6k_no0",
+     "question": "Which sport is goaltender associated with?",
+     "golds": [
+      "pesäpallo"
+     ],
+     "prediction": "pesäpallo",
+     "correct": true,
+     "method": "walk",
+     "start": "goaltender",
+     "relations": [
+      "X is associated with the sport of Y."
+     ],
+     "nodes": [
+      "goaltender",
+      "pesäpallo"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "sport"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no1",
+     "question": "What is Nobuhiro Watsuki famous for?",
+     "golds": [
+      "The Fairly OddParents"
+     ],
+     "prediction": "The Fairly OddParents",
+     "correct": true,
+     "method": "walk",
+     "start": "nobuhiro watsuki",
+     "relations": [
+      "X is famous for Y."
+     ],
+     "nodes": [
+      "nobuhiro watsuki",
+      "The Fairly OddParents"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no2",
+     "question": "Which country was rugby union created in?",
+     "golds": [
+      "India"
+     ],
+     "prediction": "India",
+     "correct": true,
+     "method": "walk",
+     "start": "rugby union",
+     "relations": [
+      "X was created in the country of Y."
+     ],
+     "nodes": [
+      "rugby union",
+      "India"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no3",
+     "question": "What is Ferdowsi famous for?",
+     "golds": [
+      "Shahnameh"
+     ],
+     "prediction": "Shahnameh",
+     "correct": true,
+     "method": "walk",
+     "start": "ferdowsi",
+     "relations": [
+      "X is famous for Y."
+     ],
+     "nodes": [
+      "ferdowsi",
+      "Shahnameh"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "creative work"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no4",
+     "question": "Which university was Joan Didion educated at?",
+     "golds": [
+      "University of California, Berkeley"
+     ],
+     "prediction": "University of California, Berkeley",
+     "correct": true,
+     "method": "walk",
+     "start": "joan didion",
+     "relations": [
+      "The univeristy where X was educated is Y."
+     ],
+     "nodes": [
+      "joan didion",
+      "University of California, Berkeley"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": ""
+    },
+    {
+     "id": "factconsolidation_sh_6k_no5",
+     "question": "Who is the author of The Marriage of Figaro?",
+     "golds": [
+      "Thomas Kyd"
+     ],
+     "prediction": "Thomas Kyd",
+     "correct": true,
+     "method": "walk",
+     "start": "the marriage of figaro",
+     "relations": [
+      "The author of X is Y."
+     ],
+     "nodes": [
+      "the marriage of figaro",
+      "Thomas Kyd"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no6",
+     "question": "Which sport is Tunisia national football team associated with?",
+     "golds": [
+      "basketball"
+     ],
+     "prediction": "basketball",
+     "correct": true,
+     "method": "walk",
+     "start": "tunisia national football team",
+     "relations": [
+      "X is associated with the sport of Y."
+     ],
+     "nodes": [
+      "tunisia national football team",
+      "basketball"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "sport"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no7",
+     "question": "Which sport is quarterback associated with?",
+     "golds": [
+      "Muay Thai"
+     ],
+     "prediction": "Muay Thai",
+     "correct": true,
+     "method": "walk",
+     "start": "quarterback",
+     "relations": [
+      "X is associated with the sport of Y."
+     ],
+     "nodes": [
+      "quarterback",
+      "Muay Thai"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "position in a sport"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no8",
+     "question": "What is the official language of Japan?",
+     "golds": [
+      "Swedish"
+     ],
+     "prediction": "Swedish",
+     "correct": true,
+     "method": "walk",
+     "start": "japan",
+     "relations": [
+      "The official language of X is Y."
+     ],
+     "nodes": [
+      "japan",
+      "Swedish"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "language"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no9",
+     "question": "What is the name of the current head of the Tucson government?",
+     "golds": [
+      "Jonathan Rothschild"
+     ],
+     "prediction": "Jonathan Rothschild",
+     "correct": true,
+     "method": "resampled",
+     "start": "tucson",
+     "relations": [
+      "The name of the current head of the X government is Y."
+     ],
+     "nodes": [
+      "tucson",
+      "Jonathan Rothschild"
+     ],
+     "attempts": 3,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no10",
+     "question": "What is the name of the current head of the Italy government?",
+     "golds": [
+      "Giuseppe Conte"
+     ],
+     "prediction": "Giuseppe Conte",
+     "correct": true,
+     "method": "guided",
+     "start": "italy",
+     "relations": [
+      "The name of the current head of the X government is Y."
+     ],
+     "nodes": [
+      "italy",
+      "Giuseppe Conte"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no11",
+     "question": "Who performed Meredith Grey?",
+     "golds": [
+      "Ellen Pompeo"
+     ],
+     "prediction": "Ellen Pompeo",
+     "correct": true,
+     "method": "walk",
+     "start": "meredith grey",
+     "relations": [
+      "X was performed by Y."
+     ],
+     "nodes": [
+      "meredith grey",
+      "Ellen Pompeo"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no12",
+     "question": "What position does Robert Parish play?",
+     "golds": [
+      "quarterback"
+     ],
+     "prediction": "quarterback",
+     "correct": true,
+     "method": "walk",
+     "start": "robert parish",
+     "relations": [
+      "X plays the position of Y."
+     ],
+     "nodes": [
+      "robert parish",
+      "quarterback"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "position in a sport"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no13",
+     "question": "What is the country of citizenship of Cédric Klapisch?",
+     "golds": [
+      "Malaysia"
+     ],
+     "prediction": "Malaysia",
+     "correct": true,
+     "method": "walk",
+     "start": "cédric klapisch",
+     "relations": [
+      "X is a citizen of Y."
+     ],
+     "nodes": [
+      "cédric klapisch",
+      "Malaysia"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no14",
+     "question": "Who is the author of Sidereus Nuncius?",
+     "golds": [
+      "Samuel Beckett"
+     ],
+     "prediction": "Samuel Beckett",
+     "correct": true,
+     "method": "walk",
+     "start": "sidereus nuncius",
+     "relations": [
+      "The author of X is Y."
+     ],
+     "nodes": [
+      "sidereus nuncius",
+      "Samuel Beckett"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no15",
+     "question": "Which continent is Germany located in?",
+     "golds": [
+      "Africa"
+     ],
+     "prediction": "Africa",
+     "correct": true,
+     "method": "walk",
+     "start": "germany",
+     "relations": [
+      "X is located in the continent of Y."
+     ],
+     "nodes": [
+      "germany",
+      "Africa"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "continent"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no16",
+     "question": "Which religion is Kingdom of Ireland affiliated with?",
+     "golds": [
+      "Zoroastrianism"
+     ],
+     "prediction": "Zoroastrianism",
+     "correct": true,
+     "method": "walk",
+     "start": "kingdom of ireland",
+     "relations": [
+      "X is affiliated with the religion of Y."
+     ],
+     "nodes": [
+      "kingdom of ireland",
+      "Zoroastrianism"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "religion"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no17",
+     "question": "Which country was association football created in?",
+     "golds": [
+      "Italy"
+     ],
+     "prediction": "Italy",
+     "correct": true,
+     "method": "walk",
+     "start": "association football",
+     "relations": [
+      "X was created in the country of Y."
+     ],
+     "nodes": [
+      "association football",
+      "Italy"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no18",
+     "question": "Who is the developer of Windows Phone?",
+     "golds": [
+      "Microsoft"
+     ],
+     "prediction": "Microsoft",
+     "correct": true,
+     "method": "guided",
+     "start": "windows phone",
+     "relations": [
+      "X was developed by Y."
+     ],
+     "nodes": [
+      "windows phone",
+      "Microsoft"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": ""
+    },
+    {
+     "id": "factconsolidation_sh_6k_no19",
+     "question": "Who is the chief executive officer of Microsoft?",
+     "golds": [
+      "Steve Jobs"
+     ],
+     "prediction": "Steve Jobs",
+     "correct": true,
+     "method": "walk",
+     "start": "microsoft",
+     "relations": [
+      "The chief executive officer of X is Y."
+     ],
+     "nodes": [
+      "microsoft",
+      "Steve Jobs"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no20",
+     "question": "Who is the chairperson of Harvard University?",
+     "golds": [
+      "Peter Diamandis"
+     ],
+     "prediction": "Peter Diamandis",
+     "correct": true,
+     "method": "walk",
+     "start": "harvard university",
+     "relations": [
+      "The chairperson of X is Y."
+     ],
+     "nodes": [
+      "harvard university",
+      "Peter Diamandis"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no21",
+     "question": "Who founded Church of Scotland?",
+     "golds": [
+      "John Knox"
+     ],
+     "prediction": "John Knox",
+     "correct": true,
+     "method": "walk",
+     "start": "church of scotland",
+     "relations": [
+      "X was founded by Y."
+     ],
+     "nodes": [
+      "church of scotland",
+      "John Knox"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no22",
+     "question": "Which sport is Galwegians RFC associated with?",
+     "golds": [
+      "rugby union"
+     ],
+     "prediction": "rugby union",
+     "correct": true,
+     "method": "walk",
+     "start": "galwegians rfc",
+     "relations": [
+      "X is associated with the sport of Y."
+     ],
+     "nodes": [
+      "galwegians rfc",
+      "rugby union"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "sport"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no23",
+     "question": "Who is the director of American Broadcasting Company?",
+     "golds": [
+      "Ernst Heinkel"
+     ],
+     "prediction": "Ernst Heinkel",
+     "correct": true,
+     "method": "walk",
+     "start": "american broadcasting company",
+     "relations": [
+      "The director of X is Y."
+     ],
+     "nodes": [
+      "american broadcasting company",
+      "Ernst Heinkel"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no24",
+     "question": "Which city did Gennady Rozhdestvensky die in?",
+     "golds": [
+      "United States of America"
+     ],
+     "prediction": "United States of America",
+     "correct": true,
+     "method": "walk",
+     "start": "gennady rozhdestvensky",
+     "relations": [
+      "X died in the city of Y."
+     ],
+     "nodes": [
+      "gennady rozhdestvensky",
+      "United States of America"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no25",
+     "question": "What is the capital of Tang Empire?",
+     "golds": [
+      "Beaumont"
+     ],
+     "prediction": "Beaumont",
+     "correct": true,
+     "method": "walk",
+     "start": "tang empire",
+     "relations": [
+      "The capital of X is Y."
+     ],
+     "nodes": [
+      "tang empire",
+      "Beaumont"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no26",
+     "question": "Who is the director of British Broadcasting Corporation?",
+     "golds": [
+      "Narendra Modi"
+     ],
+     "prediction": "Narendra Modi",
+     "correct": true,
+     "method": "walk",
+     "start": "british broadcasting corporation",
+     "relations": [
+      "The director of X is Y."
+     ],
+     "nodes": [
+      "british broadcasting corporation",
+      "Narendra Modi"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no27",
+     "question": "What is the country of citizenship of Benjamin Mazar?",
+     "golds": [
+      "Israel"
+     ],
+     "prediction": "Israel",
+     "correct": true,
+     "method": "walk",
+     "start": "benjamin mazar",
+     "relations": [
+      "X is a citizen of Y."
+     ],
+     "nodes": [
+      "benjamin mazar",
+      "Israel"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no28",
+     "question": "What type of music does Michael Mantler play?",
+     "golds": [
+      "post-punk"
+     ],
+     "prediction": "post-punk",
+     "correct": true,
+     "method": "walk",
+     "start": "michael mantler",
+     "relations": [
+      "The type of music that X plays is Y."
+     ],
+     "nodes": [
+      "michael mantler",
+      "post-punk"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": ""
+    },
+    {
+     "id": "factconsolidation_sh_6k_no29",
+     "question": "Which city did Oscar Wilde die in?",
+     "golds": [
+      "Guangzhou"
+     ],
+     "prediction": "Guangzhou",
+     "correct": true,
+     "method": "walk",
+     "start": "oscar wilde",
+     "relations": [
+      "X died in the city of Y."
+     ],
+     "nodes": [
+      "oscar wilde",
+      "Guangzhou"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no30",
+     "question": "Which country was baseball created in?",
+     "golds": [
+      "Japan"
+     ],
+     "prediction": "Japan",
+     "correct": true,
+     "method": "guided",
+     "start": "baseball",
+     "relations": [
+      "X was created in the country of Y."
+     ],
+     "nodes": [
+      "baseball",
+      "Japan"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "stopped",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no31",
+     "question": "What is the country of citizenship of Ernst Heinkel?",
+     "golds": [
+      "Tang Empire"
+     ],
+     "prediction": "Tang Empire",
+     "correct": true,
+     "method": "walk",
+     "start": "ernst heinkel",
+     "relations": [
+      "X is a citizen of Y."
+     ],
+     "nodes": [
+      "ernst heinkel",
+      "Tang Empire"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no32",
+     "question": "Which city is the headquarter of The University of the Arts located in?",
+     "golds": [
+      "Philadelphia"
+     ],
+     "prediction": "Philadelphia",
+     "correct": true,
+     "method": "guided",
+     "start": "the university of the arts",
+     "relations": [
+      "The headquarters of X is located in the city of Y."
+     ],
+     "nodes": [
+      "the university of the arts",
+      "Philadelphia"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "stopped",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no33",
+     "question": "Which country was rap rock created in?",
+     "golds": [
+      "Russian Empire"
+     ],
+     "prediction": "Russian Empire",
+     "correct": true,
+     "method": "resampled",
+     "start": "rap rock",
+     "relations": [
+      "X was created in the country of Y."
+     ],
+     "nodes": [
+      "rap rock",
+      "Russian Empire"
+     ],
+     "attempts": 3,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no34",
+     "question": "Where was Christianity founded?",
+     "golds": [
+      "Taipei"
+     ],
+     "prediction": "Taipei",
+     "correct": true,
+     "method": "guided",
+     "start": "christianity",
+     "relations": [
+      "X was founded in the city of Y."
+     ],
+     "nodes": [
+      "christianity",
+      "Taipei"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no35",
+     "question": "What is the official language of United States of America?",
+     "golds": [
+      "German"
+     ],
+     "prediction": "German",
+     "correct": true,
+     "method": "walk",
+     "start": "united states of america",
+     "relations": [
+      "The official language of X is Y."
+     ],
+     "nodes": [
+      "united states of america",
+      "German"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "language"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no36",
+     "question": "Who performed Past Masters?",
+     "golds": [
+      "Madonna"
+     ],
+     "prediction": "Madonna",
+     "correct": true,
+     "method": "walk",
+     "start": "past masters",
+     "relations": [
+      "X was performed by Y."
+     ],
+     "nodes": [
+      "past masters",
+      "Madonna"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "creative work"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no37",
+     "question": "What is the capital of Japan?",
+     "golds": [
+      "Tokyo"
+     ],
+     "prediction": "Tokyo",
+     "correct": true,
+     "method": "walk",
+     "start": "japan",
+     "relations": [
+      "The capital of X is Y."
+     ],
+     "nodes": [
+      "japan",
+      "Tokyo"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no38",
+     "question": "What is the capital of France?",
+     "golds": [
+      "Harare"
+     ],
+     "prediction": "Harare",
+     "correct": true,
+     "method": "walk",
+     "start": "france",
+     "relations": [
+      "The capital of X is Y."
+     ],
+     "nodes": [
+      "france",
+      "Harare"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no39",
+     "question": "Who is the developer of SteamOS?",
+     "golds": [
+      "ABB Group"
+     ],
+     "prediction": "ABB Group",
+     "correct": true,
+     "method": "guided",
+     "start": "steamos",
+     "relations": [
+      "X was developed by Y."
+     ],
+     "nodes": [
+      "steamos",
+      "ABB Group"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": ""
+    },
+    {
+     "id": "factconsolidation_sh_6k_no40",
+     "question": "Which city is the headquarter of University of Bucharest located in?",
+     "golds": [
+      "Ankara"
+     ],
+     "prediction": "Ankara",
+     "correct": true,
+     "method": "resampled",
+     "start": "university of bucharest",
+     "relations": [
+      "The headquarters of X is located in the city of Y."
+     ],
+     "nodes": [
+      "university of bucharest",
+      "Ankara"
+     ],
+     "attempts": 3,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no41",
+     "question": "Which sport is wide receiver associated with?",
+     "golds": [
+      "rugby"
+     ],
+     "prediction": "rugby",
+     "correct": true,
+     "method": "walk",
+     "start": "wide receiver",
+     "relations": [
+      "X is associated with the sport of Y."
+     ],
+     "nodes": [
+      "wide receiver",
+      "rugby"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "sport"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no42",
+     "question": "What position does Hines Ward play?",
+     "golds": [
+      "cornerback"
+     ],
+     "prediction": "cornerback",
+     "correct": true,
+     "method": "walk",
+     "start": "hines ward",
+     "relations": [
+      "X plays the position of Y."
+     ],
+     "nodes": [
+      "hines ward",
+      "cornerback"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "position in a sport"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no43",
+     "question": "What is the capital of Australia?",
+     "golds": [
+      "Oderzo"
+     ],
+     "prediction": "Oderzo",
+     "correct": true,
+     "method": "walk",
+     "start": "australia",
+     "relations": [
+      "The capital of X is Y."
+     ],
+     "nodes": [
+      "australia",
+      "Oderzo"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no44",
+     "question": "Which continent is Malaysia located in?",
+     "golds": [
+      "Antarctica"
+     ],
+     "prediction": "Antarctica",
+     "correct": true,
+     "method": "walk",
+     "start": "malaysia",
+     "relations": [
+      "X is located in the continent of Y."
+     ],
+     "nodes": [
+      "malaysia",
+      "Antarctica"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "continent"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no45",
+     "question": "Who is the author of A Wizard of Earthsea?",
+     "golds": [
+      "Pius XII"
+     ],
+     "prediction": "Pius XII",
+     "correct": true,
+     "method": "walk",
+     "start": "a wizard of earthsea",
+     "relations": [
+      "The author of X is Y."
+     ],
+     "nodes": [
+      "a wizard of earthsea",
+      "Pius XII"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no46",
+     "question": "Who performed Free as a Bird?",
+     "golds": [
+      "The Beatles"
+     ],
+     "prediction": "The Beatles",
+     "correct": true,
+     "method": "walk",
+     "start": "free as a bird",
+     "relations": [
+      "X was performed by Y."
+     ],
+     "nodes": [
+      "free as a bird",
+      "The Beatles"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no47",
+     "question": "Who is the author of Our Mutual Friend?",
+     "golds": [
+      "Charles Darwin"
+     ],
+     "prediction": "Charles Darwin",
+     "correct": true,
+     "method": "walk",
+     "start": "our mutual friend",
+     "relations": [
+      "The author of X is Y."
+     ],
+     "nodes": [
+      "our mutual friend",
+      "Charles Darwin"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no48",
+     "question": "Which country was basketball created in?",
+     "golds": [
+      "Soviet Union"
+     ],
+     "prediction": "Soviet Union",
+     "correct": true,
+     "method": "guided",
+     "start": "basketball",
+     "relations": [
+      "X was created in the country of Y."
+     ],
+     "nodes": [
+      "basketball",
+      "Soviet Union"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "stopped",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no49",
+     "question": "What is the country of citizenship of Hal Needham?",
+     "golds": [
+      "United States of America"
+     ],
+     "prediction": "United States of America",
+     "correct": true,
+     "method": "walk",
+     "start": "hal needham",
+     "relations": [
+      "X is a citizen of Y."
+     ],
+     "nodes": [
+      "hal needham",
+      "United States of America"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no50",
+     "question": "Which continent is Bengaluru located in?",
+     "golds": [
+      "Oceania"
+     ],
+     "prediction": "Oceania",
+     "correct": true,
+     "method": "walk",
+     "start": "bengaluru",
+     "relations": [
+      "X is located in the continent of Y."
+     ],
+     "nodes": [
+      "bengaluru",
+      "Oceania"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "continent"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no51",
+     "question": "Which sport is Slovakia national football team associated with?",
+     "golds": [
+      "cricket"
+     ],
+     "prediction": "cricket",
+     "correct": true,
+     "method": "walk",
+     "start": "slovakia national football team",
+     "relations": [
+      "X is associated with the sport of Y."
+     ],
+     "nodes": [
+      "slovakia national football team",
+      "cricket"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "sport"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no52",
+     "question": "What is the name of the current head of state in United States of America?",
+     "golds": [
+      "Connachta"
+     ],
+     "prediction": "Connachta",
+     "correct": true,
+     "method": "walk",
+     "start": "united states of america",
+     "relations": [
+      "The name of the current head of state in X is Y."
+     ],
+     "nodes": [
+      "united states of america",
+      "Connachta"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no53",
+     "question": "Which religion is Imelda Marcos affiliated with?",
+     "golds": [
+      "atheism"
+     ],
+     "prediction": "atheism",
+     "correct": true,
+     "method": "walk",
+     "start": "imelda marcos",
+     "relations": [
+      "X is affiliated with the religion of Y."
+     ],
+     "nodes": [
+      "imelda marcos",
+      "atheism"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "religion"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no54",
+     "question": "What type of music does Dana International play?",
+     "golds": [
+      "Australian hip hop"
+     ],
+     "prediction": "Australian hip hop",
+     "correct": true,
+     "method": "walk",
+     "start": "dana international",
+     "relations": [
+      "The type of music that X plays is Y."
+     ],
+     "nodes": [
+      "dana international",
+      "Australian hip hop"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "field, genre or style"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no55",
+     "question": "What is the country of citizenship of Sable?",
+     "golds": [
+      "Czech Republic"
+     ],
+     "prediction": "Czech Republic",
+     "correct": true,
+     "method": "walk",
+     "start": "sable",
+     "relations": [
+      "X is a citizen of Y."
+     ],
+     "nodes": [
+      "sable",
+      "Czech Republic"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": ""
+    },
+    {
+     "id": "factconsolidation_sh_6k_no56",
+     "question": "Which country was Charlie Hebdo created in?",
+     "golds": [
+      "Italy"
+     ],
+     "prediction": "Italy",
+     "correct": true,
+     "method": "walk",
+     "start": "charlie hebdo",
+     "relations": [
+      "X was created in the country of Y."
+     ],
+     "nodes": [
+      "charlie hebdo",
+      "Italy"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no57",
+     "question": "Who is Elvis Presley married to?",
+     "golds": [
+      "Charles the Bold"
+     ],
+     "prediction": "Charles the Bold",
+     "correct": true,
+     "method": "walk",
+     "start": "elvis presley",
+     "relations": [
+      "X is married to Y."
+     ],
+     "nodes": [
+      "elvis presley",
+      "Charles the Bold"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no58",
+     "question": "Who performed Hermione Granger?",
+     "golds": [
+      "Kylie Minogue"
+     ],
+     "prediction": "Kylie Minogue",
+     "correct": true,
+     "method": "walk",
+     "start": "hermione granger",
+     "relations": [
+      "X was performed by Y."
+     ],
+     "nodes": [
+      "hermione granger",
+      "Kylie Minogue"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no59",
+     "question": "Which sport is Bo Ryan associated with?",
+     "golds": [
+      "association football"
+     ],
+     "prediction": "association football",
+     "correct": true,
+     "method": "walk",
+     "start": "bo ryan",
+     "relations": [
+      "X is associated with the sport of Y."
+     ],
+     "nodes": [
+      "bo ryan",
+      "association football"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "sport"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no60",
+     "question": "What type of music does John McVie play?",
+     "golds": [
+      "rap rock"
+     ],
+     "prediction": "rap rock",
+     "correct": true,
+     "method": "walk",
+     "start": "john mcvie",
+     "relations": [
+      "The type of music that X plays is Y."
+     ],
+     "nodes": [
+      "john mcvie",
+      "rap rock"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "field, genre or style"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no61",
+     "question": "What position does Rogério Ceni play?",
+     "golds": [
+      "flanker"
+     ],
+     "prediction": "flanker",
+     "correct": true,
+     "method": "walk",
+     "start": "rogério ceni",
+     "relations": [
+      "X plays the position of Y."
+     ],
+     "nodes": [
+      "rogério ceni",
+      "flanker"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "position in a sport"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no62",
+     "question": "Who is the chief executive officer of Twitter?",
+     "golds": [
+      "Bernard Arnault"
+     ],
+     "prediction": "Bernard Arnault",
+     "correct": true,
+     "method": "walk",
+     "start": "twitter",
+     "relations": [
+      "The chief executive officer of X is Y."
+     ],
+     "nodes": [
+      "twitter",
+      "Bernard Arnault"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no63",
+     "question": "What language does Kylie Minogue speak?",
+     "golds": [
+      "German"
+     ],
+     "prediction": "German",
+     "correct": true,
+     "method": "walk",
+     "start": "kylie minogue",
+     "relations": [
+      "X speaks the language of Y."
+     ],
+     "nodes": [
+      "kylie minogue",
+      "German"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "language"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no64",
+     "question": "Which sport is Darryl Strawberry associated with?",
+     "golds": [
+      "baseball"
+     ],
+     "prediction": "baseball",
+     "correct": true,
+     "method": "walk",
+     "start": "darryl strawberry",
+     "relations": [
+      "X is associated with the sport of Y."
+     ],
+     "nodes": [
+      "darryl strawberry",
+      "baseball"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "sport"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no65",
+     "question": "Which sport is placekicker associated with?",
+     "golds": [
+      "rugby"
+     ],
+     "prediction": "rugby",
+     "correct": true,
+     "method": "walk",
+     "start": "placekicker",
+     "relations": [
+      "X is associated with the sport of Y."
+     ],
+     "nodes": [
+      "placekicker",
+      "rugby"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "sport"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no66",
+     "question": "What kind of work does Stephen McNeil do?",
+     "golds": [
+      "journalist"
+     ],
+     "prediction": "journalist",
+     "correct": true,
+     "method": "guided",
+     "start": "stephen mcneil",
+     "relations": [
+      "X works in the field of Y."
+     ],
+     "nodes": [
+      "stephen mcneil",
+      "journalist"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "occupation"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no67",
+     "question": "Who is the employer of Dave Filoni?",
+     "golds": [
+      "British Broadcasting Corporation"
+     ],
+     "prediction": "British Broadcasting Corporation",
+     "correct": true,
+     "method": "walk",
+     "start": "dave filoni",
+     "relations": [
+      "X is employed by Y."
+     ],
+     "nodes": [
+      "dave filoni",
+      "British Broadcasting Corporation"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": ""
+    },
+    {
+     "id": "factconsolidation_sh_6k_no68",
+     "question": "Which continent is San Francisco located in?",
+     "golds": [
+      "North America"
+     ],
+     "prediction": "North America",
+     "correct": true,
+     "method": "walk",
+     "start": "san francisco",
+     "relations": [
+      "X is located in the continent of Y."
+     ],
+     "nodes": [
+      "san francisco",
+      "North America"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "continent"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no69",
+     "question": "Where was Canadair founded?",
+     "golds": [
+      "Tucson"
+     ],
+     "prediction": "Tucson",
+     "correct": true,
+     "method": "guided",
+     "start": "canadair",
+     "relations": [
+      "X was founded in the city of Y."
+     ],
+     "nodes": [
+      "canadair",
+      "Tucson"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "stopped",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no70",
+     "question": "Which company is AP1000 produced by?",
+     "golds": [
+      "Canadair"
+     ],
+     "prediction": "Canadair",
+     "correct": true,
+     "method": "walk",
+     "start": "ap1000",
+     "relations": [
+      "The company that produced X is Y."
+     ],
+     "nodes": [
+      "ap1000",
+      "Canadair"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": ""
+    },
+    {
+     "id": "factconsolidation_sh_6k_no71",
+     "question": "What is the country of citizenship of Ayumi Hamasaki?",
+     "golds": [
+      "Japan"
+     ],
+     "prediction": "Japan",
+     "correct": true,
+     "method": "walk",
+     "start": "ayumi hamasaki",
+     "relations": [
+      "X is a citizen of Y."
+     ],
+     "nodes": [
+      "ayumi hamasaki",
+      "Japan"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no72",
+     "question": "What position does Blair Walsh play?",
+     "golds": [
+      "placekicker"
+     ],
+     "prediction": "placekicker",
+     "correct": true,
+     "method": "walk",
+     "start": "blair walsh",
+     "relations": [
+      "X plays the position of Y."
+     ],
+     "nodes": [
+      "blair walsh",
+      "placekicker"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "occupation"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no73",
+     "question": "Who is Tony Blair married to?",
+     "golds": [
+      "Alan Jay Lerner"
+     ],
+     "prediction": "Alan Jay Lerner",
+     "correct": true,
+     "method": "walk",
+     "start": "tony blair",
+     "relations": [
+      "X is married to Y."
+     ],
+     "nodes": [
+      "tony blair",
+      "Alan Jay Lerner"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no74",
+     "question": "Who is the author of Endymion?",
+     "golds": [
+      "John Keats"
+     ],
+     "prediction": "John Keats",
+     "correct": true,
+     "method": "walk",
+     "start": "endymion",
+     "relations": [
+      "The author of X is Y."
+     ],
+     "nodes": [
+      "endymion",
+      "John Keats"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no75",
+     "question": "Who is the author of Lady Windermere's Fan?",
+     "golds": [
+      "Oscar Wilde"
+     ],
+     "prediction": "Oscar Wilde",
+     "correct": true,
+     "method": "walk",
+     "start": "lady windermere's fan",
+     "relations": [
+      "The author of X is Y."
+     ],
+     "nodes": [
+      "lady windermere's fan",
+      "Oscar Wilde"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no76",
+     "question": "What is the name of the current head of the Japan government?",
+     "golds": [
+      "Shinzō Abe"
+     ],
+     "prediction": "Shinzō Abe",
+     "correct": true,
+     "method": "guided",
+     "start": "japan",
+     "relations": [
+      "The name of the current head of the X government is Y."
+     ],
+     "nodes": [
+      "japan",
+      "Shinzō Abe"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no77",
+     "question": "Who is the chairperson of Congolese Party of Labour?",
+     "golds": [
+      "Stephen McNeil"
+     ],
+     "prediction": "Stephen McNeil",
+     "correct": true,
+     "method": "walk",
+     "start": "congolese party of labour",
+     "relations": [
+      "The chairperson of X is Y."
+     ],
+     "nodes": [
+      "congolese party of labour",
+      "Stephen McNeil"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no78",
+     "question": "Which sport is flanker associated with?",
+     "golds": [
+      "rugby union"
+     ],
+     "prediction": "rugby union",
+     "correct": true,
+     "method": "walk",
+     "start": "flanker",
+     "relations": [
+      "X is associated with the sport of Y."
+     ],
+     "nodes": [
+      "flanker",
+      "rugby union"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "sport"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no79",
+     "question": "What is the capital of Czech Republic?",
+     "golds": [
+      "Prague"
+     ],
+     "prediction": "Prague",
+     "correct": true,
+     "method": "walk",
+     "start": "czech republic",
+     "relations": [
+      "The capital of X is Y."
+     ],
+     "nodes": [
+      "czech republic",
+      "Prague"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no80",
+     "question": "What position does Lisa Leslie play?",
+     "golds": [
+      "goaltender"
+     ],
+     "prediction": "goaltender",
+     "correct": true,
+     "method": "walk",
+     "start": "lisa leslie",
+     "relations": [
+      "X plays the position of Y."
+     ],
+     "nodes": [
+      "lisa leslie",
+      "goaltender"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "position in a sport"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no81",
+     "question": "What is the name of the current head of state in Soviet Union?",
+     "golds": [
+      "Elizabeth II"
+     ],
+     "prediction": "Elizabeth II",
+     "correct": true,
+     "method": "walk",
+     "start": "soviet union",
+     "relations": [
+      "The name of the current head of state in X is Y."
+     ],
+     "nodes": [
+      "soviet union",
+      "Elizabeth II"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no82",
+     "question": "What is the country of citizenship of Ferdinand von Richthofen?",
+     "golds": [
+      "Canada"
+     ],
+     "prediction": "Canada",
+     "correct": true,
+     "method": "guided",
+     "start": "ferdinand von richthofen",
+     "relations": [
+      "X is a citizen of Y."
+     ],
+     "nodes": [
+      "ferdinand von richthofen",
+      "Canada"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "stopped",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no83",
+     "question": "Which religion is Karen Armstrong affiliated with?",
+     "golds": [
+      "Church of Scotland"
+     ],
+     "prediction": "Church of Scotland",
+     "correct": true,
+     "method": "walk",
+     "start": "karen armstrong",
+     "relations": [
+      "X is affiliated with the religion of Y."
+     ],
+     "nodes": [
+      "karen armstrong",
+      "Church of Scotland"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "religion"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no84",
+     "question": "Who was Vito Corleone created by?",
+     "golds": [
+      "Nobuhiro Watsuki"
+     ],
+     "prediction": "The Fairly OddParents",
+     "correct": false,
+     "method": "walk",
+     "start": "vito corleone",
+     "relations": [
+      "X was created by Y.",
+      "X is famous for Y."
+     ],
+     "nodes": [
+      "vito corleone",
+      "Nobuhiro Watsuki",
+      "The Fairly OddParents"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "extended",
+     "want": "creative work"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no85",
+     "question": "What is the capital of Romania?",
+     "golds": [
+      "Rajanpur"
+     ],
+     "prediction": "Rajanpur",
+     "correct": true,
+     "method": "walk",
+     "start": "romania",
+     "relations": [
+      "The capital of X is Y."
+     ],
+     "nodes": [
+      "romania",
+      "Rajanpur"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no86",
+     "question": "Which continent is India located in?",
+     "golds": [
+      "Africa"
+     ],
+     "prediction": "Africa",
+     "correct": true,
+     "method": "walk",
+     "start": "india",
+     "relations": [
+      "X is located in the continent of Y."
+     ],
+     "nodes": [
+      "india",
+      "Africa"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "continent"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no87",
+     "question": "Which city did Olga of Kiev die in?",
+     "golds": [
+      "Rodez"
+     ],
+     "prediction": "Rodez",
+     "correct": true,
+     "method": "walk",
+     "start": "olga of kiev",
+     "relations": [
+      "X died in the city of Y."
+     ],
+     "nodes": [
+      "olga of kiev",
+      "Rodez"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no88",
+     "question": "Who founded Sasanian Empire?",
+     "golds": [
+      "Walter Chrysler"
+     ],
+     "prediction": "Walter Chrysler",
+     "correct": true,
+     "method": "walk",
+     "start": "sasanian empire",
+     "relations": [
+      "X was founded by Y."
+     ],
+     "nodes": [
+      "sasanian empire",
+      "Walter Chrysler"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no89",
+     "question": "Which city did Pedro Pierluisi work in?",
+     "golds": [
+      "Washington, D.C."
+     ],
+     "prediction": "Washington, D.C.",
+     "correct": true,
+     "method": "walk",
+     "start": "pedro pierluisi",
+     "relations": [
+      "X worked in the city of Y."
+     ],
+     "nodes": [
+      "pedro pierluisi",
+      "Washington, D.C."
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no90",
+     "question": "Which sport is Surrey Senior Cup associated with?",
+     "golds": [
+      "basketball"
+     ],
+     "prediction": "basketball",
+     "correct": true,
+     "method": "walk",
+     "start": "surrey senior cup",
+     "relations": [
+      "X is associated with the sport of Y."
+     ],
+     "nodes": [
+      "surrey senior cup",
+      "basketball"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "sport"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no91",
+     "question": "What is the country of citizenship of Narendra Modi?",
+     "golds": [
+      "Australia"
+     ],
+     "prediction": "Australia",
+     "correct": true,
+     "method": "guided",
+     "start": "narendra modi",
+     "relations": [
+      "X is a citizen of Y."
+     ],
+     "nodes": [
+      "narendra modi",
+      "Australia"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "stopped",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no92",
+     "question": "Who is Victoria Beckham married to?",
+     "golds": [
+      "David Beckham"
+     ],
+     "prediction": "David Beckham",
+     "correct": true,
+     "method": "walk",
+     "start": "victoria beckham",
+     "relations": [
+      "X is married to Y."
+     ],
+     "nodes": [
+      "victoria beckham",
+      "David Beckham"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no93",
+     "question": "What is the country of citizenship of Charles Messier?",
+     "golds": [
+      "Iran"
+     ],
+     "prediction": "Iran",
+     "correct": true,
+     "method": "walk",
+     "start": "charles messier",
+     "relations": [
+      "X is a citizen of Y."
+     ],
+     "nodes": [
+      "charles messier",
+      "Iran"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no94",
+     "question": "Who was Rand al'Thor created by?",
+     "golds": [
+      "Ferdowsi"
+     ],
+     "prediction": "Ferdowsi",
+     "correct": true,
+     "method": "walk",
+     "start": "rand al'thor",
+     "relations": [
+      "X was created by Y."
+     ],
+     "nodes": [
+      "rand al'thor",
+      "Ferdowsi"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no95",
+     "question": "What position does Mike D'Antoni play?",
+     "golds": [
+      "point guard"
+     ],
+     "prediction": "point guard",
+     "correct": true,
+     "method": "walk",
+     "start": "mike d'antoni",
+     "relations": [
+      "X plays the position of Y."
+     ],
+     "nodes": [
+      "mike d'antoni",
+      "point guard"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "position in a sport"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no96",
+     "question": "What is the country of citizenship of Colin Irwin?",
+     "golds": [
+      "Israel"
+     ],
+     "prediction": "Israel",
+     "correct": true,
+     "method": "walk",
+     "start": "colin irwin",
+     "relations": [
+      "X is a citizen of Y."
+     ],
+     "nodes": [
+      "colin irwin",
+      "Israel"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no97",
+     "question": "Who is Walter Chrysler's child?",
+     "golds": [
+      "Charles Frederick, Duke of Holstein-Gottorp"
+     ],
+     "prediction": "Charles Frederick, Duke of Holstein-Gottorp",
+     "correct": true,
+     "method": "walk",
+     "start": "walter chrysler",
+     "relations": [
+      "X's child is Y."
+     ],
+     "nodes": [
+      "walter chrysler",
+      "Charles Frederick, Duke of Holstein-Gottorp"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no98",
+     "question": "Who is Charles Darwin married to?",
+     "golds": [
+      "Amala Paul"
+     ],
+     "prediction": "Amala Paul",
+     "correct": true,
+     "method": "walk",
+     "start": "charles darwin",
+     "relations": [
+      "X is married to Y."
+     ],
+     "nodes": [
+      "charles darwin",
+      "Amala Paul"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_sh_6k_no99",
+     "question": "What position does Irving Fryar play?",
+     "golds": [
+      "wide receiver"
+     ],
+     "prediction": "wide receiver",
+     "correct": true,
+     "method": "walk",
+     "start": "irving fryar",
+     "relations": [
+      "X plays the position of Y."
+     ],
+     "nodes": [
+      "irving fryar",
+      "wide receiver"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "position in a sport"
+    }
+   ],
+   "seconds": 1112.0
+  },
+  {
+   "split": "mh_6k",
+   "questions": 100,
+   "subem": 92.0,
+   "correct": 92,
+   "unanswered": 0,
+   "kind_check": true,
+   "repairs": {
+    "extended": 17,
+    "stopped": 2
+   },
+   "kind_calls": 131,
+   "misses_whose_gold_follows_a_replaced_fact": 4,
+   "facts": 455,
+   "extraction": {
+    "triples": 455,
+    "unread": 0,
+    "model_calls": 6,
+    "statements_to_model": 107,
+    "orient_calls": 0,
+    "patterns_absorbed": 1,
+    "patterns_reversed_from_sentence_order": 0,
+    "patterns_active": 34,
+    "read_by_pattern": 455,
+    "seconds": 0.3
+   },
+   "state": {
+    "assertions": 455,
+    "live": 294,
+    "ops": {
+     "assert": 294,
+     "supersede": 161,
+     "monotone": 294
+    }
+   },
+   "relations": [
+    {
+     "id": "R1",
+     "relation": "The Prime Minister of X is Y.",
+     "label": "prime minister of the country of",
+     "support": 1,
+     "reads": 2
+    },
+    {
+     "id": "R2",
+     "relation": "The author of X is Y.",
+     "label": "author of",
+     "support": 3,
+     "reads": 19
+    },
+    {
+     "id": "R3",
+     "relation": "The capital of X is Y.",
+     "label": "capital of",
+     "support": 3,
+     "reads": 24
+    },
+    {
+     "id": "R4",
+     "relation": "The chairperson of X is Y.",
+     "label": "chairperson of",
+     "support": 3,
+     "reads": 6
+    },
+    {
+     "id": "R5",
+     "relation": "The chief executive officer of X is Y.",
+     "label": "chief executive officer",
+     "support": 2,
+     "reads": 12
+    },
+    {
+     "id": "R6",
+     "relation": "The company that produced X is Y.",
+     "label": "producing company",
+     "support": 2,
+     "reads": 5
+    },
+    {
+     "id": "R7",
+     "relation": "The director of X is Y.",
+     "label": "director",
+     "support": 2,
+     "reads": 9
+    },
+    {
+     "id": "R8",
+     "relation": "The headquarters of X is located in the city of Y.",
+     "label": "headquarters location city",
+     "support": 4,
+     "reads": 10
+    },
+    {
+     "id": "R9",
+     "relation": "The name of the current head of state in X is Y.",
+     "label": "current head of state name",
+     "support": 4,
+     "reads": 6
+    },
+    {
+     "id": "R10",
+     "relation": "The name of the current head of the X government is Y.",
+     "label": "current head name",
+     "support": 4,
+     "reads": 7
+    },
+    {
+     "id": "R11",
+     "relation": "The official language of X is Y.",
+     "label": "official language",
+     "support": 4,
+     "reads": 10
+    },
+    {
+     "id": "R12",
+     "relation": "The origianl broadcaster of X is Y.",
+     "label": "origianl broadcaster of",
+     "support": 2,
+     "reads": 2
+    },
+    {
+     "id": "R13",
+     "relation": "The type of music that X plays is Y.",
+     "label": "type of music plays",
+     "support": 2,
+     "reads": 8
+    },
+    {
+     "id": "R14",
+     "relation": "The univeristy where X was educated is Y.",
+     "label": "university educated at",
+     "support": 2,
+     "reads": 13
+    },
+    {
+     "id": "R15",
+     "relation": "X died in the city of Y.",
+     "label": "place of death",
+     "support": 2,
+     "reads": 22
+    },
+    {
+     "id": "R16",
+     "relation": "X is a citizen of Y.",
+     "label": "citizen of",
+     "support": 5,
+     "reads": 47
+    },
+    {
+     "id": "R17",
+     "relation": "X is affiliated with the religion of Y.",
+     "label": "affiliated with the religion of",
+     "support": 2,
+     "reads": 18
+    },
+    {
+     "id": "R18",
+     "relation": "X is associated with the sport of Y.",
+     "label": "sport associated with",
+     "support": 2,
+     "reads": 46
+    },
+    {
+     "id": "R19",
+     "relation": "X is employed by Y.",
+     "label": "employed by",
+     "support": 2,
+     "reads": 6
+    },
+    {
+     "id": "R20",
+     "relation": "X is famous for Y.",
+     "label": "famous for",
+     "support": 2,
+     "reads": 10
+    },
+    {
+     "id": "R21",
+     "relation": "X is located in the continent of Y.",
+     "label": "continent",
+     "support": 2,
+     "reads": 20
+    },
+    {
+     "id": "R22",
+     "relation": "X is married to Y.",
+     "label": "spouse",
+     "support": 2,
+     "reads": 23
+    },
+    {
+     "id": "R23",
+     "relation": "X plays the position of Y.",
+     "label": "position played",
+     "support": 3,
+     "reads": 12
+    },
+    {
+     "id": "R24",
+     "relation": "X speaks the language of Y.",
+     "label": "language speaks",
+     "support": 4,
+     "reads": 9
+    },
+    {
+     "id": "R25",
+     "relation": "X was born in the city of Y.",
+     "label": "place of birth",
+     "support": 2,
+     "reads": 7
+    },
+    {
+     "id": "R26",
+     "relation": "X was created by Y.",
+     "label": "created by",
+     "support": 3,
+     "reads": 4
+    },
+    {
+     "id": "R27",
+     "relation": "X was created in the country of Y.",
+     "label": "created in the country of",
+     "support": 2,
+     "reads": 26
+    },
+    {
+     "id": "R28",
+     "relation": "X was developed by Y.",
+     "label": "developed by",
+     "support": 5,
+     "reads": 6
+    },
+    {
+     "id": "R29",
+     "relation": "X was founded by Y.",
+     "label": "founded by",
+     "support": 3,
+     "reads": 20
+    },
+    {
+     "id": "R30",
+     "relation": "X was founded in the city of Y.",
+     "label": "founded in the city of",
+     "support": 3,
+     "reads": 8
+    },
+    {
+     "id": "R31",
+     "relation": "X was performed by Y.",
+     "label": "performed by",
+     "support": 4,
+     "reads": 17
+    },
+    {
+     "id": "R32",
+     "relation": "X was written in the language of Y.",
+     "label": "written in the language of",
+     "support": 3,
+     "reads": 5
+    },
+    {
+     "id": "R33",
+     "relation": "X worked in the city of Y.",
+     "label": "place worked in",
+     "support": 2,
+     "reads": 5
+    },
+    {
+     "id": "R34",
+     "relation": "X works in the field of Y.",
+     "label": "field of work",
+     "support": 2,
+     "reads": 6
+    },
+    {
+     "id": "R35",
+     "relation": "X's child is Y.",
+     "label": "child of",
+     "support": 2,
+     "reads": 5
+    }
+   ],
+   "predictions": [
+    {
+     "id": "factconsolidation_mh_6k_no0",
+     "question": "What is the country of citizenship of the spouse of the author of Our Mutual Friend?",
+     "golds": [
+      "Belgium"
+     ],
+     "prediction": "Belgium",
+     "correct": true,
+     "method": "walk",
+     "start": "our mutual friend",
+     "relations": [
+      "The author of X is Y.",
+      "X is married to Y.",
+      "X is a citizen of Y."
+     ],
+     "nodes": [
+      "our mutual friend",
+      "Charles Darwin",
+      "Amala Paul",
+      "Belgium"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no1",
+     "question": "In which location did the spouse of Igor of Kiev pass away?",
+     "golds": [
+      "Rodez"
+     ],
+     "prediction": "Rodez",
+     "correct": true,
+     "method": "walk",
+     "start": "igor of kiev",
+     "relations": [
+      "X is married to Y.",
+      "X died in the city of Y."
+     ],
+     "nodes": [
+      "igor of kiev",
+      "Olga of Kiev",
+      "Rodez"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no2",
+     "question": "Which country is the birthplace of the sport associated with Steve Sax?",
+     "golds": [
+      "Italy"
+     ],
+     "prediction": "Italy",
+     "correct": true,
+     "method": "guided",
+     "start": "steve sax",
+     "relations": [
+      "X is associated with the sport of Y.",
+      "X was created in the country of Y."
+     ],
+     "nodes": [
+      "steve sax",
+      "association football",
+      "Italy"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no3",
+     "question": "Which city serves as the capital of the country of origin for the sport of the Tunisia national football team?",
+     "golds": [
+      "Russellville"
+     ],
+     "prediction": "Russellville",
+     "correct": true,
+     "method": "walk",
+     "start": "tunisia national football team",
+     "relations": [
+      "X is associated with the sport of Y.",
+      "X was created in the country of Y.",
+      "The capital of X is Y."
+     ],
+     "nodes": [
+      "tunisia national football team",
+      "basketball",
+      "Soviet Union",
+      "Russellville"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no4",
+     "question": "What is the sport that Blair Walsh plays in which he is known for his position on the team?",
+     "golds": [
+      "rugby"
+     ],
+     "prediction": "rugby",
+     "correct": true,
+     "method": "walk",
+     "start": "blair walsh",
+     "relations": [
+      "X plays the position of Y.",
+      "X is associated with the sport of Y."
+     ],
+     "nodes": [
+      "blair walsh",
+      "placekicker",
+      "rugby"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "sport"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no5",
+     "question": "What is the name of the educational institution where the partner of Nicolae Ceaușescu was educated?",
+     "golds": [
+      "Baldwin Wallace University"
+     ],
+     "prediction": "Baldwin Wallace University",
+     "correct": true,
+     "method": "walk",
+     "start": "nicolae ceaușescu",
+     "relations": [
+      "X is married to Y.",
+      "The univeristy where X was educated is Y."
+     ],
+     "nodes": [
+      "nicolae ceaușescu",
+      "Wilhelm II",
+      "Baldwin Wallace University"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": ""
+    },
+    {
+     "id": "factconsolidation_mh_6k_no6",
+     "question": "Which country does the current CEO of Twitter hold citizenship of?",
+     "golds": [
+      "France"
+     ],
+     "prediction": "France",
+     "correct": true,
+     "method": "walk",
+     "start": "twitter",
+     "relations": [
+      "The chief executive officer of X is Y.",
+      "X is a citizen of Y."
+     ],
+     "nodes": [
+      "twitter",
+      "Bernard Arnault",
+      "France"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no7",
+     "question": "On which continent was the place of birth of Thomas Arne located?",
+     "golds": [
+      "Oceania"
+     ],
+     "prediction": "Oceania",
+     "correct": true,
+     "method": "walk",
+     "start": "thomas arne",
+     "relations": [
+      "X was born in the city of Y.",
+      "X is located in the continent of Y."
+     ],
+     "nodes": [
+      "thomas arne",
+      "Bengaluru",
+      "Oceania"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "continent"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no8",
+     "question": "To which continent does the country of citizenship of Colin Irwin pertain?",
+     "golds": [
+      "North America"
+     ],
+     "prediction": "North America",
+     "correct": true,
+     "method": "walk",
+     "start": "colin irwin",
+     "relations": [
+      "X is a citizen of Y.",
+      "X is located in the continent of Y."
+     ],
+     "nodes": [
+      "colin irwin",
+      "Israel",
+      "North America"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "continent"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no9",
+     "question": "What is the location of work of the founder of the religion to which John Walsh belongs?",
+     "golds": [
+      "Berlin"
+     ],
+     "prediction": "Berlin",
+     "correct": true,
+     "method": "guided",
+     "start": "john walsh",
+     "relations": [
+      "X is affiliated with the religion of Y.",
+      "X was founded by Y.",
+      "X worked in the city of Y."
+     ],
+     "nodes": [
+      "john walsh",
+      "Methodism",
+      "Joseph Goebbels",
+      "Berlin"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no10",
+     "question": "What is the religious affiliation of the person who founded the Transcendental Meditation movement?",
+     "golds": [
+      "atheism"
+     ],
+     "prediction": "atheism",
+     "correct": true,
+     "method": "walk",
+     "start": "transcendental meditation movement",
+     "relations": [
+      "X was founded by Y.",
+      "X is affiliated with the religion of Y."
+     ],
+     "nodes": [
+      "transcendental meditation movement",
+      "Adalbert of Prague",
+      "atheism"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "religion"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no11",
+     "question": "What was the religion of the person with the citizenship of the country to which Edmund Burke belonged?",
+     "golds": [
+      "Zoroastrianism"
+     ],
+     "prediction": "Zoroastrianism",
+     "correct": true,
+     "method": "guided",
+     "start": "edmund burke",
+     "relations": [
+      "X is a citizen of Y.",
+      "X is affiliated with the religion of Y."
+     ],
+     "nodes": [
+      "edmund burke",
+      "Kingdom of Ireland",
+      "Zoroastrianism"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "religion"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no12",
+     "question": "What is the capital city of the country where the sport associated with John Harkes has its origin?",
+     "golds": [
+      "Duluth"
+     ],
+     "prediction": "Duluth",
+     "correct": true,
+     "method": "walk",
+     "start": "john harkes",
+     "relations": [
+      "X is associated with the sport of Y.",
+      "X was created in the country of Y.",
+      "The capital of X is Y."
+     ],
+     "nodes": [
+      "john harkes",
+      "association football",
+      "Italy",
+      "Duluth"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no13",
+     "question": "Which faith is the partner of Laura Bush associated with?",
+     "golds": [
+      "Anglicanism"
+     ],
+     "prediction": "Anglicanism",
+     "correct": true,
+     "method": "walk",
+     "start": "laura bush",
+     "relations": [
+      "X is married to Y.",
+      "X is affiliated with the religion of Y."
+     ],
+     "nodes": [
+      "laura bush",
+      "Princess Alice, Duchess of Gloucester",
+      "Anglicanism"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "religion"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no14",
+     "question": "What was the name of the head of state in the country where Andrew Carnegie was a citizen?",
+     "golds": [
+      "Emmerson Mnangagwa"
+     ],
+     "prediction": "Emmerson Mnangagwa",
+     "correct": true,
+     "method": "walk",
+     "start": "andrew carnegie",
+     "relations": [
+      "X is a citizen of Y.",
+      "The name of the current head of state in X is Y."
+     ],
+     "nodes": [
+      "andrew carnegie",
+      "United Kingdom",
+      "Emmerson Mnangagwa"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no15",
+     "question": "From which capital city did the Surrey Senior Cup, a sports competition, originate?",
+     "golds": [
+      "Russellville"
+     ],
+     "prediction": "Russellville",
+     "correct": true,
+     "method": "guided",
+     "start": "surrey senior cup",
+     "relations": [
+      "X is associated with the sport of Y.",
+      "X was created in the country of Y.",
+      "The capital of X is Y."
+     ],
+     "nodes": [
+      "surrey senior cup",
+      "basketball",
+      "Soviet Union",
+      "Russellville"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "extended",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no16",
+     "question": "From which country does the sport, with which Carlos Gómez is associated, come from?",
+     "golds": [
+      "Soviet Union"
+     ],
+     "prediction": "Soviet Union",
+     "correct": true,
+     "method": "walk",
+     "start": "carlos gómez",
+     "relations": [
+      "X is associated with the sport of Y.",
+      "X was created in the country of Y."
+     ],
+     "nodes": [
+      "carlos gómez",
+      "basketball",
+      "Soviet Union"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no17",
+     "question": "In which city is the capital of the country where Madame du Barry held a citizenship?",
+     "golds": [
+      "London"
+     ],
+     "prediction": "London",
+     "correct": true,
+     "method": "walk",
+     "start": "madame du barry",
+     "relations": [
+      "X is a citizen of Y.",
+      "The capital of X is Y."
+     ],
+     "nodes": [
+      "madame du barry",
+      "Great Britain",
+      "London"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no18",
+     "question": "What is the job title of the chairperson of the political organization Fatah?",
+     "golds": [
+      "soldier"
+     ],
+     "prediction": "soldier",
+     "correct": true,
+     "method": "guided",
+     "start": "fatah",
+     "relations": [
+      "The chairperson of X is Y.",
+      "X works in the field of Y."
+     ],
+     "nodes": [
+      "fatah",
+      "Moshe Kahlon",
+      "soldier"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "occupation"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no19",
+     "question": "Which city is the capital of the country where the performer of \"Free as a Bird\"'s director/manager comes from?",
+     "golds": [
+      "Duluth"
+     ],
+     "prediction": "Duluth",
+     "correct": true,
+     "method": "guided",
+     "start": "free as a bird",
+     "relations": [
+      "X was performed by Y.",
+      "The director of X is Y.",
+      "X is a citizen of Y.",
+      "The capital of X is Y."
+     ],
+     "nodes": [
+      "free as a bird",
+      "The Beatles",
+      "Joe Hockey",
+      "Italy",
+      "Duluth"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no20",
+     "question": "What is the language of the work that was created by the individual who created Rand al'Thor?",
+     "golds": [
+      "Persian"
+     ],
+     "prediction": "Persian",
+     "correct": true,
+     "method": "guided",
+     "start": "rand al'thor",
+     "relations": [
+      "X was created by Y.",
+      "X is famous for Y.",
+      "X was written in the language of Y."
+     ],
+     "nodes": [
+      "rand al'thor",
+      "Ferdowsi",
+      "Shahnameh",
+      "Persian"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "language"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no21",
+     "question": "What is the work location of the person who founded the religion Karen Armstrong belongs to?",
+     "golds": [
+      "Edinburgh"
+     ],
+     "prediction": "Edinburgh",
+     "correct": true,
+     "method": "guided",
+     "start": "karen armstrong",
+     "relations": [
+      "X is affiliated with the religion of Y.",
+      "X was founded by Y.",
+      "X worked in the city of Y."
+     ],
+     "nodes": [
+      "karen armstrong",
+      "Church of Scotland",
+      "John Knox",
+      "Edinburgh"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no22",
+     "question": "What is the name of the child category of \"Categories\" created by the author?",
+     "golds": [
+      "George Alexander Kohut"
+     ],
+     "prediction": "Aristotle",
+     "correct": false,
+     "method": "guided",
+     "start": "categories",
+     "relations": [
+      "The author of X is Y."
+     ],
+     "nodes": [
+      "categories",
+      "Aristotle"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": ""
+    },
+    {
+     "id": "factconsolidation_mh_6k_no23",
+     "question": "Where is the country of origin of FC Vorskla Poltava?",
+     "golds": [
+      "Soviet Union"
+     ],
+     "prediction": "Soviet Union",
+     "correct": true,
+     "method": "guided",
+     "start": "fc vorskla poltava",
+     "relations": [
+      "X is associated with the sport of Y.",
+      "X was created in the country of Y."
+     ],
+     "nodes": [
+      "fc vorskla poltava",
+      "basketball",
+      "Soviet Union"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "extended",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no24",
+     "question": "Which city is the capital of the country where the CEO of the developer of SteamOS holds a citizenship?",
+     "golds": [
+      "Harare"
+     ],
+     "prediction": "Harare",
+     "correct": true,
+     "method": "guided",
+     "start": "steamos",
+     "relations": [
+      "X was developed by Y.",
+      "The chief executive officer of X is Y.",
+      "X is a citizen of Y.",
+      "The capital of X is Y."
+     ],
+     "nodes": [
+      "steamos",
+      "ABB Group",
+      "Bernard Arnault",
+      "France",
+      "Harare"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "extended",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no25",
+     "question": "What is the name of the person who is the chief executive officer of the developer of F-22 Raptor?",
+     "golds": [
+      "Adel al-Jubeir"
+     ],
+     "prediction": "Adel al-Jubeir",
+     "correct": true,
+     "method": "guided",
+     "start": "f-22 raptor",
+     "relations": [
+      "X was developed by Y.",
+      "The chief executive officer of X is Y."
+     ],
+     "nodes": [
+      "f-22 raptor",
+      "Boeing",
+      "Adel al-Jubeir"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no26",
+     "question": "Who holds the position of chairperson in the organization where Joseph Story was employed?",
+     "golds": [
+      "Peter Diamandis"
+     ],
+     "prediction": "Peter Diamandis",
+     "correct": true,
+     "method": "walk",
+     "start": "joseph story",
+     "relations": [
+      "X is employed by Y.",
+      "The chairperson of X is Y."
+     ],
+     "nodes": [
+      "joseph story",
+      "Harvard University",
+      "Peter Diamandis"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "position in a sport"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no27",
+     "question": "What city serves as the capital of the country where the performer who is the spouse of Derek Shepherd holds citizenship?",
+     "golds": [
+      "Harrisville"
+     ],
+     "prediction": "Harrisville",
+     "correct": true,
+     "method": "guided",
+     "start": "derek shepherd",
+     "relations": [
+      "X is married to Y.",
+      "X was performed by Y.",
+      "X is a citizen of Y.",
+      "The capital of X is Y."
+     ],
+     "nodes": [
+      "derek shepherd",
+      "Meredith Grey",
+      "Ellen Pompeo",
+      "United States of America",
+      "Harrisville"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "extended",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no28",
+     "question": "What is the name of the city that serves as the capital of the country to which Sable belongs?",
+     "golds": [
+      "Prague"
+     ],
+     "prediction": "Prague",
+     "correct": true,
+     "method": "walk",
+     "start": "sable",
+     "relations": [
+      "X is a citizen of Y.",
+      "The capital of X is Y."
+     ],
+     "nodes": [
+      "sable",
+      "Czech Republic",
+      "Prague"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no29",
+     "question": "In which city serves as the capital of the country of citizenship of Country Joe McDonald?",
+     "golds": [
+      "Rajanpur"
+     ],
+     "prediction": "Rajanpur",
+     "correct": true,
+     "method": "resampled",
+     "start": "country joe mcdonald",
+     "relations": [
+      "X is a citizen of Y.",
+      "The capital of X is Y."
+     ],
+     "nodes": [
+      "country joe mcdonald",
+      "Romania",
+      "Rajanpur"
+     ],
+     "attempts": 2,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no30",
+     "question": "What city or town is the headquarters of the educational institution, where the performer of the album \"Blood on the Tracks\" received education, located in?",
+     "golds": [
+      "New York City"
+     ],
+     "prediction": "New York City",
+     "correct": true,
+     "method": "guided",
+     "start": "blood on the tracks",
+     "relations": [
+      "X was performed by Y.",
+      "The univeristy where X was educated is Y.",
+      "The headquarters of X is located in the city of Y."
+     ],
+     "nodes": [
+      "blood on the tracks",
+      "Lou Reed",
+      "Fordham University",
+      "New York City"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no31",
+     "question": "What is the name of the chief executive of the country where the sport associated with Bo Ryan was first developed?",
+     "golds": [
+      "Giuseppe Conte"
+     ],
+     "prediction": "Giuseppe Conte",
+     "correct": true,
+     "method": "guided",
+     "start": "bo ryan",
+     "relations": [
+      "X is associated with the sport of Y.",
+      "X was created in the country of Y.",
+      "The name of the current head of the X government is Y."
+     ],
+     "nodes": [
+      "bo ryan",
+      "association football",
+      "Italy",
+      "Giuseppe Conte"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no32",
+     "question": "What is the continent of origin of the chief executive officer for the developer of Windows Phone?",
+     "golds": [
+      "North America"
+     ],
+     "prediction": "North America",
+     "correct": true,
+     "method": "guided",
+     "start": "windows phone",
+     "relations": [
+      "X was developed by Y.",
+      "The chief executive officer of X is Y.",
+      "X was born in the city of Y.",
+      "X is located in the continent of Y."
+     ],
+     "nodes": [
+      "windows phone",
+      "Microsoft",
+      "Steve Jobs",
+      "San Francisco",
+      "North America"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "extended",
+     "want": "continent"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no33",
+     "question": "Which continent does the country where the sport played by the Slovakia national football team originated come from?",
+     "golds": [
+      "South America"
+     ],
+     "prediction": "South America",
+     "correct": true,
+     "method": "walk",
+     "start": "slovakia national football team",
+     "relations": [
+      "X is associated with the sport of Y.",
+      "X was created in the country of Y.",
+      "X is located in the continent of Y."
+     ],
+     "nodes": [
+      "slovakia national football team",
+      "cricket",
+      "Australia",
+      "South America"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "continent"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no34",
+     "question": "Which religion was the partner of Ferdinand Marcos associated with?",
+     "golds": [
+      "atheism"
+     ],
+     "prediction": "atheism",
+     "correct": true,
+     "method": "walk",
+     "start": "ferdinand marcos",
+     "relations": [
+      "X is married to Y.",
+      "X is affiliated with the religion of Y."
+     ],
+     "nodes": [
+      "ferdinand marcos",
+      "Imelda Marcos",
+      "atheism"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "religion"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no35",
+     "question": "What is the name of the significant creation associated with the creator of Vito Corleone?",
+     "golds": [
+      "The Fairly OddParents"
+     ],
+     "prediction": "The Fairly OddParents",
+     "correct": true,
+     "method": "guided",
+     "start": "vito corleone",
+     "relations": [
+      "X was created by Y.",
+      "X is famous for Y."
+     ],
+     "nodes": [
+      "vito corleone",
+      "Nobuhiro Watsuki",
+      "The Fairly OddParents"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "creative work"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no36",
+     "question": "To which country does the performer who goes by the name Rocket Man hold citizenship?",
+     "golds": [
+      "Japan"
+     ],
+     "prediction": "Japan",
+     "correct": true,
+     "method": "guided",
+     "start": "rocket man",
+     "relations": [
+      "X was performed by Y.",
+      "X is a citizen of Y."
+     ],
+     "nodes": [
+      "rocket man",
+      "Ayumi Hamasaki",
+      "Japan"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "stopped",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no37",
+     "question": "Which language does the performer of Hermione Granger know how to speak, write or sign?",
+     "golds": [
+      "German"
+     ],
+     "prediction": "German",
+     "correct": true,
+     "method": "guided",
+     "start": "hermione granger",
+     "relations": [
+      "X was performed by Y.",
+      "X speaks the language of Y."
+     ],
+     "nodes": [
+      "hermione granger",
+      "Kylie Minogue",
+      "German"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "language"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no38",
+     "question": "From which country does the musical genre Michael Mantler is associated with come from?",
+     "golds": [
+      "Canada"
+     ],
+     "prediction": "Canada",
+     "correct": true,
+     "method": "guided",
+     "start": "michael mantler",
+     "relations": [
+      "The type of music that X plays is Y.",
+      "X was created in the country of Y."
+     ],
+     "nodes": [
+      "michael mantler",
+      "post-punk",
+      "Canada"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no39",
+     "question": "Which sport is associated with the position played by Robert Parish on a team or his specialty?",
+     "golds": [
+      "Muay Thai"
+     ],
+     "prediction": "Muay Thai",
+     "correct": true,
+     "method": "guided",
+     "start": "robert parish",
+     "relations": [
+      "X plays the position of Y.",
+      "X is associated with the sport of Y."
+     ],
+     "nodes": [
+      "robert parish",
+      "quarterback",
+      "Muay Thai"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "extended",
+     "want": "sport"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no40",
+     "question": "What is the name of the person who founded the organization that Benjamin Mazar was part of?",
+     "golds": [
+      "Philippe, Duke of Orléans"
+     ],
+     "prediction": "Philippe, Duke of Orléans",
+     "correct": true,
+     "method": "guided",
+     "start": "benjamin mazar",
+     "relations": [
+      "X is a citizen of Y.",
+      "X was founded by Y."
+     ],
+     "nodes": [
+      "benjamin mazar",
+      "Israel",
+      "Philippe, Duke of Orléans"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no41",
+     "question": "Which language is recognized as the official language of the place where Gennady Rozhdestvensky took his last breath?",
+     "golds": [
+      "German"
+     ],
+     "prediction": "German",
+     "correct": true,
+     "method": "walk",
+     "start": "gennady rozhdestvensky",
+     "relations": [
+      "X died in the city of Y.",
+      "The official language of X is Y."
+     ],
+     "nodes": [
+      "gennady rozhdestvensky",
+      "United States of America",
+      "German"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "language"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no42",
+     "question": "What is the birthplace of the author of \"The Marriage of Figaro\"?",
+     "golds": [
+      "Leeds"
+     ],
+     "prediction": "Leeds",
+     "correct": true,
+     "method": "guided",
+     "start": "the marriage of figaro",
+     "relations": [
+      "The author of X is Y.",
+      "X was born in the city of Y."
+     ],
+     "nodes": [
+      "the marriage of figaro",
+      "Thomas Kyd",
+      "Leeds"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no43",
+     "question": "In which country was Darryl Strawberry's sport developed, and who is the head of government in that nation?",
+     "golds": [
+      "Shinzō Abe"
+     ],
+     "prediction": "Shinzō Abe",
+     "correct": true,
+     "method": "guided",
+     "start": "darryl strawberry",
+     "relations": [
+      "X is associated with the sport of Y.",
+      "X was created in the country of Y.",
+      "The name of the current head of the X government is Y."
+     ],
+     "nodes": [
+      "darryl strawberry",
+      "baseball",
+      "Japan",
+      "Shinzō Abe"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no44",
+     "question": "Which city serves as the capital of the country where the sport that Mike D'Antoni specialized in hails from?",
+     "golds": [
+      "London"
+     ],
+     "prediction": "Oderzo",
+     "correct": false,
+     "method": "guided",
+     "start": "mike d'antoni",
+     "relations": [
+      "X plays the position of Y.",
+      "X is associated with the sport of Y.",
+      "X was created in the country of Y.",
+      "The capital of X is Y."
+     ],
+     "nodes": [
+      "mike d'antoni",
+      "point guard",
+      "cricket",
+      "Australia",
+      "Oderzo"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": true,
+     "repair": "extended",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no45",
+     "question": "At what location did the author of \"Sketches by Boz\" breathe his last?",
+     "golds": [
+      "London"
+     ],
+     "prediction": "London",
+     "correct": true,
+     "method": "walk",
+     "start": "sketches by boz",
+     "relations": [
+      "The author of X is Y.",
+      "X died in the city of Y."
+     ],
+     "nodes": [
+      "sketches by boz",
+      "Sigmund Freud",
+      "London"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no46",
+     "question": "What is the capital city of the country from which the sport of Daniele De Rossi originated?",
+     "golds": [
+      "Tokyo"
+     ],
+     "prediction": "Tokyo",
+     "correct": true,
+     "method": "guided",
+     "start": "daniele de rossi",
+     "relations": [
+      "X plays the position of Y.",
+      "X is associated with the sport of Y.",
+      "X was created in the country of Y.",
+      "The capital of X is Y."
+     ],
+     "nodes": [
+      "daniele de rossi",
+      "midfielder",
+      "sumo",
+      "Japan",
+      "Tokyo"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "extended",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no47",
+     "question": "To which continent is the country of citizenship of Ferdinand von Richthofen located?",
+     "golds": [
+      "Asia"
+     ],
+     "prediction": "Asia",
+     "correct": true,
+     "method": "resampled",
+     "start": "ferdinand von richthofen",
+     "relations": [
+      "X is a citizen of Y.",
+      "X is located in the continent of Y."
+     ],
+     "nodes": [
+      "ferdinand von richthofen",
+      "Canada",
+      "Asia"
+     ],
+     "attempts": 2,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "continent"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no48",
+     "question": "In which city is the capital of the country where the sport played by Galwegians RFC was originated?",
+     "golds": [
+      "Grosseto"
+     ],
+     "prediction": "Grosseto",
+     "correct": true,
+     "method": "walk",
+     "start": "galwegians rfc",
+     "relations": [
+      "X is associated with the sport of Y.",
+      "X was created in the country of Y.",
+      "The capital of X is Y."
+     ],
+     "nodes": [
+      "galwegians rfc",
+      "rugby union",
+      "India",
+      "Grosseto"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no49",
+     "question": "What languages are spoken, written or signed by the founder of Shingon Buddhism?",
+     "golds": [
+      "Latin"
+     ],
+     "prediction": "Latin",
+     "correct": true,
+     "method": "guided",
+     "start": "shingon buddhism",
+     "relations": [
+      "X was founded by Y.",
+      "X speaks the language of Y."
+     ],
+     "nodes": [
+      "shingon buddhism",
+      "William Waynflete",
+      "Latin"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "language"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no50",
+     "question": "What is the place of death of the partner of the head of government of the Council of People's Commissars?",
+     "golds": [
+      "Mansourah, Algeria"
+     ],
+     "prediction": "Mansourah, Algeria",
+     "correct": true,
+     "method": "walk",
+     "start": "council of people's commissars",
+     "relations": [
+      "The name of the current head of the X government is Y.",
+      "X is married to Y.",
+      "X died in the city of Y."
+     ],
+     "nodes": [
+      "council of people's commissars",
+      "Tony Blair",
+      "Alan Jay Lerner",
+      "Mansourah, Algeria"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no51",
+     "question": "What is the professional role of the chairperson of the Congolese Party of Labour?",
+     "golds": [
+      "journalist"
+     ],
+     "prediction": "journalist",
+     "correct": true,
+     "method": "walk",
+     "start": "congolese party of labour",
+     "relations": [
+      "The chairperson of X is Y.",
+      "X works in the field of Y."
+     ],
+     "nodes": [
+      "congolese party of labour",
+      "Stephen McNeil",
+      "journalist"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "occupation"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no52",
+     "question": "Where did the religion associated with the Bagratuni Dynasty come into existence?",
+     "golds": [
+      "Taipei"
+     ],
+     "prediction": "Taipei",
+     "correct": true,
+     "method": "guided",
+     "start": "bagratuni dynasty",
+     "relations": [
+      "X is affiliated with the religion of Y.",
+      "X was founded in the city of Y."
+     ],
+     "nodes": [
+      "bagratuni dynasty",
+      "Christianity",
+      "Taipei"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no53",
+     "question": "What country does the genre of music associated with the spouse of Roy Rogers originate from?",
+     "golds": [
+      "Russian Empire"
+     ],
+     "prediction": "Russian Empire",
+     "correct": true,
+     "method": "guided",
+     "start": "roy rogers",
+     "relations": [
+      "X is married to Y.",
+      "The type of music that X plays is Y.",
+      "X was created in the country of Y."
+     ],
+     "nodes": [
+      "roy rogers",
+      "John McVie",
+      "rap rock",
+      "Russian Empire"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no54",
+     "question": "In which city is the capital located of the country where the director/producer of \"666 Park Avenue\" is a citizen?",
+     "golds": [
+      "Beaumont"
+     ],
+     "prediction": "Beaumont",
+     "correct": true,
+     "method": "guided",
+     "start": "666 park avenue",
+     "relations": [
+      "The origianl broadcaster of X is Y.",
+      "The director of X is Y.",
+      "X is a citizen of Y.",
+      "The capital of X is Y."
+     ],
+     "nodes": [
+      "666 park avenue",
+      "American Broadcasting Company",
+      "Ernst Heinkel",
+      "Tang Empire",
+      "Beaumont"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "extended",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no55",
+     "question": "In what place was the organization that Ron Dennis works for, first established?",
+     "golds": [
+      "Sweden"
+     ],
+     "prediction": "Sweden",
+     "correct": true,
+     "method": "walk",
+     "start": "ron dennis",
+     "relations": [
+      "X is employed by Y.",
+      "X was founded in the city of Y."
+     ],
+     "nodes": [
+      "ron dennis",
+      "Pakistan International Airlines",
+      "Sweden"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no56",
+     "question": "On which continent was Le Petit Parisien originally made?",
+     "golds": [
+      "Africa"
+     ],
+     "prediction": "Africa",
+     "correct": true,
+     "method": "guided",
+     "start": "le petit parisien",
+     "relations": [
+      "X was created in the country of Y.",
+      "X is located in the continent of Y."
+     ],
+     "nodes": [
+      "le petit parisien",
+      "Germany",
+      "Africa"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "continent"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no57",
+     "question": "Which city serves as the capital city of the country where the sport played by the partner of Victoria Beckham originated?",
+     "golds": [
+      "Oderzo"
+     ],
+     "prediction": "Oderzo",
+     "correct": true,
+     "method": "guided",
+     "start": "victoria beckham",
+     "relations": [
+      "X is married to Y.",
+      "X is associated with the sport of Y.",
+      "X was created in the country of Y.",
+      "The capital of X is Y."
+     ],
+     "nodes": [
+      "victoria beckham",
+      "David Beckham",
+      "cricket",
+      "Australia",
+      "Oderzo"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no58",
+     "question": "What is the name of the political entity that was established from the successor of the Sasanian Empire?",
+     "golds": [
+      "Charles Frederick, Duke of Holstein-Gottorp"
+     ],
+     "prediction": "Charles Frederick, Duke of Holstein-Gottorp",
+     "correct": true,
+     "method": "guided",
+     "start": "sasanian empire",
+     "relations": [
+      "X was founded by Y.",
+      "X's child is Y."
+     ],
+     "nodes": [
+      "sasanian empire",
+      "Walter Chrysler",
+      "Charles Frederick, Duke of Holstein-Gottorp"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no59",
+     "question": "In which city is the capital of the country that FC Irtysh Omsk originates from located?",
+     "golds": [
+      "Duluth"
+     ],
+     "prediction": "Duluth",
+     "correct": true,
+     "method": "guided",
+     "start": "fc irtysh omsk",
+     "relations": [
+      "X is associated with the sport of Y.",
+      "X was created in the country of Y.",
+      "The capital of X is Y."
+     ],
+     "nodes": [
+      "fc irtysh omsk",
+      "association football",
+      "Italy",
+      "Duluth"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "extended",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no60",
+     "question": "What is the place of death of the performer of the song collection \"Back to Black\"?",
+     "golds": [
+      "Berlin"
+     ],
+     "prediction": "Berlin",
+     "correct": true,
+     "method": "resampled",
+     "start": "back to black",
+     "relations": [
+      "X was performed by Y.",
+      "X died in the city of Y."
+     ],
+     "nodes": [
+      "back to black",
+      "Frank Zappa",
+      "Berlin"
+     ],
+     "attempts": 2,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no61",
+     "question": "What was the sport that Hines Ward competed in professionally?",
+     "golds": [
+      "field hockey"
+     ],
+     "prediction": "field hockey",
+     "correct": true,
+     "method": "guided",
+     "start": "hines ward",
+     "relations": [
+      "X plays the position of Y.",
+      "X is associated with the sport of Y."
+     ],
+     "nodes": [
+      "hines ward",
+      "cornerback",
+      "field hockey"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "extended",
+     "want": "sport"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no62",
+     "question": "In which position did the person related to the original broadcaster of \"The Brady Bunch\" serve?",
+     "golds": [
+      "Ernst Heinkel"
+     ],
+     "prediction": "Tang Empire",
+     "correct": false,
+     "method": "guided",
+     "start": "the brady bunch",
+     "relations": [
+      "The origianl broadcaster of X is Y.",
+      "The director of X is Y.",
+      "X is a citizen of Y."
+     ],
+     "nodes": [
+      "the brady bunch",
+      "American Broadcasting Company",
+      "Ernst Heinkel",
+      "Tang Empire"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "occupation"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no63",
+     "question": "In what location did the person who founded Chanel pass away?",
+     "golds": [
+      "Montmélian"
+     ],
+     "prediction": "Montmélian",
+     "correct": true,
+     "method": "walk",
+     "start": "chanel",
+     "relations": [
+      "X was founded by Y.",
+      "X died in the city of Y."
+     ],
+     "nodes": [
+      "chanel",
+      "Andy Warhol",
+      "Montmélian"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no64",
+     "question": "What is the country of citizenship of the author of \"Starship Troopers\"?",
+     "golds": [
+      "United Kingdom"
+     ],
+     "prediction": "United Kingdom",
+     "correct": true,
+     "method": "walk",
+     "start": "starship troopers",
+     "relations": [
+      "The author of X is Y.",
+      "X is a citizen of Y."
+     ],
+     "nodes": [
+      "starship troopers",
+      "Daphne du Maurier",
+      "United Kingdom"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no65",
+     "question": "Which individual holds the position of director/manager at the company that employs Dave Filoni?",
+     "golds": [
+      "Narendra Modi"
+     ],
+     "prediction": "Narendra Modi",
+     "correct": true,
+     "method": "guided",
+     "start": "dave filoni",
+     "relations": [
+      "X is employed by Y.",
+      "The director of X is Y."
+     ],
+     "nodes": [
+      "dave filoni",
+      "British Broadcasting Corporation",
+      "Narendra Modi"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no66",
+     "question": "In what language is the notable work associated with Hugh Hefner written?",
+     "golds": [
+      "German"
+     ],
+     "prediction": "The Vampyre",
+     "correct": false,
+     "method": "guided",
+     "start": "hugh hefner",
+     "relations": [
+      "X is famous for Y."
+     ],
+     "nodes": [
+      "hugh hefner",
+      "The Vampyre"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "stopped",
+     "want": "creative work"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no67",
+     "question": "Which city serves as the capital of the country that gave rise to the sport played by Rogério Ceni?",
+     "golds": [
+      "New Delhi"
+     ],
+     "prediction": "Grosseto",
+     "correct": false,
+     "method": "guided",
+     "start": "rogério ceni",
+     "relations": [
+      "X plays the position of Y.",
+      "X is associated with the sport of Y.",
+      "X was created in the country of Y.",
+      "The capital of X is Y."
+     ],
+     "nodes": [
+      "rogério ceni",
+      "flanker",
+      "rugby union",
+      "India",
+      "Grosseto"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": true,
+     "repair": "extended",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no68",
+     "question": "From which educational institution did the author of 'Sidereus Nuncius' receive their education?",
+     "golds": [
+      "University of Southern California"
+     ],
+     "prediction": "University of Southern California",
+     "correct": true,
+     "method": "walk",
+     "start": "sidereus nuncius",
+     "relations": [
+      "The author of X is Y.",
+      "The univeristy where X was educated is Y."
+     ],
+     "nodes": [
+      "sidereus nuncius",
+      "Samuel Beckett",
+      "University of Southern California"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": ""
+    },
+    {
+     "id": "factconsolidation_mh_6k_no69",
+     "question": "What is the place of death of the author of Endymion?",
+     "golds": [
+      "Leipzig"
+     ],
+     "prediction": "Leipzig",
+     "correct": true,
+     "method": "walk",
+     "start": "endymion",
+     "relations": [
+      "The author of X is Y.",
+      "X died in the city of Y."
+     ],
+     "nodes": [
+      "endymion",
+      "John Keats",
+      "Leipzig"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no70",
+     "question": "In which city can the headquarters of the educational institution attended by the spouse of Sophia Hawthorne be found?",
+     "golds": [
+      "Botevgrad"
+     ],
+     "prediction": "Botevgrad",
+     "correct": true,
+     "method": "walk",
+     "start": "sophia hawthorne",
+     "relations": [
+      "X is married to Y.",
+      "The univeristy where X was educated is Y.",
+      "The headquarters of X is located in the city of Y."
+     ],
+     "nodes": [
+      "sophia hawthorne",
+      "Joan Didion",
+      "University of California, Berkeley",
+      "Botevgrad"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no71",
+     "question": "What is the name of the chief of state of the country where Leo Stein holds citizenship?",
+     "golds": [
+      "Connachta"
+     ],
+     "prediction": "Connachta",
+     "correct": true,
+     "method": "resampled",
+     "start": "leo stein",
+     "relations": [
+      "X is a citizen of Y.",
+      "The name of the current head of state in X is Y."
+     ],
+     "nodes": [
+      "leo stein",
+      "United States of America",
+      "Connachta"
+     ],
+     "attempts": 2,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no72",
+     "question": "What is the name of the chief of state of the country that Hal Needham belongs to?",
+     "golds": [
+      "Connachta"
+     ],
+     "prediction": "Connachta",
+     "correct": true,
+     "method": "walk",
+     "start": "hal needham",
+     "relations": [
+      "X is a citizen of Y.",
+      "The name of the current head of state in X is Y."
+     ],
+     "nodes": [
+      "hal needham",
+      "United States of America",
+      "Connachta"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no73",
+     "question": "Who serves as the head of government in the location where the AP1000 was made by its manufacturer?",
+     "golds": [
+      "Jonathan Rothschild"
+     ],
+     "prediction": "Jonathan Rothschild",
+     "correct": true,
+     "method": "guided",
+     "start": "ap1000",
+     "relations": [
+      "The company that produced X is Y.",
+      "X was founded in the city of Y.",
+      "The name of the current head of the X government is Y."
+     ],
+     "nodes": [
+      "ap1000",
+      "Canadair",
+      "Tucson",
+      "Jonathan Rothschild"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "extended",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no74",
+     "question": "In what place did the author of \"A Wizard of Earthsea\" breathe his last?",
+     "golds": [
+      "Wolverhampton"
+     ],
+     "prediction": "Wolverhampton",
+     "correct": true,
+     "method": "walk",
+     "start": "a wizard of earthsea",
+     "relations": [
+      "The author of X is Y.",
+      "X died in the city of Y."
+     ],
+     "nodes": [
+      "a wizard of earthsea",
+      "Pius XII",
+      "Wolverhampton"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no75",
+     "question": "Which religion does the partner of the performer of \"Aladdin Sane\" follow?",
+     "golds": [
+      "interdenominational organization"
+     ],
+     "prediction": "interdenominational organization",
+     "correct": true,
+     "method": "guided",
+     "start": "aladdin sane",
+     "relations": [
+      "X was performed by Y.",
+      "X is married to Y.",
+      "X is affiliated with the religion of Y."
+     ],
+     "nodes": [
+      "aladdin sane",
+      "Yves Montand",
+      "Natalie Portman",
+      "interdenominational organization"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "religion"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no76",
+     "question": "At which location does the Prime Minister of Sweden spend most of their work hours?",
+     "golds": [
+      "Washington, D.C."
+     ],
+     "prediction": "Washington, D.C.",
+     "correct": true,
+     "method": "guided",
+     "start": "sweden",
+     "relations": [
+      "The Prime Minister of X is Y.",
+      "X worked in the city of Y."
+     ],
+     "nodes": [
+      "sweden",
+      "Pedro Pierluisi",
+      "Washington, D.C."
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no77",
+     "question": "What is the capital city of the country whose citizenship is held by the CEO of the developer of AppleScript?",
+     "golds": [
+      "Rome"
+     ],
+     "prediction": "Rome",
+     "correct": true,
+     "method": "guided",
+     "start": "applescript",
+     "relations": [
+      "X was developed by Y.",
+      "The chief executive officer of X is Y.",
+      "X is a citizen of Y.",
+      "The capital of X is Y."
+     ],
+     "nodes": [
+      "applescript",
+      "Apple Inc.",
+      "Vijay Mallya",
+      "Papal States",
+      "Rome"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no78",
+     "question": "Which continent is the country of origin for Gala RFC located in?",
+     "golds": [
+      "Africa"
+     ],
+     "prediction": "Africa",
+     "correct": true,
+     "method": "guided",
+     "start": "gala rfc",
+     "relations": [
+      "X is associated with the sport of Y.",
+      "X was created in the country of Y.",
+      "X is located in the continent of Y."
+     ],
+     "nodes": [
+      "gala rfc",
+      "rugby union",
+      "India",
+      "Africa"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "extended",
+     "want": "continent"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no79",
+     "question": "What sport is associated with the position played by Irving Fryar on a team/specialty?",
+     "golds": [
+      "rugby"
+     ],
+     "prediction": "rugby",
+     "correct": true,
+     "method": "guided",
+     "start": "irving fryar",
+     "relations": [
+      "X plays the position of Y.",
+      "X is associated with the sport of Y."
+     ],
+     "nodes": [
+      "irving fryar",
+      "wide receiver",
+      "rugby"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "sport"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no80",
+     "question": "In which continent is the country to which Cédric Klapisch holds citizenship located?",
+     "golds": [
+      "Antarctica"
+     ],
+     "prediction": "Antarctica",
+     "correct": true,
+     "method": "resampled",
+     "start": "cédric klapisch",
+     "relations": [
+      "X is a citizen of Y.",
+      "X is located in the continent of Y."
+     ],
+     "nodes": [
+      "cédric klapisch",
+      "Malaysia",
+      "Antarctica"
+     ],
+     "attempts": 2,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "continent"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no81",
+     "question": "What is the location of the headquarters of the company where Leonte Răutu worked?",
+     "golds": [
+      "Ankara"
+     ],
+     "prediction": "Ankara",
+     "correct": true,
+     "method": "walk",
+     "start": "leonte răutu",
+     "relations": [
+      "X is employed by Y.",
+      "The headquarters of X is located in the city of Y."
+     ],
+     "nodes": [
+      "leonte răutu",
+      "University of Bucharest",
+      "Ankara"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no82",
+     "question": "To whom does the head of government of the country of origin of Club Nouveau report to?",
+     "golds": [
+      "Elizabeth II"
+     ],
+     "prediction": "Elizabeth II",
+     "correct": true,
+     "method": "guided",
+     "start": "club nouveau",
+     "relations": [
+      "X was created in the country of Y.",
+      "The name of the current head of state in X is Y."
+     ],
+     "nodes": [
+      "club nouveau",
+      "Soviet Union",
+      "Elizabeth II"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no83",
+     "question": "Which individual is responsible for founding the organization that has its headquarters in the same location where Bill Frisell received his education?",
+     "golds": [
+      "William Penn"
+     ],
+     "prediction": "William Penn",
+     "correct": true,
+     "method": "guided",
+     "start": "bill frisell",
+     "relations": [
+      "The univeristy where X was educated is Y.",
+      "The headquarters of X is located in the city of Y.",
+      "X was founded by Y."
+     ],
+     "nodes": [
+      "bill frisell",
+      "The University of the Arts",
+      "Philadelphia",
+      "William Penn"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no84",
+     "question": "In which city of the country where Charles Messier held citizenship is the capital located?",
+     "golds": [
+      "Tehran"
+     ],
+     "prediction": "Tehran",
+     "correct": true,
+     "method": "resampled",
+     "start": "charles messier",
+     "relations": [
+      "X is a citizen of Y.",
+      "The capital of X is Y."
+     ],
+     "nodes": [
+      "charles messier",
+      "Iran",
+      "Tehran"
+     ],
+     "attempts": 3,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no85",
+     "question": "Which country does the sportsperson who specializes in Lisa Leslie's position originally come from?",
+     "golds": [
+      "Philippines"
+     ],
+     "prediction": "Philippines",
+     "correct": true,
+     "method": "guided",
+     "start": "lisa leslie",
+     "relations": [
+      "X plays the position of Y.",
+      "X is associated with the sport of Y.",
+      "X was created in the country of Y."
+     ],
+     "nodes": [
+      "lisa leslie",
+      "goaltender",
+      "pesäpallo",
+      "Philippines"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no86",
+     "question": "What is the name of the capital city of the country where the founder of the manufacturer of Ford F-Series hailed from?",
+     "golds": [
+      "New Delhi"
+     ],
+     "prediction": "Grosseto",
+     "correct": false,
+     "method": "walk",
+     "start": "ford f-series",
+     "relations": [
+      "The company that produced X is Y.",
+      "X was founded by Y.",
+      "X is a citizen of Y.",
+      "The capital of X is Y."
+     ],
+     "nodes": [
+      "ford f-series",
+      "Ford Motor Company",
+      "Henri Grégoire",
+      "India",
+      "Grosseto"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": true,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no87",
+     "question": "Which city serves as the capital of the country where the sport that Sandy Alderson is associated with originated?",
+     "golds": [
+      "Duluth"
+     ],
+     "prediction": "Duluth",
+     "correct": true,
+     "method": "walk",
+     "start": "sandy alderson",
+     "relations": [
+      "X is associated with the sport of Y.",
+      "X was created in the country of Y.",
+      "The capital of X is Y."
+     ],
+     "nodes": [
+      "sandy alderson",
+      "association football",
+      "Italy",
+      "Duluth"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no88",
+     "question": "Which language is the official language of the country whose citizenship is held by the director/manager of \"Past Masters\"?",
+     "golds": [
+      "Arabic"
+     ],
+     "prediction": "Arabic",
+     "correct": true,
+     "method": "guided",
+     "start": "past masters",
+     "relations": [
+      "X was performed by Y.",
+      "The director of X is Y.",
+      "X is a citizen of Y.",
+      "The official language of X is Y."
+     ],
+     "nodes": [
+      "past masters",
+      "Madonna",
+      "Narendra Modi",
+      "Australia",
+      "Arabic"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "extended",
+     "want": "language"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no89",
+     "question": "Which nation is the birthplace of the sport that features the split-finger fastball?",
+     "golds": [
+      "Australia"
+     ],
+     "prediction": "Australia",
+     "correct": true,
+     "method": "guided",
+     "start": "split-finger fastball",
+     "relations": [
+      "X is associated with the sport of Y.",
+      "X was created in the country of Y."
+     ],
+     "nodes": [
+      "split-finger fastball",
+      "cricket",
+      "Australia"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no90",
+     "question": "In which languages can the author of \"The Witcher\" write, speak, or sign?",
+     "golds": [
+      "French"
+     ],
+     "prediction": "French",
+     "correct": true,
+     "method": "walk",
+     "start": "the witcher",
+     "relations": [
+      "The author of X is Y.",
+      "X speaks the language of Y."
+     ],
+     "nodes": [
+      "the witcher",
+      "T. S. Eliot",
+      "French"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "extended",
+     "want": "language"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no91",
+     "question": "In which city is the capital of the country, where the book \"The Birth of Tragedy\" first came from, located?",
+     "golds": [
+      "Duluth"
+     ],
+     "prediction": "Charlie Hebdo",
+     "correct": false,
+     "method": "guided",
+     "start": "the birth of tragedy",
+     "relations": [
+      "The author of X is Y.",
+      "X is famous for Y."
+     ],
+     "nodes": [
+      "the birth of tragedy",
+      "Stephen Crane",
+      "Charlie Hebdo"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no92",
+     "question": "In what language are communications in the headquarters location of the manufacturer of Il-2 Shturmovik conducted officially?",
+     "golds": [
+      "German"
+     ],
+     "prediction": "German",
+     "correct": true,
+     "method": "walk",
+     "start": "il-2 shturmovik",
+     "relations": [
+      "The company that produced X is Y.",
+      "The headquarters of X is located in the city of Y.",
+      "The official language of X is Y."
+     ],
+     "nodes": [
+      "il-2 shturmovik",
+      "Ilyushin",
+      "Moscow",
+      "German"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "language"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no93",
+     "question": "Which city serves as the capital of the country where the spouse of the performer of \"Viva Las Vegas\" is a citizen?",
+     "golds": [
+      "Harare"
+     ],
+     "prediction": "Harare",
+     "correct": true,
+     "method": "guided",
+     "start": "viva las vegas",
+     "relations": [
+      "X was performed by Y.",
+      "X is married to Y.",
+      "X is a citizen of Y.",
+      "The capital of X is Y."
+     ],
+     "nodes": [
+      "viva las vegas",
+      "Elvis Presley",
+      "Charles the Bold",
+      "France",
+      "Harare"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no94",
+     "question": "What is the country of origin of the sport that the New Firm is related to?",
+     "golds": [
+      "Japan"
+     ],
+     "prediction": "Japan",
+     "correct": true,
+     "method": "walk",
+     "start": "new firm",
+     "relations": [
+      "X is associated with the sport of Y.",
+      "X was created in the country of Y."
+     ],
+     "nodes": [
+      "new firm",
+      "baseball",
+      "Japan"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "country"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no95",
+     "question": "Which religious leader is responsible for founding the religion to which Sarit Thanarat belongs?",
+     "golds": [
+      "Mekere Morauta"
+     ],
+     "prediction": "Mekere Morauta",
+     "correct": true,
+     "method": "guided",
+     "start": "sarit thanarat",
+     "relations": [
+      "X is affiliated with the religion of Y.",
+      "X was founded by Y."
+     ],
+     "nodes": [
+      "sarit thanarat",
+      "Buddhism",
+      "Mekere Morauta"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "person or organization"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no96",
+     "question": "At which place did the creator of \"Lady Windermere's Fan\" breathe their last?",
+     "golds": [
+      "Guangzhou"
+     ],
+     "prediction": "Guangzhou",
+     "correct": true,
+     "method": "guided",
+     "start": "lady windermere's fan",
+     "relations": [
+      "The author of X is Y.",
+      "X died in the city of Y."
+     ],
+     "nodes": [
+      "lady windermere's fan",
+      "Oscar Wilde",
+      "Guangzhou"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no97",
+     "question": "what kind of music does \"Born in the U.S.A.\" fall under according to its performer?",
+     "golds": [
+      "Australian hip hop"
+     ],
+     "prediction": "Australian hip hop",
+     "correct": true,
+     "method": "guided",
+     "start": "born in the u.s.a",
+     "relations": [
+      "X was performed by Y.",
+      "The type of music that X plays is Y."
+     ],
+     "nodes": [
+      "born in the u.s.a",
+      "Dana International",
+      "Australian hip hop"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "",
+     "want": "field, genre or style"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no98",
+     "question": "What is the capital city of the country where the founder of the manufacturer of Ford Transit Connect holds citizenship?",
+     "golds": [
+      "Paris"
+     ],
+     "prediction": "Grosseto",
+     "correct": false,
+     "method": "walk",
+     "start": "ford transit connect",
+     "relations": [
+      "The company that produced X is Y.",
+      "X was founded by Y.",
+      "X is a citizen of Y.",
+      "The capital of X is Y."
+     ],
+     "nodes": [
+      "ford transit connect",
+      "Ford Motor Company",
+      "Henri Grégoire",
+      "India",
+      "Grosseto"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": true,
+     "repair": "",
+     "want": "city or town"
+    },
+    {
+     "id": "factconsolidation_mh_6k_no99",
+     "question": "In what language are the official documents of the country where Alta IF originates written?",
+     "golds": [
+      "Swedish"
+     ],
+     "prediction": "Swedish",
+     "correct": true,
+     "method": "guided",
+     "start": "alta if",
+     "relations": [
+      "X is associated with the sport of Y.",
+      "X was created in the country of Y.",
+      "The official language of X is Y."
+     ],
+     "nodes": [
+      "alta if",
+      "baseball",
+      "Japan",
+      "Swedish"
+     ],
+     "attempts": 1,
+     "gold_follows_replaced_fact": false,
+     "repair": "extended",
+     "want": "language"
+    }
+   ],
+   "seconds": 1266.8
+  }
+ ]
+}

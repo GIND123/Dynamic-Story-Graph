@@ -167,6 +167,30 @@ def load_book(folder: Path, index: dict[str, dict[str, str]] | None = None) -> B
                 meta.get("person", "third"), meta.get("narrator_gender", ""))
 
 
+def speaking_cast(book: Book) -> Book:
+    """The book with its cast cut to the characters who speak at least one quote.
+
+    PDNC's character lists also hold characters who never speak, among them
+    unresolved descriptions such as "The Lad" beside "Dorian Gray". The
+    published whole-text protocol (Michel et al., 2024) offers the model only
+    the speaking characters, so a comparison with it reads with this cast.
+    """
+    from dsg.eval.attribution import normalise_name
+
+    spoken = {normalise_name(q.speaker) for q in book.quotes}
+    keep = tuple(c for c in book.cast if {normalise_name(a) for a in c.aliases} & spoken)
+    return Book(book.name, book.text, keep, book.quotes, book.person, book.narrator_gender)
+
+
+def with_cast(book: Book, cast: str) -> Book:
+    """``cast``: "full" (PDNC's character list) or "speaking" (``speaking_cast``)."""
+    if cast == "full":
+        return book
+    if cast == "speaking":
+        return speaking_cast(book)
+    raise ValueError(f"unknown cast {cast!r}")
+
+
 def published(root: Path = ROOT) -> list[str]:
     return sorted(p.name for p in root.iterdir()
                   if (p / "novel_text.txt").exists() and p.name not in SECOND_RELEASE)
@@ -755,8 +779,18 @@ class Reader:
         total = new.sum()
         return new / total if total > 0 else np.full_like(new, 1.0 / new.size)
 
-    def read(self, causal: bool, votes: Sequence[frozenset[int]] | None = None) -> list[int]:
-        """Speaker index per quote, in reading order."""
+    def read(self, causal: bool, votes: Sequence[frozenset[int]] | None = None,
+             extra: Sequence[np.ndarray | None] | None = None) -> list[int]:
+        """Speaker index per quote, in reading order.
+
+        ``votes`` are characters a language model named for each quote (E1's
+        open question). ``extra`` holds, per quote, further likelihood factors
+        over the cast or None: ``dsg.bench.pdnc_ask`` turns a model's choice
+        among the graph's own candidates into them. After reading,
+        ``self.belief[k]`` is the distribution over speakers the prediction for
+        quote k was taken from: before its trailing tag when causal, smoothed
+        over the whole book otherwise.
+        """
         n, p = self.n, self.p
         alpha = np.full((n, n), 1.0 / (n * (n - 1) or 1))
         np.fill_diagonal(alpha, 0.0)
@@ -765,6 +799,7 @@ class Reader:
         done = 0
         preds: list[int] = []
         trace = []
+        self.belief: list[np.ndarray] = []
         voices: dict[int, Counter] = {}
         background: Counter = Counter()
         for w in self.words:
@@ -795,13 +830,17 @@ class Reader:
             if votes is not None:
                 for c in votes[k]:
                     e[c] *= p.vote
+            if extra is not None and extra[k] is not None:
+                e = e * extra[k]
             partner = np.ones(n)
             for c in self.ev[k].vocative:
                 partner[c] *= p.voc_partner
             ev = self.ev[k]
             if causal:
                 a_pred = self._step(alpha, ev.link, prior, np.outer(e, partner))
-                preds.append(int(a_pred.sum(axis=1).argmax()))
+                belief = a_pred.sum(axis=1)
+                self.belief.append(belief / belief.sum())
+                preds.append(int(belief.argmax()))
                 # the trailing tag is read before the next quote: revise
                 post = self._tag_factor(ev.post, narrator)
                 alpha = a_pred * post[:, None]
@@ -826,8 +865,11 @@ class Reader:
         p, n = self.p, self.n
         beta = np.ones((n, n))
         preds = [0] * len(trace)
+        self.belief = [np.empty(0)] * len(trace)
         for k in range(len(trace) - 1, -1, -1):
-            preds[k] = int((trace[k][0] * beta).sum(axis=1).argmax())
+            post = (trace[k][0] * beta).sum(axis=1)
+            self.belief[k] = post / post.sum()
+            preds[k] = int(post.argmax())
             if k == 0:
                 break
             _a, link, prior, emit = trace[k]
@@ -923,8 +965,8 @@ def vote_indices(book: Book, choices: dict[str, str | None]) -> list[frozenset[i
 
 
 def _score_one(job: tuple) -> BookScore:
-    name, mode, params, root, votes, only, metadata = job
-    book = load_book(root / name, _index())
+    name, mode, params, root, votes, only, metadata, cast = job
+    book = with_cast(load_book(root / name, _index()), cast)
     v = vote_indices(book, votes) if votes is not None else None
     preds = Reader(book, params, metadata).read(causal=(mode == "causal"), votes=v)
     return score(book, preds, only=only)
@@ -933,11 +975,12 @@ def _score_one(job: tuple) -> BookScore:
 def run(names: Sequence[str], mode: str, params: Params | None = None, root: Path = ROOT,
         votes: dict[str, dict[str, str | None]] | None = None,
         items: dict[str, set[str]] | None = None, workers: int = 1,
-        metadata: str = "text") -> dict:
+        metadata: str = "text", cast: str = "full") -> dict:
     """Score one reading mode. ``items`` restricts scoring (not reading) to quote ids."""
     params = PRESETS[mode] if params is None else params
     jobs = [(name, mode, params, root, (votes or {}).get(name) if votes else None,
-             None if items is None else items.get(name, set()), metadata) for name in names]
+             None if items is None else items.get(name, set()), metadata, cast)
+            for name in names]
     if workers > 1:
         from concurrent.futures import ProcessPoolExecutor
 
@@ -961,6 +1004,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap.add_argument("--vote-full", default="oracle-noncausal",
                     help="the E1 condition that votes in full mode")
     ap.add_argument("--workers", type=int, default=1)
+    ap.add_argument("--cast", choices=("full", "speaking"), default="full",
+                    help="PDNC's whole character list, or only the characters who speak "
+                         "(the candidate set of the published whole-text protocol)")
     ap.add_argument("--metadata", choices=("text", "gold"), default="text",
                     help="infer genders and narrative person from the text, or read PDNC's")
     ap.add_argument("--out", type=Path, default=OUT)
@@ -975,12 +1021,14 @@ def main(argv: Sequence[str] | None = None) -> int:
     books = args.novels or published(args.root)
     modes = ("full", "causal") if args.mode == "both" else (args.mode,)
     result: dict = {"protocol": {"novels": books, "min_quotes": MIN_QUOTES,
-                                 "average": "macro over novels", "metadata": args.metadata},
+                                 "average": "macro over novels", "metadata": args.metadata,
+                                 "cast": args.cast},
                     "votes": None if not args.votes else {
                         "file": str(args.votes), "causal": args.vote_causal,
                         "full": args.vote_full}}
     for mode in modes:
-        common = {"root": args.root, "workers": args.workers, "metadata": args.metadata}
+        common = {"root": args.root, "workers": args.workers, "metadata": args.metadata,
+                  "cast": args.cast}
         runs = {"params": asdict(PRESETS[mode]), "graph": run(books, mode, **common)}
         if votes:
             # the E1 run scored only quotes whose speaker is a main name; score
@@ -1008,4 +1056,5 @@ if __name__ == "__main__":
 
 __all__ = ["Book", "Character", "Evidence", "Names", "Params", "Quote", "Reader", "Tag",
            "clause_after", "clause_before", "evidence", "load_book", "load_votes", "published",
-           "replace", "run", "score", "summarize", "tag_in", "vote_indices"]
+           "replace", "run", "score", "speaking_cast", "summarize", "tag_in", "vote_indices",
+           "with_cast"]

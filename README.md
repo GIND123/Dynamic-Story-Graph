@@ -550,7 +550,9 @@ scored against PDNC's human alias annotation and LitBank's gold coreference;
 mention linking against PDNC's annotated referring expressions.
 
 Corpora, weights, and the Modal training path:
-[`docs/SETUP.md`](docs/SETUP.md).
+[`docs/SETUP.md`](docs/SETUP.md). The external benchmarks (FactConsolidation,
+PDNC, EvolvTrip, FlawedFictions), their data and the order to run them on a
+GPU: [`docs/RUN_BENCHMARKS.md`](docs/RUN_BENCHMARKS.md).
 
 ---
 

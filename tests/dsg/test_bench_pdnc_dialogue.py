@@ -144,3 +144,11 @@ def test_an_unknown_gender_half_agrees_with_a_pronoun_tag():
     assert he[1] == reader.p.pron and he[0] == he[2] == (reader.p.pron + 1) / 2
     gold = pd.Reader(book, metadata="gold")
     assert list(gold.gender) == ["F", "M", "F"]
+
+
+def test_the_speaking_cast_drops_characters_who_never_speak():
+    book = toy_book(EXCHANGE, ["Elizabeth", "Darcy"] * 3)  # Jane never speaks
+    speaking = pd.speaking_cast(book)
+    assert [c.name for c in speaking.cast] == ["Elizabeth", "Darcy"]
+    assert pd.with_cast(book, "full") is book
+    assert pd.Reader(speaking).read(causal=False) == [0, 1] * 3
