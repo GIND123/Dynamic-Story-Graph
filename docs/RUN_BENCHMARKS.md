@@ -12,8 +12,20 @@ git pull
 pip install -e ".[bench,dev]" huggingface_hub
 bash scripts/fetch_bench_data.sh          # data into data/bench/, pinned revisions
 ollama pull qwen3.5:4b                    # the model all reported numbers use
+ollama pull qwen2.5:3b-instruct           # the E2 story generator
+python scripts/restore_checkpoint.py      # resume from the laptop's model calls
 python -m pytest -q tests/dsg -k bench    # quick check, no GPU needed
 ```
+
+`restore_checkpoint.py` merges `handoff/*.sqlite.gz` (the laptop's caches as
+of 31 December 2026) into `artifacts/cache/`, keeping anything already there.
+With it, the commands below replay what the laptop finished and only run the
+rest:
+
+- FactConsolidation: `sh_6k`, `mh_6k`, `sh_32k`, `mh_32k` and `sh_64k` replay
+  (scored 99, 92, 98, 79, see `audit/bench/factconsolidation.md`); `mh_64k`,
+  `sh_262k` and `mh_262k` are new.
+- E2: chapters 1 to 13 of all 80 runs replay; chapters 14 to 20 are new.
 
 Keep one Ollama server (`ollama serve`). Leave `--num-ctx` at its default
 (8192) for every run of the same model, or Ollama reloads the model between
@@ -51,6 +63,20 @@ requests.
    python -m dsg.bench.flawedfictions --system dsg --out audit/bench/flawedfictions_dsg.json
    ```
 
+5. **E2, story generation at 20 chapters** (16 stories x 5 conditions), then
+   its analysis (CPU). Keep the command exactly as written: the cache only
+   replays a call with the same model, prompt and `--num-ctx` (12288 here).
+   ```bash
+   python -m dsg.generate.local \
+     --conditions base:last-chapter,base:full-context,base:rolling-summary,base:canon-state,base:canon-hybrid \
+     --stories 16 --chapters 20 --out artifacts/generation/local-e2.json
+   python -m dsg.eval.pilot --plan e2-laptop
+   ```
+   The first line should report chapters 1 to 13 as cached in seconds. If it
+   starts generating chapter 1 again, the restore step was skipped or a
+   setting differs: stop and check. The analysis writes
+   `audit/generation/local_e2.json`.
+
 ## Optional, with a larger GPU
 
 Repeat runs 1, 2 and 4 with a larger model (for example `--model qwen3.5:9b`)
@@ -60,5 +86,6 @@ the ones comparable with the rest of the repository.
 
 ## When done
 
-Commit `audit/bench/` (the `.json` files and the `.md` summaries) and push to
-`main`. The cache and the data stay local; they are git-ignored.
+Commit `audit/bench/` (the `.json` files and the `.md` summaries) and
+`audit/generation/local_e2.json`, and push to `main`. The cache, the data and
+`artifacts/` stay local; they are git-ignored.
