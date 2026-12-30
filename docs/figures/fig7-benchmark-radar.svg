@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 780" width="960" height="780" font-family="Helvetica, Arial, sans-serif" role="img" aria-labelledby="t d"><title id="t">Plain Qwen2.5-7B against one published score per benchmark</title><desc id="d">PDNC quote attribution: ours 80.5, published 90.6 (Llama-3-8B, all 22); FactConsolidation single-hop: ours 34, published 92 (GPT-4o); FactConsolidation multi-hop: ours 3, published 28 (GPT-4o); FlawedFictions plot holes: ours 48, published 76 (Claude 3.5 Sonnet); EvolvTrip character QA: ours 88.5, published 54.2 (Qwen2.5-7B, unexplained gap)</desc><rect width="960" height="780" fill="#ffffff"/>
+<text x="40.0" y="40.0" font-size="21" fill="#191919" text-anchor="start" font-weight="600">Our model against one published score per benchmark</text>
+<text x="40.0" y="64.0" font-size="14" fill="#666666" text-anchor="start" font-weight="400">Accuracy, %. Ours is plain Qwen2.5-7B (4-bit) with no DSG graph. Each axis has a different published model.</text>
+<rect x="40" y="83" width="14" height="14" rx="3" fill="#257de0"/>
+<text x="61.0" y="95.0" font-size="14" fill="#191919" text-anchor="start" font-weight="400">Ours</text>
+<rect x="120" y="83" width="14" height="14" rx="3" fill="#f47230"/>
+<text x="141.0" y="95.0" font-size="14" fill="#191919" text-anchor="start" font-weight="400">Published</text>
+<polygon points="480.0,365.0 532.3,403.0 512.3,464.5 447.7,464.5 427.7,403.0" fill="none" stroke="#dddddd"/>
+<polygon points="480.0,310.0 584.6,386.0 544.7,509.0 415.3,509.0 375.4,386.0" fill="none" stroke="#dddddd"/>
+<polygon points="480.0,255.0 636.9,369.0 577.0,553.5 383.0,553.5 323.1,369.0" fill="none" stroke="#dddddd"/>
+<polygon points="480.0,200.0 689.2,352.0 609.3,598.0 350.7,598.0 270.8,352.0" fill="none" stroke="#dddddd"/>
+<line x1="480" y1="420" x2="480.0" y2="200.0" stroke="#dddddd"/>
+<line x1="480" y1="420" x2="689.2" y2="352.0" stroke="#dddddd"/>
+<line x1="480" y1="420" x2="609.3" y2="598.0" stroke="#dddddd"/>
+<line x1="480" y1="420" x2="350.7" y2="598.0" stroke="#dddddd"/>
+<line x1="480" y1="420" x2="270.8" y2="352.0" stroke="#dddddd"/>
+<polygon points="480.0,220.7 672.5,357.5 516.2,469.8 381.7,555.3 366.6,383.2" fill="#f47230" fill-opacity="0.12" stroke="#f47230" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4"/>
+<circle cx="480.0" cy="220.7" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="672.5" cy="357.5" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="516.2" cy="469.8" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="381.7" cy="555.3" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<circle cx="366.6" cy="383.2" r="5" fill="#f47230" stroke="#ffffff" stroke-width="2"/>
+<polygon points="480.0,242.9 551.1,396.9 483.9,425.3 417.9,505.4 294.8,359.8" fill="#257de0" fill-opacity="0.12" stroke="#257de0" stroke-width="2" stroke-linejoin="round"/>
+<circle cx="480.0" cy="242.9" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="551.1" cy="396.9" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="483.9" cy="425.3" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="417.9" cy="505.4" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<circle cx="294.8" cy="359.8" r="5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="485.0" y="378.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">25</text>
+<text x="485.0" y="323.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">50</text>
+<text x="485.0" y="268.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">75</text>
+<text x="485.0" y="213.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">100</text>
+<text x="480.0" y="128.0" font-size="15" fill="#191919" text-anchor="middle" font-weight="600">PDNC quote attribution</text>
+<text x="480.0" y="147.0" font-size="12.5" fill="#666666" text-anchor="middle" font-weight="400">6 shortest of 22 novels</text>
+<text x="480.0" y="166.0" font-size="13.5" fill="#191919" text-anchor="middle" font-weight="400">Ours 80.5 · Published 90.6 (Llama-3-8B, all 22)</text>
+<text x="708.0" y="330.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600">FactConsolidation single-hop</text>
+<text x="708.0" y="349.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="400">6K context</text>
+<text x="708.0" y="368.0" font-size="13.5" fill="#191919" text-anchor="start" font-weight="400">Ours 34</text>
+<text x="708.0" y="386.0" font-size="13.5" fill="#191919" text-anchor="start" font-weight="400">Published 92</text>
+<text x="708.0" y="404.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="400">(GPT-4o)</text>
+<text x="625.0" y="632.0" font-size="15" fill="#191919" text-anchor="start" font-weight="600">FactConsolidation multi-hop</text>
+<text x="625.0" y="651.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="400">6K context</text>
+<text x="625.0" y="670.0" font-size="13.5" fill="#191919" text-anchor="start" font-weight="400">Ours 3</text>
+<text x="625.0" y="688.0" font-size="13.5" fill="#191919" text-anchor="start" font-weight="400">Published 28</text>
+<text x="625.0" y="706.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="400">(GPT-4o)</text>
+<text x="335.0" y="632.0" font-size="15" fill="#191919" text-anchor="end" font-weight="600">FlawedFictions plot holes</text>
+<text x="335.0" y="651.0" font-size="12.5" fill="#666666" text-anchor="end" font-weight="400">200 of 414 stories</text>
+<text x="335.0" y="670.0" font-size="13.5" fill="#191919" text-anchor="end" font-weight="400">Ours 48</text>
+<text x="335.0" y="688.0" font-size="13.5" fill="#191919" text-anchor="end" font-weight="400">Published 76</text>
+<text x="335.0" y="706.0" font-size="12.5" fill="#666666" text-anchor="end" font-weight="400">(Claude 3.5 Sonnet)</text>
+<text x="252.0" y="330.0" font-size="15" fill="#191919" text-anchor="end" font-weight="600">EvolvTrip character QA</text>
+<text x="252.0" y="349.0" font-size="12.5" fill="#666666" text-anchor="end" font-weight="400">200 of 779 questions</text>
+<text x="252.0" y="368.0" font-size="13.5" fill="#191919" text-anchor="end" font-weight="400">Ours 88.5</text>
+<text x="252.0" y="386.0" font-size="13.5" fill="#191919" text-anchor="end" font-weight="400">Published 54.2</text>
+<text x="252.0" y="404.0" font-size="12.5" fill="#666666" text-anchor="end" font-weight="400">(Qwen2.5-7B, unexplained gap)</text>
+<text x="40.0" y="756.0" font-size="12.5" fill="#666666" text-anchor="start" font-weight="400">Not a ranking: subsets and models differ by axis, and the polygon area has no meaning. Higher published scores exist on some axes.</text>
+</svg>
