@@ -35,8 +35,12 @@ class ScriptedModel:
         self.paths = paths or {}
         self.invert, self.same = invert, same
         self.steps: dict[str, str] = {}  # walked-so-far -> relation to follow
+        self.relation_kinds: dict[str, str] = {}  # relation text -> kind of its value
+        self.question_kinds: dict[str, str] = {}  # question -> kind of its answer
+        self.choose = ""  # the first candidate walk ending with this text is chosen
         self.extraction_calls = 0
         self.compile_calls: list[str] = []
+        self.choices: list[str] = []
 
     def ask(self, messages, *, max_tokens=512, temperature=0.0, seed=0, think=False,
             schema=None):
@@ -54,6 +58,15 @@ class ScriptedModel:
             return json.dumps({"triples": rows})
         if user.startswith("In a list of facts"):
             return json.dumps({"same": self.same})
+        if user.startswith("A knowledge base holds facts of the form"):
+            return json.dumps({"kind": self.relation_kinds.get(user.split('"')[1], "other")})
+        if user.startswith("Read the question and decide"):
+            question = user.split("Question: ")[1].split("\n", 1)[0]
+            return json.dumps({"kind": self.question_kinds.get(question, "other")})
+        if "Candidate walks:" in user:
+            walks = re.findall(r"^([A-Z]): (.*)$", user, re.M)
+            self.choices.append(user)
+            return json.dumps({"walk": next(c for c, w in walks if w.endswith(self.choose))})
         if user.startswith("A question is answered by walking"):
             menu = dict(re.findall(r"^(R\d+): (.*)$", user, re.M))
             want = self.steps.get(user.split("Walked so far: ")[1].split("\n")[0], "DONE")
@@ -73,6 +86,12 @@ def _triple(text: str) -> dict:
         (r"^(.+) is married to (.+)\.$", "spouse"),
         (r"^(.+) is a citizen of (.+)\.$", "citizenship"),
         (r"^(.+) was developed by (.+)\.$", "developer"),
+        (r"^(.+) was created in the country of (.+)\.$", "country of origin"),
+        (r"^The capital of (.+) is (.+)\.$", "capital"),
+        # a careless reading: the subject takes the word "government" with it
+        (r"^The name of the current head of the (.+) is (.+)\.$", "head of government"),
+        (r"^The name of the current head of state in (.+) is (.+)\.$", "head of state"),
+        (r"^The official language of (.+) is (.+)\.$", "official language"),
     ):
         m = re.match(rx, text)
         if m:
@@ -243,3 +262,97 @@ def test_a_failed_walk_is_repaired_from_the_relations_the_node_has():
     assert row["method"] == "guided" and row["correct"]
     assert row["nodes"] == ["bleak house", "Charles Dickens", "Agatha Christie",
                             "United Kingdom"]
+
+
+KIND_FACTS = [
+    (0, "Basketball was created in the country of Canada."),
+    (1, "Hockey was created in the country of Canada."),
+    (2, "The capital of Canada is Ottawa."),
+    (3, "The capital of France is Paris."),
+    (4, "Basketball was created in the country of France."),
+    (5, "The name of the current head of the Japan government is Shinzō Abe."),
+    (6, "The name of the current head of the Italy government is Giuseppe Conte."),
+    (7, "The name of the current head of the France government is Édouard Philippe."),
+    (8, "The name of the current head of state in France is Emmanuel Macron."),
+    (9, "The name of the current head of state in Canada is Elizabeth II."),
+    (10, "The official language of France is French."),
+    (11, "The official language of Canada is English."),
+]
+KIND_TABLE = {"X was created in the country of Y.": "country", "The capital of X is Y.":
+              "city or town", "The official language of X is Y.": "language",
+              "The name of the current head of the X government is Y.": "person or organization",
+              "The name of the current head of state in X is Y.": "person or organization"}
+
+
+def _kind_split(question: str, gold: str, path: list[str], kind: str) -> tuple:
+    model = ScriptedModel({question: {"start": "basketball", "path": path}})
+    model.relation_kinds = dict(KIND_TABLE)
+    model.question_kinds = {question: kind}
+    return model, fc.Split("kind_test", tuple(KIND_FACTS), (question,), ((gold,),), ("q0",))
+
+
+def test_a_word_every_reading_shares_moves_from_the_slot_into_the_pattern():
+    ext = fc.extract(KIND_FACTS, ScriptedModel(), batch_size=4)
+    assert ext.patterns_absorbed == 1
+    head = next(p for p in ext.grammar.patterns.values() if p.label == "head of government")
+    assert head.relation() == "The name of the current head of the X government is Y."
+    triple = next(t for t in ext.triples if t.serial == 5)
+    assert (triple.subject, triple.object) == ("Japan", "Shinzō Abe")
+
+
+def test_a_walk_past_the_answer_stops_at_the_step_of_the_wanted_kind():
+    question = "Which country was basketball created in?"
+    model, split = _kind_split(question, "France", [
+        "X was created in the country of Y.", "The capital of X is Y."], "country")
+    row = fc.run_split(split, model)["predictions"][0]
+    assert row["correct"] and row["prediction"] == "France"
+    assert row["repair"] == "stopped" and row["want"] == "country"
+    assert model.choices == []  # one repair fits: no choice is asked
+
+
+def test_a_walk_that_stops_short_goes_on_to_the_wanted_kind():
+    question = "What is the capital of the country where basketball was created?"
+    model, split = _kind_split(question, "Paris", ["X was created in the country of Y."],
+                               "city or town")
+    row = fc.run_split(split, model)["predictions"][0]
+    assert row["correct"] and row["repair"] == "extended"
+    assert row["nodes"] == ["basketball", "France", "Paris"]
+
+
+def test_when_several_repairs_fit_the_model_chooses_among_them():
+    question = "Who heads the government of the country where basketball was created?"
+    model, split = _kind_split(question, "Édouard Philippe", [
+        "X was created in the country of Y.", "The official language of X is Y."],
+        "person or organization")
+    model.choose = "Édouard Philippe"
+    out = fc.run_split(split, model)
+    row = out["predictions"][0]
+    assert row["correct"] and row["repair"] == "replaced"
+    assert len(model.choices) == 1 and "head of state" in model.choices[0]
+    assert "-> French" not in model.choices[0]  # the compiled walk is not offered back
+
+
+def test_relation_kinds_are_asked_with_values_the_relation_takes():
+    question = "Which country was basketball created in?"
+    model, split = _kind_split(question, "France", ["X was created in the country of Y."],
+                               "country")
+    prompts = []
+    ask = model.ask
+
+    def spy(messages, **kw):
+        prompts.append(messages[-1]["content"])
+        return ask(messages, **kw)
+
+    model.ask = spy
+    fc.run_split(split, model)
+    asked = [u for u in prompts if u.startswith("A knowledge base holds facts of the form")]
+    assert asked and "Some of the values Y takes: Canada; France." in asked[0]
+
+
+def test_without_the_kind_check_the_plan_is_walked_as_compiled():
+    question = "Which country was basketball created in?"
+    model, split = _kind_split(question, "France", [
+        "X was created in the country of Y.", "The capital of X is Y."], "country")
+    out = fc.run_split(split, model, kind_check=False)
+    assert out["predictions"][0]["prediction"] == "Paris" and out["kind_calls"] == 0
+

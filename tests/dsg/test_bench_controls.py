@@ -7,6 +7,12 @@ from dsg.bench import flawedfictions as ff
 
 PROMPT = """For the character "S":
 
+STORY PLOT:
+S leaves home.
+
+SCENARIO:
+A road at dawn.
+
 QUESTION:
 What does S believe?
 
@@ -31,6 +37,20 @@ def test_rotation_moves_the_answer_with_its_option():
         assert et.options_of(prompt)[gold] == "A longer, hedged answer."
         assert prompt.endswith('{"answer": "X"}')
     assert [et.rotate(item, k)[1] for k in range(4)] == ["B", "C", "D", "A"]
+
+
+def test_controls_withhold_their_parts_and_keep_the_options():
+    item = _item()
+    direct, _ = et.view(item, 0, "direct")
+    no_story, _ = et.view(item, 0, "no-story")
+    options_only, gold = et.view(item, 2, "options-only")
+    assert "S leaves home." in direct and "A road at dawn." in direct
+    assert "What does S believe?" in direct and "What does S believe?" in no_story
+    assert "S leaves home." not in no_story and "A road at dawn." not in no_story
+    assert "What does S believe?" not in options_only and '"S"' not in options_only
+    assert et.options_of(options_only + "\nFirst, identify")[gold] == "A longer, hedged answer."
+    assert et.view(item, 1, "released") == et.rotate(item, 1)
+    assert et.section(PROMPT, "SCENARIO") == "A road at dawn."
 
 
 def test_answer_parsing_takes_the_last_json_letter():

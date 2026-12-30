@@ -352,6 +352,7 @@ class Extraction:
     model_calls: int
     statements_to_model: int
     orient_calls: int = 0
+    patterns_absorbed: int = 0
 
 
 ORIENT_PROMPT = "\n".join([
@@ -411,6 +412,68 @@ def orient(grammar: Grammar, llm: Model | None, how: str = "surface") -> int:
     return calls
 
 
+def _slot_words(pattern: Pattern, statements: Iterable[str]) -> list[tuple[str, str]]:
+    """What each slot of ``pattern`` holds in each statement, in sentence order."""
+    rx = _compile(pattern.skeleton, "SO", greedy=False)
+    return [(m["S"], m["O"]) for m in map(rx.match, statements) if m is not None]
+
+
+def absorb_affixes(grammar: Grammar, facts: Sequence[tuple[int, str]], min_reads: int = 3
+                   ) -> int:
+    """Move a word that every reading of a slot shares into the pattern's text.
+
+    One extraction can carry a word of a sentence's fixed text into a slot:
+    from "The name of the current head of the Japan government is Shinzō Abe."
+    the subject "Japan government" gives the pattern "The name of the current
+    head of the {} is {}.", which files the fact under "japan government",
+    never under "japan", so no walk from Japan finds it. When every statement a
+    pattern reads (at least ``min_reads``) has the same lowercase word at the
+    same end of a slot, the word belongs to the pattern, not to the entities.
+    Returns the number of patterns changed.
+    """
+    changed = 0
+    for _ in range(3):
+        reads: dict[str, list[str]] = {}
+        for _serial, text in facts:
+            hit = grammar.read(text)
+            if hit is not None:
+                reads.setdefault(hit[0].skeleton, []).append(text)
+        moved = False
+        for skeleton, texts in reads.items():
+            if len(texts) < min_reads:
+                continue
+            pattern = grammar.patterns[skeleton]
+            slots = _slot_words(pattern, texts)
+            first, middle, last = skeleton.split("{}")
+            new_skeleton = None
+            for slot in (0, 1):
+                words = [v[slot].split() for v in slots]
+                if len(words) < min_reads or any(len(w) < 2 for w in words):
+                    continue
+                tail, head = {w[-1] for w in words}, {w[0] for w in words}
+                parts = [first, middle, last]
+                if len(tail) == 1 and re.fullmatch(r"[a-z]+", next(iter(tail))):
+                    parts[slot + 1] = f" {next(iter(tail))}" + parts[slot + 1]
+                elif len(head) == 1 and re.fullmatch(r"[a-z]+", next(iter(head))):
+                    parts[slot] = parts[slot] + f"{next(iter(head))} "
+                else:
+                    continue
+                new_skeleton = "{}".join(parts)
+                break
+            if new_skeleton is None or new_skeleton in grammar.patterns:
+                continue
+            fresh = Pattern(new_skeleton, *grammar._relation_for(new_skeleton))
+            fresh.orders, fresh.labels, fresh.decided = (pattern.orders, pattern.labels,
+                                                         pattern.decided)
+            del grammar.patterns[skeleton]
+            grammar.patterns[new_skeleton] = fresh
+            changed += 1
+            moved = True
+        if not moved:
+            break
+    return changed
+
+
 def extract(facts: Sequence[tuple[int, str]], llm: Model, batch_size: int = 20,
             min_support: int = 2, max_tokens: int = 2000,
             orientation: str = "surface") -> Extraction:
@@ -448,6 +511,7 @@ def extract(facts: Sequence[tuple[int, str]], llm: Model, batch_size: int = 20,
     missed = [(s, t) for s, t in facts if s not in by_model and grammar.read(t) is None]
     for i in range(0, len(missed), batch_size):
         ask(missed[i:i + batch_size])
+    absorbed = absorb_affixes(grammar, facts)
     orient_calls = orient(grammar, llm, orientation)
 
     triples: list[Triple] = []
@@ -476,7 +540,7 @@ def extract(facts: Sequence[tuple[int, str]], llm: Model, batch_size: int = 20,
                                   normalize_predicate(relation_id), obj, "model"))
             continue
         unread.append((serial, text))
-    return Extraction(triples, grammar, unread, calls, sent, orient_calls)
+    return Extraction(triples, grammar, unread, calls, sent, orient_calls, absorbed)
 
 
 # --------------------------------------------------------------------- state
@@ -673,6 +737,8 @@ class Prediction:
     nodes: list[str] = field(default_factory=list)
     attempts: int = 0
     gold_follows_replaced_fact: bool = False
+    repair: str = ""
+    want: str = ""
 
 
 def choose_start(proposed: str, names: Names, question: str, first: str,
@@ -774,13 +840,203 @@ class Answered:
     attempts: int
     method: str  # "walk", "guided" or "resampled"
     step_calls: int = 0
+    repair: str = ""  # "", "stopped", "extended", "replaced" (see repair_kind)
+    want: str = ""  # the kind of answer the question asks for, when it was asked
+
+
+# ------------------------------------------------------------- answer kinds
+# What a walk must end on. A compiled plan can stop a step short (asked for
+# "the capital of the country where the sport of X originated", it walks to
+# the country) or go a step past the answer (asked "which country was
+# basketball created in", it walks on to that country's capital). The value of
+# each relation has a kind, and so does the answer to each question; a walk
+# whose last value is not of the kind the question asks for is repaired.
+KINDS = ("person or organization", "city or town", "country", "continent", "language",
+         "sport", "position in a sport", "occupation", "religion", "field, genre or style",
+         "creative work", "other")
+KIND_SCHEMA = {"type": "object",
+               "properties": {"kind": {"type": "string", "enum": list(KINDS)}},
+               "required": ["kind"]}
+# A small model labels a relation reliably from values it takes ("Israel;
+# Canada; Japan" are countries), not from its wording alone; and a question
+# reliably once it first copies the words naming what is asked for ("Which
+# country does the CEO of Twitter hold citizenship of?" asks for a country,
+# not the person it names). Both prompts were revised on the 6K lists.
+RELATION_KIND_PROMPT = "\n".join([
+    'A knowledge base holds facts of the form "{relation}". Some of the values Y takes: '
+    "{values}.",
+    "What kind of thing is Y?",
+    "",
+    "Kinds: {kinds}.",
+    'Reply in JSON: {{"kind": "<one of the kinds>"}}',
+])
+QUESTION_KIND_PROMPT = "\n".join([
+    "Read the question and decide what kind of thing its answer is.",
+    "",
+    "Question: {question}",
+    "",
+    "First copy the words of the question that name the thing it asks for (for example "
+    '"capital city", "country", "language", "founder"), then give the kind of that thing.',
+    "",
+    "Kinds: {kinds}.",
+    'Reply in JSON: {{"asks_for": "<words from the question>", "kind": "<one of the kinds>"}}',
+])
+QUESTION_KIND_SCHEMA = {"type": "object",
+                        "properties": {"asks_for": {"type": "string"},
+                                       "kind": {"type": "string", "enum": list(KINDS)}},
+                        "required": ["asks_for", "kind"]}
+CHOOSE_PROMPT = "\n".join([
+    "A question is answered by walking through a knowledge base, one fact at a time.",
+    "",
+    "Question: {question}",
+    "",
+    "Candidate walks:",
+    "{walks}",
+    "",
+    "Which walk ends at the answer to the question?",
+    'Reply in JSON: {{"walk": "<the letter of the walk>"}}',
+])
+
+
+class Kinds:
+    """The kind of each relation's value and of each question's answer.
+
+    Asked of the model once per relation, shown up to five values the
+    relation takes in the state, and once per question; "other" and
+    unreadable replies count as unknown, and an unknown kind never triggers a
+    repair.
+    """
+
+    def __init__(self, llm: Model, values: dict[str, list[str]] | None = None) -> None:
+        self.llm = llm
+        self.values = values or {}
+        self._relations: dict[str, str | None] = {}
+        self.calls = 0
+
+    def _ask(self, content: str, schema: dict = KIND_SCHEMA) -> str | None:
+        self.calls += 1
+        raw = self.llm.ask([{"role": "user", "content": content}], max_tokens=60,
+                           schema=schema)
+        try:
+            kind = json.loads(raw)["kind"]
+        except (json.JSONDecodeError, KeyError, TypeError):
+            return None
+        return kind if kind in KINDS and kind != "other" else None
+
+    def relation(self, pattern: Pattern) -> str | None:
+        text = pattern.relation()
+        if text not in self._relations:
+            examples = self.values.get(pattern.predicate, [])[:5]
+            self._relations[text] = self._ask(RELATION_KIND_PROMPT.format(
+                relation=text, values="; ".join(examples) or "(none)",
+                kinds=", ".join(KINDS))) if examples else None
+        return self._relations[text]
+
+    def question(self, question: str) -> str | None:
+        return self._ask(QUESTION_KIND_PROMPT.format(question=question, kinds=", ".join(KINDS)),
+                         QUESTION_KIND_SCHEMA)
+
+
+def describe_walk(nodes: Sequence[str], path: Sequence[str],
+                  by_predicate: dict[str, Pattern]) -> str:
+    text = nodes[0]
+    for predicate, value in zip(path, nodes[1:], strict=True):
+        rel = by_predicate[predicate].relation() if predicate in by_predicate else predicate
+        text += f" -> [{rel}] -> {value}"
+    return text
+
+
+def kind_repairs(state: KnowledgeState, path: Sequence[str], nodes: Sequence[str], want: str,
+                 kind_of) -> tuple[str, list[tuple[list[str], list[str]]]]:
+    """Walks that end on a value of the wanted kind, as (path, nodes) pairs.
+
+    If an earlier step reached the wanted kind, the walk went past the answer
+    and stops there (the last such step). Otherwise every walk one step longer
+    whose last value is of the wanted kind ("extended"), and every walk whose
+    last step is replaced by one of the wanted kind ("replaced").
+    """
+    kinds = [kind_of(p) for p in path]
+    for i in range(len(path) - 2, -1, -1):
+        if kinds[i] == want:
+            return "stopped", [(list(path[:i + 1]), list(nodes[:i + 2]))]
+    found: list[tuple[str, list[str], list[str]]] = []
+    for how, base_path, base_nodes in (("extended", list(path), list(nodes)),
+                                       ("replaced", list(path[:-1]), list(nodes[:-1]))):
+        key = entity_key(base_nodes[-1])
+        for predicate in state.relations_of(key):
+            if kind_of(predicate) != want or (how == "replaced" and predicate == path[-1]):
+                continue
+            current = max(state.live_on_slot(key, predicate), key=lambda a: a.d_open)
+            found.append((how, base_path + [predicate], base_nodes + [current.object]))
+    hows = {h for h, _, _ in found}
+    return ("+".join(sorted(hows)) if hows else ""), [(p, n) for _, p, n in found]
+
+
+def repair_kind(question: str, state: KnowledgeState, got: Answered, kinds: Kinds,
+                by_predicate: dict[str, Pattern], llm: Model, max_choices: int = 8
+                ) -> tuple[Answered, int]:
+    """Make the walk end on the kind of thing the question asks for.
+
+    A single repair is taken; when several fit, the model chooses among the
+    repaired walks, each shown in full. The walk as compiled is not offered
+    back: on the 6K lists a 4B model chose the first-listed walk whatever it
+    was, and the kind labels were the more reliable signal. Returns the answer
+    and the model calls made beyond the kind questions.
+    """
+    def kind_of(predicate: str) -> str | None:
+        return kinds.relation(by_predicate[predicate]) if predicate in by_predicate else None
+
+    last = kind_of(got.path[-1]) if got.path else None
+    if last is None:
+        return got, 0
+    want = kinds.question(question)
+    if want is None:
+        return got, 0
+    got.want = want
+    if last == want:
+        return got, 0
+    _how, candidates = kind_repairs(state, got.path, got.walk.nodes, want, kind_of)
+    if not candidates:
+        return got, 0
+    calls, pick = 0, 0
+    if len(candidates) > 1:
+        candidates = candidates[:max_choices]
+        letters = [chr(ord("A") + i) for i in range(len(candidates))]
+        walks = "\n".join(f"{c}: {describe_walk(n, p, by_predicate)}"
+                          for c, (p, n) in zip(letters, candidates, strict=True))
+        schema = {"type": "object", "properties": {"walk": {"type": "string", "enum": letters}},
+                  "required": ["walk"]}
+        calls = 1
+        raw = llm.ask([{"role": "user", "content": CHOOSE_PROMPT.format(
+            question=question, walks=walks)}], max_tokens=20, schema=schema)
+        try:
+            pick = letters.index(json.loads(raw)["walk"])
+        except (json.JSONDecodeError, KeyError, TypeError, ValueError):
+            return got, calls
+    path, nodes = candidates[pick]
+    how = ("stopped" if len(path) < len(got.path) else
+           "extended" if len(path) > len(got.path) else "replaced")
+    return Answered(Walk(nodes[-1], nodes), got.start, path, got.attempts, got.method,
+                    got.step_calls + calls, how, want), calls
 
 
 def answer(question: str, state: KnowledgeState, names: Names,
            menu: Sequence[tuple[str, Pattern]], llm: Model, retries: int = 4,
-           think: bool = False) -> tuple[Answered | None, int]:
+           think: bool = False, kinds: Kinds | None = None) -> tuple[Answered | None, int]:
     """Compile and walk. A failed walk is first repaired step by step, then
-    other compilations are sampled. Returns the answer and the attempts made."""
+    other compilations are sampled; with ``kinds``, a walk that ends on the
+    wrong kind of thing is repaired (``repair_kind``). Returns the answer and
+    the attempts made."""
+    got, attempts = _compile_and_walk(question, state, names, menu, llm, retries, think)
+    if got is not None and kinds is not None:
+        got, _ = repair_kind(question, state, got, kinds, {p.predicate: p for _, p in menu},
+                             llm)
+    return got, attempts
+
+
+def _compile_and_walk(question: str, state: KnowledgeState, names: Names,
+                      menu: Sequence[tuple[str, Pattern]], llm: Model, retries: int,
+                      think: bool) -> tuple[Answered | None, int]:
     messages = compile_messages(question, menu)
     schema = compile_schema(menu)
     attempts = 0
@@ -807,7 +1063,8 @@ def answer(question: str, state: KnowledgeState, names: Names,
 
 
 def run_split(split: Split, llm: Model, policy: str = "dsg-full", limit: int | None = None,
-              retries: int = 4, think: bool = False, orientation: str = "surface") -> dict:
+              retries: int = 4, think: bool = False, orientation: str = "surface",
+              kind_check: bool = True) -> dict:
     t0 = time.time()
     ext = extract(split.facts, llm, orientation=orientation)
     t_extract = time.time() - t0
@@ -818,11 +1075,17 @@ def run_split(split: Split, llm: Model, policy: str = "dsg-full", limit: int | N
     names = Names(state)
     menu = relation_menu(ext.grammar, (t.predicate for t in ext.triples))
     by_predicate = ext.grammar.by_predicate()
+    examples: dict[str, list[str]] = {}
+    for t in sorted(ext.triples, key=lambda t: t.serial):
+        seen = examples.setdefault(t.predicate, [])
+        if t.object not in seen:
+            seen.append(t.object)
+    kinds = Kinds(llm, examples) if kind_check else None
     rows: list[Prediction] = []
     n = len(split.questions) if limit is None else min(limit, len(split.questions))
     for i in range(n):
         q, golds = split.questions[i], split.answers[i]
-        got, attempts = answer(q, state, names, menu, llm, retries, think)
+        got, attempts = answer(q, state, names, menu, llm, retries, think, kinds)
         if i and i % 25 == 0:
             done = sum(r.correct for r in rows)
             print(f"[factconsolidation] {split.name}: {i}/{n} questions, {done} correct",
@@ -837,7 +1100,7 @@ def run_split(split: Split, llm: Model, policy: str = "dsg-full", limit: int | N
         rows.append(Prediction(
             split.ids[i], q, golds, pred, ok, got.method, got.start,
             [by_predicate[p].relation() if p in by_predicate else p for p in got.path],
-            got.walk.nodes, attempts, stale))
+            got.walk.nodes, attempts, stale, got.repair, got.want))
     ops = state.op_counts()
     correct = sum(r.correct for r in rows)
     stale = sum(r.gold_follows_replaced_fact for r in rows)
@@ -847,12 +1110,16 @@ def run_split(split: Split, llm: Model, policy: str = "dsg-full", limit: int | N
         "subem": round(100 * correct / n, 2) if n else 0.0,
         "correct": correct,
         "unanswered": sum(r.method == "none" for r in rows),
+        "kind_check": kind_check,
+        "repairs": dict(Counter(r.repair for r in rows if r.repair)),
+        "kind_calls": kinds.calls if kinds is not None else 0,
         "misses_whose_gold_follows_a_replaced_fact": stale,
         "facts": len(split.facts),
         "extraction": {
             "triples": len(ext.triples), "unread": len(ext.unread),
             "model_calls": ext.model_calls, "statements_to_model": ext.statements_to_model,
             "orient_calls": ext.orient_calls,
+            "patterns_absorbed": ext.patterns_absorbed,
             "patterns_reversed_from_sentence_order": sum(
                 p.order == "OS" for p in ext.grammar.patterns.values()),
             "patterns_active": len(ext.grammar.active()),
@@ -941,12 +1208,15 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap.add_argument("--data", type=Path, default=DATA)
     ap.add_argument("--splits", default="sh_6k,mh_6k")
     ap.add_argument("--model", default="qwen3.5:4b")
+    ap.add_argument("--host", default="http://localhost:11434", help="the Ollama server")
     ap.add_argument("--policy", default="dsg-full", choices=sorted(POLICIES))
     ap.add_argument("--limit", type=int, default=None, help="questions per split (trial runs)")
     ap.add_argument("--retries", type=int, default=4)
     ap.add_argument("--think", action="store_true", help="let the model reason before compiling")
     ap.add_argument("--orient", choices=("surface", "model"), default="surface",
                     help="how a pattern's subject is chosen (see orient)")
+    ap.add_argument("--no-kind-check", action="store_true",
+                    help="ablation: walk the compiled plan without checking the answer's kind")
     ap.add_argument("--system", choices=("dsg", "long-context"), default="dsg")
     ap.add_argument("--num-ctx", type=int, default=8192)
     ap.add_argument("--out", type=Path, default=OUT)
@@ -954,7 +1224,7 @@ def main(argv: Sequence[str] | None = None) -> int:
 
     from dsg.bench.llm import BenchLLM
 
-    llm = BenchLLM(args.model, num_ctx=args.num_ctx)
+    llm = BenchLLM(args.model, num_ctx=args.num_ctx, host=args.host)
     splits = load(args.data)
     results = []
     if args.system == "long-context":
@@ -974,25 +1244,27 @@ def main(argv: Sequence[str] | None = None) -> int:
             "argv": list(sys.argv if argv is None else argv), "results": results},
             indent=1, ensure_ascii=False), encoding="utf-8")
         return 0
+    payload = {
+        "benchmark": "FactConsolidation (MemoryAgentBench, Conflict_Resolution)",
+        "metric": "substring exact match, MemoryAgentBench utils/eval_other_utils.py",
+        "model": args.model, "policy": args.policy, "think": args.think,
+        "orientation": args.orient, "kind_check": not args.no_kind_check,
+        "argv": list(sys.argv if argv is None else argv),
+        "results": results,
+    }
+    args.out.parent.mkdir(parents=True, exist_ok=True)
     for name in args.splits.split(","):
         r = run_split(splits[name], llm, args.policy, args.limit, args.retries, args.think,
-                      args.orient)
+                      args.orient, kind_check=not args.no_kind_check)
         results.append(r)
         print(f"[factconsolidation] {name}: SubEM {r['subem']:.2f} "
               f"({r['correct']}/{r['questions']}),"
               f" {r['extraction']['model_calls']} extraction calls, {r['seconds']}s,"
               f" {llm.hits}/{llm.calls} cached", flush=True)
-    payload = {
-        "benchmark": "FactConsolidation (MemoryAgentBench, Conflict_Resolution)",
-        "metric": "substring exact match, MemoryAgentBench utils/eval_other_utils.py",
-        "model": args.model, "policy": args.policy, "think": args.think,
-        "orientation": args.orient,
-        "argv": list(sys.argv if argv is None else argv),
-        "results": results,
-    }
-    args.out.parent.mkdir(parents=True, exist_ok=True)
-    args.out.write_text(json.dumps(payload, indent=1, ensure_ascii=False), encoding="utf-8")
-    args.out.with_suffix(".md").write_text(summarize(results) + "\n", encoding="utf-8")
+        # written after every split, so a long run keeps what it has finished
+        args.out.write_text(json.dumps(payload, indent=1, ensure_ascii=False),
+                            encoding="utf-8")
+        args.out.with_suffix(".md").write_text(summarize(results) + "\n", encoding="utf-8")
     print(summarize(results))
     return 0
 
