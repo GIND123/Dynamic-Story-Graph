@@ -17,8 +17,9 @@ from dataclasses import dataclass
 
 from dsg import invariants
 from dsg.lexicon import (
+    NARRATIVE_SCHEMA,
+    RelationSchema,
     has_revelation_marker,
-    is_multi_valued,
     is_mutable,
     is_underspecified,
     normalize_predicate,
@@ -128,8 +129,11 @@ class CandidateAssertion:
 
 
 class NarrativeState:
-    def __init__(self, policy: PolicyConfig) -> None:
+    def __init__(self, policy: PolicyConfig, schema: RelationSchema = NARRATIVE_SCHEMA) -> None:
         self.policy = policy
+        # Which slots are single-valued. The story lexicon by default; an
+        # update stream declares its own relations single-valued.
+        self.schema = schema
         self.entities: dict[str, EntityNode] = {}
         self.assertions: dict[str, Assertion] = {}
         self.log: list[UpdateRecord] = []
@@ -398,7 +402,7 @@ class NarrativeState:
 
         conflicts = [
             a for a in existing
-            if not is_multi_valued(predicate)
+            if not self.schema.multi_valued(predicate)
             or a.object.strip().lower() == str(obj).strip().lower()
         ]
         conflicts = [a for a in conflicts if not (a.object == obj and a.polarity == cand.polarity)]
@@ -474,7 +478,7 @@ class NarrativeState:
         conflicts = [
             a
             for a in existing
-            if not is_multi_valued(predicate)
+            if not self.schema.multi_valued(predicate)
             or a.object.strip().lower() == str(obj).strip().lower()
         ]
         conflicts = [
@@ -587,7 +591,7 @@ class NarrativeState:
         """After a merge, previously separate slots may now collide."""
         for subject, predicate in slots:
             live = self.live_on_slot(subject, predicate)
-            if len(live) < 2 or is_multi_valued(predicate):
+            if len(live) < 2 or self.schema.multi_valued(predicate):
                 continue
             live.sort(key=lambda a: a.d_open)
             keeper = live[-1]
@@ -622,7 +626,8 @@ class NarrativeState:
 
     def close_step(self) -> list[Violation]:
         found = invariants.check(
-            self.entities, self.assertions.values(), self.index, self.prefix_end
+            self.entities, self.assertions.values(), self.index, self.prefix_end,
+            multi_valued=self.schema.multi_valued,
         )
         self.violations.extend(found)
         self.trace.append(

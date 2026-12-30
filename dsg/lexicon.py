@@ -10,6 +10,7 @@ table disposes.
 from __future__ import annotations
 
 import re
+from dataclasses import dataclass
 
 # Predicates whose truth can legitimately change as the story advances. A later
 # conflicting value means the story world moved on, so the earlier value stays
@@ -184,6 +185,32 @@ def is_mutable(predicate: str) -> bool:
 
 def is_multi_valued(predicate: str) -> bool:
     return predicate in MULTI_VALUED or predicate.startswith("other:")
+
+
+@dataclass(frozen=True, slots=True)
+class RelationSchema:
+    """Which slots hold one value at a time.
+
+    The calculus can only close an old value when it knows the slot is
+    single-valued. The story lexicon above declares that for its own relations
+    and leaves every other predicate (``other:*``) multi-valued, which is the
+    cautious reading of a relation nobody has described. A task can declare
+    more: in an update stream, where a newer fact replaces an older one, every
+    relation holds one value, so ``open_functional`` makes ``other:*`` slots
+    single-valued. The story relations keep their lexicon cardinality either
+    way.
+    """
+
+    open_functional: bool = False
+
+    def multi_valued(self, predicate: str) -> bool:
+        if predicate.startswith("other:"):
+            return not self.open_functional
+        return predicate in MULTI_VALUED
+
+
+NARRATIVE_SCHEMA = RelationSchema()
+UPDATE_STREAM_SCHEMA = RelationSchema(open_functional=True)
 
 
 def has_revelation_marker(text: str | None) -> bool:

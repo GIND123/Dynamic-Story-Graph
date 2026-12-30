@@ -8,7 +8,7 @@ headline results rather than an implementation detail.
 
 from __future__ import annotations
 
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 
 from dsg.lexicon import ONE_WAY_FALSE, compatible, is_multi_valued
 from dsg.matching import MatchKind, match_kind
@@ -37,6 +37,7 @@ def check(
     assertions: Iterable[Assertion],
     index: int,
     prefix_end: int,
+    multi_valued: Callable[[str], bool] = is_multi_valued,
 ) -> list[Violation]:
     out: list[Violation] = []
     live_assertions = [a for a in assertions if a.status is Status.BELIEVED]
@@ -44,7 +45,7 @@ def check(
     # I1 -- conflicting live values in one single-valued slot
     slots: dict[tuple[str, str], list[Assertion]] = {}
     for a in live_assertions:
-        if is_multi_valued(a.predicate):
+        if multi_valued(a.predicate):
             continue
         slots.setdefault(a.slot, []).append(a)
     for (subject, predicate), group in slots.items():
@@ -144,6 +145,7 @@ def check(
 
 def inconsistent_slot_rate(
     assertions: Iterable[Assertion],
+    multi_valued: Callable[[str], bool] = is_multi_valued,
 ) -> tuple[float, int, int]:
     """Share of single-valued slots holding two or more live conflicting values.
 
@@ -155,7 +157,7 @@ def inconsistent_slot_rate(
     """
     slots: dict[tuple[str, str], list[Assertion]] = {}
     for a in assertions:
-        if a.status is not Status.BELIEVED or is_multi_valued(a.predicate):
+        if a.status is not Status.BELIEVED or multi_valued(a.predicate):
             continue
         slots.setdefault(a.slot, []).append(a)
     if not slots:

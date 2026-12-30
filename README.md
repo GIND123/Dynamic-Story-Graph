@@ -14,7 +14,7 @@ character `s`, a system may condition on `text[0:s]` and on state derived from
 `text[0:s]`, and on nothing else. It is enforced in code, on every item, and
 raises rather than warns.
 
-525 tests pass, 2 skipped, 34 expected failures (strict: the published v1 detector's
+546 tests pass, 2 skipped, 34 expected failures (strict: the published v1 detector's
 known defects). No LLM judge appears in any primary metric. No paid
 API is used anywhere in the pipeline. Every number below is generated from a
 committed artifact by the command printed beside it.
@@ -538,7 +538,7 @@ follow the evidence.
 
 ```bash
 python -m dsg doctor                      # environment check
-python -m pytest tests/ -q                # 525 passed, 2 skipped, 34 expected failures
+python -m pytest tests/ -q                # 546 passed, 2 skipped, 34 expected failures
 python -m dsg.eval.causal_audit --report tag-position   # §1
 python -m dsg report                      # regenerates every table from results.json
 ```
