@@ -1,6 +1,7 @@
 """The graded FlawedFictions judge: pair mapping, threshold choice, scoring."""
 
 import json
+import re
 
 from dsg.bench import flawedfictions as ff
 from dsg.bench import flawedfictions_graded as fg
@@ -28,7 +29,11 @@ class Fake:
         return ""
 
 
-def test_graded_localises_and_scores():
+def test_graded_localises_and_scores(monkeypatch):
+    # CI has neither nltk nor the benchmark's files. These sentences need no more than a
+    # split at full stops, and Fake ignores the authors' prompt.
+    monkeypatch.setattr(ff, "sentences", lambda text: re.split(r"(?<=\.)\s+", text.strip()))
+    monkeypatch.setattr(ff, "official_prompt", lambda story: story.html)
     row = fg.run([_story(True)], Fake(80), "graded")[0]
     assert row["score"] == 0.8
     assert row["ceeval_if_flagged"] == 1.0
