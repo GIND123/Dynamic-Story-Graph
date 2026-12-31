@@ -1,5 +1,7 @@
 # DSG research findings and benchmark comparison, 30 December 2026
 
+> Newer results with larger models: [BENCHMARK_RESULTS_2026-12-31.md](BENCHMARK_RESULTS_2026-12-31.md).
+
 This file brings together the benchmark runs of 30 December 2026, the comparison with published scores, and the literature survey. It is based on the repo at `c9013bc`. Earlier results stay in [FINDINGS.md](FINDINGS.md), [GENERATION_FINDINGS.md](GENERATION_FINDINGS.md) and [METHODOLOGY_V2.md](METHODOLOGY_V2.md).
 
 **Contents:** [1. Summary](#1-summary) · [2. Scoreboard](#2-scoreboard) · [3. How the runs were done](#3-how-the-runs-were-done) · [4. Plain-model results](#4-plain-model-results) · [5. PDNC with DSG state](#5-pdnc-with-dsg-state) · [6. FactConsolidation with DSG](#6-factconsolidation-with-dsg) · [7. What was not run](#7-what-was-not-run) · [8. What can be claimed](#8-what-can-be-claimed) · [9. Related work](#9-related-work) · [10. How DSG differs](#10-how-dsg-differs) · [11. What DSG has missed](#11-what-dsg-has-missed) · [12. Research questions](#12-research-questions) · [13. Next steps](#13-next-steps) · [14. Records](#14-records)

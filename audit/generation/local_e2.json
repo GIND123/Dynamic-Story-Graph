@@ -1,0 +1,151 @@
+{
+  "provenance": {
+    "command": "python -m dsg.eval.pilot --plan e2-laptop",
+    "seeds": {
+      "bootstrap": 0
+    },
+    "git": {
+      "commit": "86e48bb21b69db7918acb948cd9c922da0bcdab4",
+      "dsg_tree_dirty": true
+    },
+    "python": "3.11.14",
+    "inputs": {
+      "artifacts/generation/local-e2.json": "cd7be6b78d5150948c4491637c58da84176d69205a7ee0bed8c631a9786b84f6"
+    }
+  },
+  "detector": "v2",
+  "n_boot": 100000,
+  "alpha": 0.05,
+  "test": "exact paired sign-flip randomization, two-sided on the mean",
+  "family": "the three comparisons in dsg.eval.pilot.PLANS['e2-laptop'], violation rate",
+  "meta": {
+    "stories": 16,
+    "chapters": 20,
+    "words": 500,
+    "model": "qwen2.5:3b-instruct",
+    "repairs_attempted": 0,
+    "repairs_accepted": 0
+  },
+  "arms": {
+    "base:last-chapter": {
+      "violation_rate": 0.03125,
+      "canon_capture": 0.0,
+      "on_premise": 1.0,
+      "restatement_rate": 0.4296875,
+      "prompt_tokens_last": 1043.0,
+      "n_stories": 16
+    },
+    "base:full-context": {
+      "violation_rate": 0.0703125,
+      "canon_capture": 0.0,
+      "on_premise": 1.0,
+      "restatement_rate": 0.4296875,
+      "prompt_tokens_last": 4674.3125,
+      "n_stories": 16
+    },
+    "base:rolling-summary": {
+      "violation_rate": 0.0625,
+      "canon_capture": 0.0,
+      "on_premise": 1.0,
+      "restatement_rate": 0.4453125,
+      "prompt_tokens_last": 518.6875,
+      "n_stories": 16
+    },
+    "base:canon-state": {
+      "violation_rate": 0.203125,
+      "canon_capture": 1.0,
+      "on_premise": 1.0,
+      "restatement_rate": 0.8515625,
+      "prompt_tokens_last": 420.25,
+      "n_stories": 16
+    },
+    "base:canon-hybrid": {
+      "violation_rate": 0.1171875,
+      "canon_capture": 1.0,
+      "on_premise": 1.0,
+      "restatement_rate": 0.609375,
+      "prompt_tokens_last": 1316.125,
+      "n_stories": 16
+    }
+  },
+  "comparisons": [
+    {
+      "comparison": "base:canon-state_vs_base:rolling-summary",
+      "primary": true,
+      "metric": "violation_rate",
+      "n_stories": 16,
+      "mean_delta": 0.140625,
+      "ci_bootstrap": [
+        0.0625,
+        0.2265625
+      ],
+      "p_raw": 0.009521484375,
+      "stories_a_better": 2,
+      "stories_b_better": 11,
+      "p_holm": 0.028564453125
+    },
+    {
+      "comparison": "base:canon-hybrid_vs_base:last-chapter",
+      "primary": false,
+      "metric": "violation_rate",
+      "n_stories": 16,
+      "mean_delta": 0.0859375,
+      "ci_bootstrap": [
+        0.03125,
+        0.140625
+      ],
+      "p_raw": 0.0234375,
+      "stories_a_better": 1,
+      "stories_b_better": 8,
+      "p_holm": 0.046875
+    },
+    {
+      "comparison": "base:canon-hybrid_vs_base:full-context",
+      "primary": false,
+      "metric": "violation_rate",
+      "n_stories": 16,
+      "mean_delta": 0.046875,
+      "ci_bootstrap": [
+        -0.03125,
+        0.125
+      ],
+      "p_raw": 0.35205078125,
+      "stories_a_better": 5,
+      "stories_b_better": 8,
+      "p_holm": 0.35205078125
+    }
+  ],
+  "title": "E2 on the laptop: seeded canon at 20 chapters",
+  "curve": {
+    "base:last-chapter": {
+      "5": 0.0234375,
+      "10": 0.03125,
+      "15": 0.03125,
+      "20": 0.03125
+    },
+    "base:full-context": {
+      "5": 0.046875,
+      "10": 0.0546875,
+      "15": 0.0703125,
+      "20": 0.0703125
+    },
+    "base:rolling-summary": {
+      "5": 0.03125,
+      "10": 0.046875,
+      "15": 0.0546875,
+      "20": 0.0625
+    },
+    "base:canon-state": {
+      "5": 0.046875,
+      "10": 0.09375,
+      "15": 0.15625,
+      "20": 0.203125
+    },
+    "base:canon-hybrid": {
+      "5": 0.0546875,
+      "10": 0.09375,
+      "15": 0.109375,
+      "20": 0.1171875
+    }
+  }
+}

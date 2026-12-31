@@ -1,0 +1,4400 @@
+{
+ "benchmark": "FlawedFictions (kahuja/flawed-fictions, main split)",
+ "model": "qwen4-35b-a3b",
+ "system": "vote",
+ "threshold": 0.4,
+ "argv": [
+  "dsg/bench/flawedfictions_graded.py",
+  "--host",
+  "http://127.0.0.1:9",
+  "--model",
+  "qwen4-35b-a3b",
+  "--system",
+  "vote",
+  "--out",
+  "audit/bench/qwen4-35b-a3b/flawedfictions_vote.json"
+ ],
+ "dev": {
+  "stories": 100,
+  "accuracy": 0.79,
+  "ceeval_full": 0.72,
+  "recall": 0.72,
+  "false_positive_rate": 0.14
+ },
+ "held_out": {
+  "stories": 314,
+  "accuracy": 0.8185,
+  "ceeval_full": 0.7707,
+  "recall": 0.7707,
+  "false_positive_rate": 0.1338
+ },
+ "all": {
+  "stories": 414,
+  "accuracy": 0.8116,
+  "ceeval_full": 0.7585,
+  "recall": 0.7585,
+  "false_positive_rate": 0.1353
+ },
+ "rows": [
+  {
+   "id": "flawed_fictions_0",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_1",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"I remember, indeed, that he lacked Barting's mustache.\""
+   ],
+   "contradicted_lines": [
+    "\"But I had in my pocket a photograph of Barting, which had been inclosed in the letter from his widow. It had been taken a week before his death, and was without a mustache.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_2",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_3",
+   "error": false,
+   "score": 0.8,
+   "error_lines": [
+    "\"Johnson knew no woman travelled north so fast, into the wilderness, and without a pack, at that, for diversion\""
+   ],
+   "contradicted_lines": [
+    "\"A few yards back, where the spring crossed the trail, there were tracks of a woman's shoepack.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_4",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_5",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_6",
+   "error": false,
+   "score": 1.0,
+   "error_lines": [
+    "\"such was the foolishness of the woman, and such the cunning and greed of the man.\""
+   ],
+   "contradicted_lines": [
+    "\"A poor workman and his wife were once almost starving. Every day the man gathered sticks and sold them, while the woman remained at home.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_7",
+   "error": true,
+   "score": 0.2,
+   "error_lines": [
+    "\"Have you got your big cat with you still?\"",
+    "\"Yes, that I have,\" said Halvor; \"she's lying at home under the stove, and what's more, she has now got seven kittens, far bigger and fiercer than she is herself.\""
+   ],
+   "contradicted_lines": [
+    "\"Once on a time there was a man up in Finnmark who had caught a great white bear\"",
+    "\"my bear can lie under the stove yonder\"",
+    "\"the white bear, who lay under the stove\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_8",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"I hope Also Ran picks up the pace,\" the boy said, watching anxiously as his chosen horse lagged behind."
+   ],
+   "contradicted_lines": [
+    "\"I want to bet on Sure Win,\" the boy said eagerly. \"There's nothing like the certainty of success.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_9",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Though my journey was short, the law remains clear on the rights of a father.\""
+   ],
+   "contradicted_lines": [
+    "\"Master Francis, son of Master Accorso of the city of Bologna, when he returned from England, where he had long sojourned, put this problem to the municipality of Bologna\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_10",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"And, in tones more musical than the earlier discord, she sang a sweet lullaby, a song of fairyland and of the island vale of Avalon, where the souls of heroes dwell.\""
+   ],
+   "contradicted_lines": [
+    "\"there was heard one day, in his father's castle, the sweetest music that mortals ever listened to.\"",
+    "\"every one was charmed with the delightful melody, and declared that only angels could make music so heavenly.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_11",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_12",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_13",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"So he came round to the door with the brown horse with the gentle gaze, and off they went as fast as before\""
+   ],
+   "contradicted_lines": [
+    "\"he whisked her up on to a large coalblack horse with fiery eyes, that stood at the door\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_14",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_15",
+   "error": false,
+   "score": 0.4,
+   "error_lines": [
+    "\"And the cock drew the waggon with the dead hen in it safely to the other side, and then began to draw the others who followed behind across too, but it was too much for him, the waggon turned over, and all tumbled into the water one on the top of another, and were drowned.\""
+   ],
+   "contradicted_lines": [
+    "\"six mice built a little waggon, on which to carry the poor hen to her grave, and when it was ready they harnessed themselves to it, and the cock drove.\"",
+    "\"But when the six mice had got upon this bridge, the straw slipped and fell into the water and they all tumbled in and were drowned.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_16",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"For even a woman of the literati, who has been born and brought up at the gates of ceremonial form, it is a difficult matter enough to die, but for a slave, the lowest of the low, who knew not the first thing of Ceremony, Righteousness, Truth or Devotion, what about her?\""
+   ],
+   "contradicted_lines": [
+    "\"Prince Ha had a slave who was a landed proprieter and lived in Yangju county.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_17",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"At last the Great Spirit, who always watched over the Indians, saw the respect this tribe had for all living things.\"",
+    "\"And for the first time, he saw a tribe that truly lived by his words. The Great Spirit was very pleased.\"",
+    "\"At the foot of the lake, a mass of ice was piled high over the shore, where lived these respectful Indians.\"",
+    "\"The Great Spirit had shielded these wise Indians, that they might continue to keep his world beautiful.\""
+   ],
+   "contradicted_lines": [
+    "\"A great many winters ago, there lived at the foot of a certain lake a tribe of wicked Indians. These Indians were so fierce, and warlike, and wasteful, they went about destroying everything.\"",
+    "\"They laid low a tract of beautiful forest trees, for no good purpose. They tore up shrubs and plants that gave them food and medicine. They shot their arrows into every bird or animal they saw, just for sport.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_18",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_19",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"While her humakin companion predictably stood up and stared at her with horror\""
+   ],
+   "contradicted_lines": [
+    "\"Mentally they were always bright, alert, and smiling; they always got their facts right, and never took a wrong turn or got lost.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_20",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_21",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Strong men they were, and leaves rustled from their feet into the valley as each strove to overcome the other.\""
+   ],
+   "contradicted_lines": [
+    "\"Vegetation there was none.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_22",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_23",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"rushed toward it, gave a great shout and struck it with his sword\""
+   ],
+   "contradicted_lines": [
+    "\"He constantly carried a long knife at his belt, and went thus armed\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_24",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_25",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_26",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"But the Magician closed the gates of the sepulchre behind him, and walked thoughtfully home. And as he approached his mansion, behold another Firefly darting and flashing in and out among the trees of the city park\""
+   ],
+   "contradicted_lines": [
+    "\"A certain Magician had retired for the sake of study to a cottage in a forest.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_27",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_28",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_29",
+   "error": true,
+   "score": 0.2,
+   "error_lines": [
+    "\"The stableboy came into the room to him and said: 'Sir, a shoe is wanting from your horse's left hind foot. Shall I take him to the blacksmith?'\""
+   ],
+   "contradicted_lines": [
+    "\"At noon he rested in a town. When he wanted to go on, the stableboy brought his horse, saying: 'A nail is wanting, sir, in the shoe of his left hind foot.'\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_30",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Pardon me, just a moment, Miss Backbay.\" Mr. Southend left the room, and in a few minutes he returned carrying a large volume, his fingers between the pages."
+   ],
+   "contradicted_lines": [
+    "\"the roominghouse conducted by Mrs. Edward Southend in Massachusetts Avenue, Boston.\" ... \"The woman, a middleaged, quietlooking little woman, glanced at the card and said: 'I am Mrs. Southend, Miss Backbay; come this way please.'\" ... \"I have my husband's dinner to prepare.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_31",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"he crew, and as he crew, up awoke the Dove.\""
+   ],
+   "contradicted_lines": [
+    "\"Once on a time the Cock, the Cuckoo, and the Blackcock bought a cow between them.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_32",
+   "error": true,
+   "score": 0.2,
+   "error_lines": [
+    "\"This was the news that came to Arthur as he lay engaged in battle around Sir Launcelot's castle of Benwick.\""
+   ],
+   "contradicted_lines": [
+    "\"So Sir Gawain lay healing of the grim wound which Sir Launcelot had given him, and there was peace between the two armies, when there came messengers from Britain bearing letters for King Arthur\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_33",
+   "error": true,
+   "score": 0.4,
+   "error_lines": [
+    "\"So the Indians say! And because the firstborn of earth were the twin spirits, the Good Mind and the Evil Mind, there has been a good and bad spirit born into every boy and girl who has come into the world since.\""
+   ],
+   "contradicted_lines": [
+    "\"As she looked into the face of the Good Mind, she said, 'You shall be called the Light One.' Then she looked into the face of his brother, and said, 'You shall be named the Dark One.'\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_34",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_35",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"But there was the hare away up in the tiptop of that willow tree!\""
+   ],
+   "contradicted_lines": [
+    "\"He sprang into a crotch of those branches. There he could sit and rest for a time.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_36",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_37",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"[Illustration: {So the four Brothers took their sticks in their hands, bade their Father goodbye, and passed out of the town gate.}]\""
+   ],
+   "contradicted_lines": [
+    "\"[Illustration: The Cat crept stealthily up to the topmost branch.]\"",
+    "and from the narrative establishing the story's world and characters:",
+    "\"It happened once that the Cat met Mr. Fox in the wood\"",
+    "\"the Cat, meekly.\"",
+    "\"a huntsman came along with four hounds\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_38",
+   "error": true,
+   "score": 0.6,
+   "error_lines": [
+    "\"He seemed to be heading towards one of the horses that had strayed a bit farther from the rest.\""
+   ],
+   "contradicted_lines": [
+    "\"At the time there was not even a domestic animal in the field.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_39",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_40",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"which struck Kwai as odd given her familiar face\""
+   ],
+   "contradicted_lines": [
+    "\"Kwai looked carefully at her, but did not recognize her. She was evidently a stranger, as there was no such person among the dancinggirls of the yamen.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_41",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_42",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"The Indian band had easily pushed open the unsecured doors and flooded into the house.\""
+   ],
+   "contradicted_lines": [
+    "\"Schuyler gathered his family in one of the upper rooms of his house, and giving orders that the doors and windows should be barred, fired a pistol from a topstory window, to alarm the neighborhood.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_43",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_44",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_45",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"though the atmosphere at the court had grown tense with rivalries, partly fueled by Sir Launcelot's aloof demeanor and his singular pursuit of personal glory.\""
+   ],
+   "contradicted_lines": [
+    "\"Gentle he was and ever the first to rejoice in the renown of another; and in the jousts, he would avoid encounter with the young and untried knight, letting him pass to gain glory if he might.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_46",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"The Rajah, seeing that his plan had failed, ceased his attempts to sow discord between the boys. The two friends, undisturbed by external plots, spent their days in joyful camaraderie, learning and exploring the vast lands around them.\""
+   ],
+   "contradicted_lines": [
+    "\"Thus the old woman sowed dissension in their hearts, and after a time, instead of being friends, they became bitter enemies.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_47",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"before nightfall he was on his way to a private hospital for nervous diseases, where rest and a total abstention from Scottishdialect stories is expected to restore him to his usual sane condition of mind in a short time.\""
+   ],
+   "contradicted_lines": [
+    "\"For him Ian Maclaren and Barrie spread their most tempting Scotch jawbreakers in vain; he had no desire for them. After fifteen years of negro dialect in every form in which Southern and Northern writers can serve it, any specialist in nervous disorders could have told the deacon that he was liable to have 'negromania'\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_48",
+   "error": true,
+   "score": 0.4,
+   "error_lines": [
+    "\"The next day passed without Jack realizing that the money was gone. It wasn't until the following day when one of the sporty friends approached him, asking pointedly about the money, that Jack reached into his pocket for the first time since that night.\""
+   ],
+   "contradicted_lines": [
+    "\"It was all very clear to him the next morning, when he found nothing in his pockets but the change from the fivedollar bill.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_49",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_50",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_51",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_52",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_53",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_54",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"They realized how they had isolated the old man despite his ability to manage his bowl.\""
+   ],
+   "contradicted_lines": [
+    "\"Then they brought him a wooden bowl for a few halfpence, out of which he had to eat.\" and \"Once, too, his trembling hands could not hold the bowl, and it fell to the ground and broke.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_55",
+   "error": true,
+   "score": 0.8,
+   "error_lines": [
+    "\"And a few days afterwards, a burgher came to borrow ten marks, at a usury of two, which your husband accepted without urging?\""
+   ],
+   "contradicted_lines": [
+    "\"The husband replied: I will have none of it, for my soul would be in danger of hell fire.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_56",
+   "error": true,
+   "score": 0.8,
+   "error_lines": [
+    "\"he sighed deeply for the poor harvest that had already plagued the land.\""
+   ],
+   "contradicted_lines": [
+    "\"The harvest had been blessed, and the fuller the ears of grain the lower they bowed their heads in reverent humility.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_57",
+   "error": true,
+   "score": 0.8,
+   "error_lines": [
+    "\"Outside, the neighbors who had gathered, drawn by the commotion, gasped in astonishment and later shared the tale across the village, adding to the legend of the King of the Cats.\""
+   ],
+   "contradicted_lines": [
+    "\"An old woman used to do the cooking, and there was no one else, unless we count her cat and their own dogs, within miles of them.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_58",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_59",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"And yonder stands my brother Hugh, Binnorie, O Binnorie;\""
+   ],
+   "contradicted_lines": [
+    "\"No, sister, I'll reach you no hand of mine, for I am the heir to all your land.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_60",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_61",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_62",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"As he approached the shore, Columbus was struck by the harshness of the landscape and the clear visibility across the barren land. He saw no signs of fruits of an unknown kind upon the trees which overhung the shores.\""
+   ],
+   "contradicted_lines": [
+    "\"As the day dawned he saw before him an island, several leagues in extent, and covered with trees like a continual orchard.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_63",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_64",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"In Paradise, when thou wert born in the first rose, beneath the Tree of Knowledge, thou receivedst a kiss, and thy name was given theethy name, Poetry.\""
+   ],
+   "contradicted_lines": [
+    "\"The bird perished in the flames; but from the red egg in the nest there fluttered aloft a new onethe one solitary Phoenix bird.\"",
+    "\"The Bird of Paradiserenewed each centuryborn in flame, ending in flame!\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_65",
+   "error": true,
+   "score": 0.4,
+   "error_lines": [
+    "\"Mr. Alderman Ptolemy Tortoise brought a smoked eel with him in a string bag.\""
+   ],
+   "contradicted_lines": [
+    "\"The Alderman, however, eats salad.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_66",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Suddenly he emerged from the forest into an old road, and there before him saw, clearly under the moonlight, the figure of a man, motionless in the gloom.\"",
+    "\"A moment later—it may have been an hour—the moon continued to shine brightly\""
+   ],
+   "contradicted_lines": [
+    "\"The night was pretty dark, with neither moon nor stars visible\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_67",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_68",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"It's so decent of you,\" began Arthur."
+   ],
+   "contradicted_lines": [
+    "\"It looks it, doesn't it?\" replied Archer, with a little embarrassed grin."
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_69",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"He beheld also the purity and suavity of the atmosphere, the crystal transparency of the sea, and the modest charm of the islet's scant vegetation. He beheld also fruits of an unknown kind upon the few trees which overhung the shores.\""
+   ],
+   "contradicted_lines": [
+    "\"As the day dawned he saw before him an island, several leagues in extent, and covered with trees like a continual orchard.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_70",
+   "error": true,
+   "score": 0.4,
+   "error_lines": [
+    "\"And at last there came the day, as anyone might have known, when PlashGoo shouldered his club and went down to look for the dwarf.\"",
+    "\"When PlashGoo descended to the plateau he cast his chimahalk down\""
+   ],
+   "contradicted_lines": [
+    "\"Now on the tops of the mountains above the house of PlashGoo, for PlashGoo lived in the plains, there dwelt the dwarf whose name was LrippityKang.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_71",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_72",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_73",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Master of all Masters, get out of your barnacle and put on your breeches.\""
+   ],
+   "contradicted_lines": [
+    "\"You must call them 'squibs and crackers,'\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_74",
+   "error": true,
+   "score": 0.4,
+   "error_lines": [
+    "\"On a table in the corridor lay the dead body of Burton Duff.\""
+   ],
+   "contradicted_lines": [
+    "\"So they pursued their journey jailward along the old road through the woods. Only once did Brower venture a turn of the head: just once, when he was in deep shadow and he knew that the other was in moonlight, he looked backward. His captor was Burton Duff, the jailer, as white as death and bearing upon his brow the livid mark of the iron bar.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_75",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_76",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"Of the pine tree upon which the money had been hung they made a shrine.\""
+   ],
+   "contradicted_lines": [
+    "\"But the gods had heard her prayer, and the tree suddenly turned into a twoheaded serpent which spit fire at the thief's approach.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_77",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"Among those lost was H. G. Griggs, junior partner of the Wells & Griggs Steel Co. He leaves a wife and infant son in this city.\""
+   ],
+   "contradicted_lines": [
+    "\"I understand they never saw or heard of each other until they met at dinner, Tuesday.\"",
+    "\"Well, they have my blessings. I fell in love with my Missus the same way, but we waited three months.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_78",
+   "error": true,
+   "score": 0.6,
+   "error_lines": [
+    "\"He thought of his own children, safe but scarred by the hardships they endured, and how they too deserved a future free from the cycle of vengeance.\""
+   ],
+   "contradicted_lines": [
+    "\"My wife died of a broken heart, my children of starvation.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_79",
+   "error": true,
+   "score": 0.8,
+   "error_lines": [
+    "\"jist then I think all the fire bells in Chicago commenced to ringin' all to onct.\"",
+    "\"he sed 'why you durned old green horn, you've called out the hull fire department of Chicago City.'\"",
+    "\"Wall I found out I'd arrested one of the post masters of Chicago City.\""
+   ],
+   "contradicted_lines": [
+    "\"ONE day in New York, I thot I'd rite a letter home.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_80",
+   "error": true,
+   "score": 0.4,
+   "error_lines": [
+    "\"The full moon rose suddenly at the exact spot where the sun had set.\""
+   ],
+   "contradicted_lines": [
+    "\"her companionlight, already kindled, shed a delicate ray across the bay to where the dull red disk of the sun was dipping its colors.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_81",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_82",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"I am resolved to give up my throne and all I possess to this man; for last night, unknown to me, he was willing to give up, not only his son's life but his own, and the lives of all his family, in order to save mine, and for my sake.\""
+   ],
+   "contradicted_lines": [
+    "\"Now the Rajah, who had heard every word of the interview, quickly returned to the spot where he had first heard the voice, and there awaited his servant's return.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_83",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"But the sprightly tailor gained his reward: for O'Donnell paid him handsomely for the trews, and never discovered that a few of the stitches were somewhat long.\""
+   ],
+   "contradicted_lines": [
+    "\"A Sprightly tailor was employed by the great Macdonald, in his castle at Saddell, in order to make the laird a pair of trews, used in olden time.\"",
+    "\"Macdonald had said to the tailor that if he would make the trews by night in the church he would get a handsome reward.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_84",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"The son brought the milk, put it down, and went back home, navigating through the crowded city.\"",
+    "\"The Brahman took the pearl, and went back home through the busy city streets, cursing the folly of his son.\""
+   ],
+   "contradicted_lines": [
+    "\"Now in a certain place there lived a Brahman named Haridatta. He was a farmer, but poor was the return his labour brought him.\"",
+    "\"Suddenly he saw a great hooded snake creeping out of an anthill near at hand.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_85",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_86",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_87",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_88",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_89",
+   "error": false,
+   "score": 1.0,
+   "error_lines": [
+    "\"How did you get such big big hips?\""
+   ],
+   "contradicted_lines": [
+    "In came a pair of huge huge hips, and sat down on the thin thin thighs;"
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_90",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"Always shall you hunt for little worms, the size of the cake you made for me.\"",
+    "\"boring in the bark for _little_ worms.\""
+   ],
+   "contradicted_lines": [
+    "\"She saw that it was too large to give away.\"",
+    "\"it was larger than the first.\"",
+    "\"yet when baked it was larger than both the others.\"",
+    "\"Each was too large to give away.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_91",
+   "error": false,
+   "score": 0.4,
+   "error_lines": [
+    "\"the thought has some connection with the sunbeam, with the bird, and with the scent of violets, which grow luxuriantly in spring at the foot of the wall\""
+   ],
+   "contradicted_lines": [
+    "\"It is autumn.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_92",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"the heart of O Botaru San was comforted.\""
+   ],
+   "contradicted_lines": [
+    "\"Shizoku of Matsui loved a maiden called KenneiBotaru, for she was bright and sparkling.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_93",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_94",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_95",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Then he sat down on a rock and cried, and as he was sitting there, the Termite Queen, whose life he had saved, came up with five thousand termites, and it was not long before the little creatures had found all the pearls and laid them in a heap.\""
+   ],
+   "contradicted_lines": [
+    "\"The two Princes wanted to disturb it, to see how the little ants crept away, carrying their eggs. But the Blockhead said: 'Leave the little creatures alone; I will not allow you to disturb them.'\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_96",
+   "error": false,
+   "score": 0.4,
+   "error_lines": [
+    "\"But Foxywoxy had made two bites at Cockylocky, and when the first snap only hurt Cockylocky, but didn't kill him, he called out to Hennypenny.\""
+   ],
+   "contradicted_lines": [
+    "\"Then Cockylocky strutted down into the cave and he hadn't gone far when 'Snap, Hrumph!' went Foxywoxy and Cockylocky was thrown alongside of Turkeylurkey, Gooseypoosey and Duckydaddles.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_97",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_98",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_100",
+   "error": false,
+   "score": 0.6,
+   "error_lines": [
+    "\"Yet this man used to enter his room, and close the door at two o'clock daily, and come out after seven minutes (you may believe me or not); but, during those seven minutes, he went to Mecca, said his prayers in the holy Mosque there, and returned!\""
+   ],
+   "contradicted_lines": [
+    "\"This he did every Friday; I have seen it with my own eyes!\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_99",
+   "error": true,
+   "score": 0.6,
+   "error_lines": [
+    "\"But that other was all worn out in the unpleasant retreat, and could no longer contain himself.\""
+   ],
+   "contradicted_lines": [
+    "\"After much persuasion he took him away to a most pleasant place; and there they stayed quietly for a fortnight.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_101",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_102",
+   "error": true,
+   "score": 0.8,
+   "error_lines": [
+    "\"Though the town grew more slowly due to the absence of a railroad, the odour of its modest prosperity had been wafted afar, and the nostrils of the Israelite knew it.\""
+   ],
+   "contradicted_lines": [
+    "\"And because there was coal the railroad ran a spur to collect it; and because there was a railroad cowmen came in with their beeves and sheepmen with their mutton and wool.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_103",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Her parents wept, and despite their usual indifference, could not be consoled\""
+   ],
+   "contradicted_lines": [
+    "\"The husband pitied her and treated her very kindly\"",
+    "\"Then was his wife much overjoyed and she took the little creature to her bosom and cared for her.\"",
+    "\"Lovelier grew the Moon Child every year and much she rejoiced the hearts of her foster parents.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_104",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_105",
+   "error": false,
+   "score": 1.0,
+   "error_lines": [
+    "\"Colonel Ellsworth's Zouaves, on the evening of May 23, were sent with a considerable force to occupy the heights overlooking Washington and Alexandria, on the banks of the Potomac, opposite the national capital.\""
+   ],
+   "contradicted_lines": [
+    "\"Now, being commissioned a second lieutenant in the United States Army, he went to New York and organized from the firemen of that city a similar regiment, known as the Eleventh New York.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_106",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_107",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_108",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"she went up her teenytiny stairs to her teenytiny bed, and put the large bone into a teenytiny cupboard.\""
+   ],
+   "contradicted_lines": [
+    "\"she saw a teenytiny bone on a teenytiny grave\" and \"So the teenytiny woman put the teenytiny bone into her teenytiny pocket, and went home to her teenytiny house.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_109",
+   "error": true,
+   "score": 0.8,
+   "error_lines": [
+    "\"Quickly the fortyeight men accepted. What man wouldn't?\""
+   ],
+   "contradicted_lines": [
+    "\"That left just twentyeight men available for husbandstwentyeight to two hundred and eightyone girls.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_110",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_111",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Master of all masters, get out of your barnacle and put on your leg covers.\""
+   ],
+   "contradicted_lines": [
+    "\"You must call them 'squibs and crackers.'\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_112",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"With her newfound wealth, she returned to her small bed in the shelter, now able to live without the fear of losing even that humble comfort.\""
+   ],
+   "contradicted_lines": [
+    "\"She was so poor that she no longer had any little room to live in, or bed to sleep in.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_113",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Induce him to leave the cityhe must leave New York, if only for a year.\""
+   ],
+   "contradicted_lines": [
+    "\"It was on a Monday morning in August that Miss Backbay climbed the brownstone steps to the roominghouse conducted by Mrs. Edward Southend in Massachusetts Avenue, Boston.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_114",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"When Dicky Duck reached the barnyard he told all the fowl about the strange animal he had seen, called an Eatyoup, and that, while he had a very weak voice, he was almost as large as big Rover, the dog.\""
+   ],
+   "contradicted_lines": [
+    "\"Mr. Fox had hidden himself well under the bushes now. Not even the tip of his nose could be seen and he made his voice sound very weak, as if he were a very small animal.\"",
+    "\"Dicky Duck by this time was very brave, for what had he to fear from so small a creature as the Eatyoup.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_115",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_116",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_117",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"The fat letter with the London postmark absorbed him.\""
+   ],
+   "contradicted_lines": [
+    "\"It was a fat letter, addressed in feminine handwriting, and its original postmark was Washington, D. C., U. S. A.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_118",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_119",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_120",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_121",
+   "error": true,
+   "score": 0.4,
+   "error_lines": [
+    "\"The scheming shoemaker liked the thought very well.\""
+   ],
+   "contradicted_lines": [
+    "\"There was once a shoemaker who worked very hard and was honest.\"",
+    "\"His heart was light in spite of his troubles, for his conscience was clear.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_122",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_123",
+   "error": true,
+   "score": 0.4,
+   "error_lines": [
+    "\"I come from the forest. I have found all the wild beasts more gentle than you, for you have filled my life with peace and happiness, unlike the wild beasts I faced. Indeed it is you who have uplifted me.\""
+   ],
+   "contradicted_lines": [
+    "\"he had a wife who caused him much trouble.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_124",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_125",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Strong men they were, and grass rustled under their feet as each strove to overcome the other.\""
+   ],
+   "contradicted_lines": [
+    "\"Vegetation there was none.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_126",
+   "error": false,
+   "score": 1.0,
+   "error_lines": [
+    "\"How did you get such big big hips?\""
+   ],
+   "contradicted_lines": [
+    "In came a pair of huge huge hips, and sat down on the thin thin thighs;"
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_127",
+   "error": true,
+   "score": 0.2,
+   "error_lines": [
+    "\"Many had caught up just last month at a smaller gathering, yet the excitement of the annual dinner brought a special joy.\""
+   ],
+   "contradicted_lines": [
+    "\"this yearly gathering was their only chance to meet and shake hands generally, as during the rest of the year they would be scattered through the columns of the dailies and the comic weeklies, and their meetings would be chance ones.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_128",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_129",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"It happened that Jimmie and Susie Cottontail were not at all sure they would enjoy Mr. Fox's dinner, and they had run over to the farm on the hill to have a dinner of some garden stuff of which they were fond.\""
+   ],
+   "contradicted_lines": [
+    "\"You may be sure that no one ate any dinner that day. They all saved their appetites for Mr. Fox's nighttime feast\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_130",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_131",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"The coal slipped after her, hissed when she got into the water, and breathed her last.\""
+   ],
+   "contradicted_lines": [
+    "\"The straw therefore stretched itself from one bank to the other\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_132",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Why didst thou fail to come at dawn?\""
+   ],
+   "contradicted_lines": [
+    "\"An hour before sunset meet me here.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_133",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_134",
+   "error": true,
+   "score": 0.4,
+   "error_lines": [
+    "\"Thet,\" said he, \"is the local priest makin' his weekly visit to th' old ladies.\""
+   ],
+   "contradicted_lines": [
+    "\"The quarterly visits of the itinerant preacher who deals out the gospel in that region, and my occasional trips up there, constitute the only chances they have of mingling with the outside world\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_135",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_136",
+   "error": false,
+   "score": 1.0,
+   "error_lines": [
+    "\"In came a small, small neck, and sat down on the broad, broad shoulders!\""
+   ],
+   "contradicted_lines": [
+    "\"In came a pair of huge, huge hands, and sat down on the small, small arms!\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_137",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_138",
+   "error": true,
+   "score": 0.6,
+   "error_lines": [
+    "\"Such was the life and death of the great Professor de Laix, a man for whom someday almost came, yet whose partial revelations had already illuminated many.\""
+   ],
+   "contradicted_lines": [
+    "\"new generations were born and millions of hopeful readers mingled their own dust with that of the earth without the benefit of even a phrase of Professor de Laix' wisdom.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_139",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_140",
+   "error": true,
+   "score": 0.8,
+   "error_lines": [
+    "\"She leaned forward over the reflective surface of a nearby fountain to see her reflection, but her image was broken by the rippling water.\""
+   ],
+   "contradicted_lines": [
+    "\"They sat on a stone on a promontory that ran out into the lake, and the waves splashed at their feet.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_141",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_142",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_143",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_144",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Clung tightly to the haste of her stout body.\""
+   ],
+   "contradicted_lines": [
+    "\"hung upon her tall, thin body\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_145",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Now, when the teenytiny woman got home to her spacious house, she was a teenytiny tired; so she went up her wide stairs to her teenytiny bed\""
+   ],
+   "contradicted_lines": [
+    "\"There was once upon a time a teenytiny woman who lived in a teenytiny house in a teenytiny village.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_146",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"the boy sat down in the ample shade of a large, leafy jungle tree. The vulture, lighting on one of the lush branches above the boy\""
+   ],
+   "contradicted_lines": [
+    "\"A young boy was playing in the desert with a bow and arrow he had made\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_147",
+   "error": true,
+   "score": 0.6,
+   "error_lines": [
+    "\"His actions carried a heavier weight, recognizing the evident stewardship the natives had over this lush land.\""
+   ],
+   "contradicted_lines": [
+    "\"Though apparently uncultivated it was populous, for the inhabitants were seen issuing from all parts of the woods and running to the shore.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_148",
+   "error": true,
+   "score": 0.4,
+   "error_lines": [
+    "\"He regularly received his rations from the commissary, like any enlisted man.\""
+   ],
+   "contradicted_lines": [
+    "\"He would not allow any one to carry or even to handle him, except this soldier, nor would he ever receive his food from any other person's hands.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_149",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_150",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_151",
+   "error": true,
+   "score": 0.2,
+   "error_lines": [
+    "\"O Faith, that seeks thy unblemished cross of grace!\""
+   ],
+   "contradicted_lines": [
+    "\"Grey rocks amidst eternity     There stands an old and frail calvaire\"",
+    "\"And now the Christ is marred and pale;     The rain has washed away the blood       That ran once on its brow and side,       And in its feet the seams are wide.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_152",
+   "error": true,
+   "score": 0.2,
+   "error_lines": [
+    "\"And thus, while the capture did not significantly alter the broader strategic landscape, one of the important forts, useful for local control, fell into the hands of the patriots.\""
+   ],
+   "contradicted_lines": [
+    "\"Their situation on Lake Champlain gave them the command of the main route into Canada so that the possession of them would be allimportant in case of hostilities.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_153",
+   "error": false,
+   "score": 0.4,
+   "error_lines": [
+    "\"Hasten your return to Itsuku and build there a temple to do her honor.\""
+   ],
+   "contradicted_lines": [
+    "\"Go thou to the Mikado and request that he build for me a temple at Miyajima; then will I protect the Mikado's land forever and ever.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_154",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_155",
+   "error": true,
+   "score": 0.8,
+   "error_lines": [
+    "\"The moonlight shone upon her, bathing her in silvery light, beneath the urban skyline, with snowcapped Fuji above the clouds, calm and serene.\""
+   ],
+   "contradicted_lines": [
+    "\"She bore it to a little bamboo house beside a bamboo tree, and there it received a loving welcome.\"",
+    "\"She tarried long at the window of the little bamboo house among the trees and flowers.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_156",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"she snatched up the little morsel of the cream that was left, and threw it at the fox as he ran off\""
+   ],
+   "contradicted_lines": [
+    "\"while she was away the Fox crept into the churn and ate up the cream\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_157",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_158",
+   "error": true,
+   "score": 0.8,
+   "error_lines": [
+    "\"Master of all Masters, get out of your bed and put on your squibs and crackers.\""
+   ],
+   "contradicted_lines": [
+    "\"No, that's my 'barnacle.'\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_159",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Mr. Robinson, the Speaker, thanked him publicly in eloquent words for his services to the country and his continued commitment to his military role.\""
+   ],
+   "contradicted_lines": [
+    "\"Washington as soon as Fort Duquesne had fallen hurried home, resigned his commission, and was married.\" and \"He had left the army with a wellearned fame\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_160",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_161",
+   "error": true,
+   "score": 0.2,
+   "error_lines": [
+    "\"They swayed and twisted upon the edge of the hill, now one gaining the advantage, now the other.\""
+   ],
+   "contradicted_lines": [
+    "\"On a lofty mountain that hung toppling above an inkblack sea stood a dwelling built of stone.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_162",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_163",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_164",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Weigh the anchor, you dogs, and be quick about it! Luff, you idiot, luff!\""
+   ],
+   "contradicted_lines": [
+    "\"The anchor had been weighed this halfhour, and the figures put down in the log; for Captain Bliffton was not a man to put off doing anything that lay in the day's watch.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_165",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_166",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_167",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"that stiletto was never found until he told where to look for it that night in the smokingroom.\""
+   ],
+   "contradicted_lines": [
+    "\"The only clue found to the murderer was a bloodstained stiletto which was discovered between the Old and the New Testaments in a big family Bible on a high shelf in the library of the murdered man's summer home.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_168",
+   "error": true,
+   "score": 0.4,
+   "error_lines": [
+    "\"Sir Mordred, on his part, had heard of their sailing, and despite his failed attempt to convince the lords of Arthur's death, he hasted to get together a great army.\""
+   ],
+   "contradicted_lines": [
+    "\"it had been no hard task for Sir Mordred to call the lords to a Parliament and persuade them to make him king.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_169",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Without the incident of the cherry theft, there was less need for Messer Azzolino's direct intervention in minor disputes among the villagers.\""
+   ],
+   "contradicted_lines": [
+    "\"It was in his [144] time that a certain peasant charged a neighbour with having stolen his cherries.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_170",
+   "error": true,
+   "score": 0.8,
+   "error_lines": [
+    "\"The daughter, having decided immediately, chose the man who could shoot with his bow any living thing, as she found his skill to be the most impressive and potentially the most useful.\""
+   ],
+   "contradicted_lines": [
+    "\"I will tell you tomorrow,\" said the girl."
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_171",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_172",
+   "error": true,
+   "score": 0.6,
+   "error_lines": [
+    "\"Instead of this, the dogs, not trained for hunting and unfamiliar with hares, wandered around curiously, sniffing the ground.\""
+   ],
+   "contradicted_lines": [
+    "\"Now up to this time, the rabbits and hares had been so hunted with the aid of dogs, that there was hardly a chance of any of them surviving the cruel slaughter.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_173",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_174",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Though no temple marks the spot where this took place, the Bunjara's story and his regret are often mentioned among the villagers, and a simple stone marks where the faithful dog fell.\""
+   ],
+   "contradicted_lines": [
+    "\"About eleven miles from Raipur, near the village of Jagasar, is a temple built to the memory of a faithful dog of the Bunjara species, and this is the story of how it came to be built.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_175",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_176",
+   "error": true,
+   "score": 0.4,
+   "error_lines": [
+    "\"The second task was to fetch out of the lake the key of the King's Daughter's bedchamber. When Simpleton came to the lake, the ducks which he and his brothers had agreed to protect, swam up to him, dived down, and brought the key out of the water.\""
+   ],
+   "contradicted_lines": [
+    "\"The two brothers wanted to catch a couple and roast them, but Simpleton would not permit it, and said, 'Leave the creatures in peace. I will not suffer you to kill them.'\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_177",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"although the shoemaker continued to struggle, he managed to maintain his business with the skills he possessed\""
+   ],
+   "contradicted_lines": [
+    "\"so that he was soon again in comfortable circumstances, and became a welltodo man\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_178",
+   "error": true,
+   "score": 0.8,
+   "error_lines": [
+    "\"She was indeed the only Princess he had ever encountered\""
+   ],
+   "contradicted_lines": [
+    "\"There were plenty of Princesses, but he could not find out if they were true Princesses. In every case there was some little defect, which showed the genuine article was not yet found.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_179",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"Everybody was happy that Little Red Riding Hood had escaped the wolf. Then Little Red Riding Hood's father carried her home and they lived happily ever after.\""
+   ],
+   "contradicted_lines": [
+    "\"At the further end of the wood was another pretty cottage and in it lived her grandmother.\"",
+    "\"He made one jump at her, but she jumped out of bed into a closet.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_180",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"The laughter emerged from the absurdity of my situation and the joy of your discovery.\""
+   ],
+   "contradicted_lines": [
+    "\"It is often told that in the days of the Koryo Dynasty (A.D. 9181392), when an examination was to be held, a certain scholar came from a fardistant part of the country to take part. Once on his journey the day was drawing to a close, and he found himself among the mountains.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_181",
+   "error": true,
+   "score": 0.6,
+   "error_lines": [
+    "\"And when the strawberries ripen through natural processes, they give the juicy, fragrant fruit to the Iroquois children as they gather the spring flowers in the woods.\""
+   ],
+   "contradicted_lines": [
+    "\"They painted the luscious berry, and bade it ripen.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_182",
+   "error": true,
+   "score": 0.4,
+   "error_lines": [
+    "\"He, often overlooked by his own people, to be laughed at by a mere country maiden who would not even speak to him!\""
+   ],
+   "contradicted_lines": [
+    "\"Men vied with each other to do him honor, bowing low before him as he passed and saying 'Behold Ota Dakwan, the Daimio!'\" and \"Honors crowded thick upon him\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_183",
+   "error": true,
+   "score": 0.2,
+   "error_lines": [
+    "\"One had survived, but, when he had declared to them that the heaven they now saw was a new heaven, fresh, as it were, from the shop, and that the former heaven had been trodden in of beasts; when he asserted that a wormheaven is not eternal—that only the universal heaven is, perhaps, eternal—then they saw clearly that his mind had become deranged.\""
+   ],
+   "contradicted_lines": [
+    "\"Those who were not stamped upon had died of fright, and those who were not killed by fright had died of a broken heart. The remainder committed suicide. Without a heaven, and already lacking any semblance of satisfaction, what was life?\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_184",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"And so I ask of the commune of Florence that the possessions of my sons come under my keeping, that is the possessions of my scholars.\"",
+    "\"May it please the commune of Florence, now that I have returned, to make me once more master and father, in obedience to the law which treats of the father of a family.\""
+   ],
+   "contradicted_lines": [
+    "\"Master Francis, son of Master Accorso of the city of Bologna, when he returned from England, where he had long sojourned, put this problem to the municipality of Bologna\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_185",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_186",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_187",
+   "error": true,
+   "score": 0.8,
+   "error_lines": [
+    "\"Mankind, who for so many generations had dreamed and poetized about an eternal spring, now went to meet their last days through an eternal spring.\""
+   ],
+   "contradicted_lines": [
+    "\"But the good God said to himself: 'Hereafter it shall always drizzle. The clouds shall never clear; the mist never lift, the sun never shine more. It shall be dark and gray to the end of time.'\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_188",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_189",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_190",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_191",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"He resolved to go to him, believing that he would be his last resort given his lack of any family ties.\""
+   ],
+   "contradicted_lines": [
+    "\"had no sons to whom to leave his estate, although indeed he had heirs of his own kin.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_192",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Brower's hand instinctively moving to the grip of the pistol at his belt\"",
+    "\"Orrin Brower felt the weight of the pistol against his side but chose not to draw it\""
+   ],
+   "contradicted_lines": [
+    "\"The jailer being unarmed, Brower got no weapon with which to defend his recovered liberty.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_193",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Presently they reached the top of the mountain, and Baucis and Philemon saw all the country round, with villages and people, sinking into a marsh; while their own brick cottage alone was left standing.\"",
+    "\"The solid brick walls became a facade with marble columns. The tiled roof transformed into a structure of golden tiles.\""
+   ],
+   "contradicted_lines": [
+    "\"They had lived all their lives in a tiny cottage of wattles, thatched with straw, cheerful and content in spite of their poverty.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_194",
+   "error": true,
+   "score": 0.4,
+   "error_lines": [
+    "\"The sins that interest me need a bit of sunlight once in a while in order to flourish.\""
+   ],
+   "contradicted_lines": [
+    "\"Statistics show that the greatest number of crimes are committed in the autumn, when the days are dismal, the sky is gray, and the earth is enveloped in rain and mist.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_195",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Then entering a neighboring village, Saint Cuthbert and his attendants gave the other half to a peasant to cook\""
+   ],
+   "contradicted_lines": [
+    "\"He took with him a young lad as his only attendant.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_196",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Then the Evil One appeared before the Spirit of Creation, who was still in the heavens\""
+   ],
+   "contradicted_lines": [
+    "\"When the Spirit of Creation had finished his work, he came down from Heaven and gazed upon what he had done.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_197",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_198",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_199",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"He will come too near the horse's hoof, and, full of anger, I shall call to my wife, 'Take the baby; take him!'\""
+   ],
+   "contradicted_lines": [
+    "\"When the mares have foaled, I shall have plenty of horses; and when I sell them, plenty of gold. With that gold I shall get a house with four wings.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_200",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_201",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_202",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_203",
+   "error": false,
+   "score": 1.0,
+   "error_lines": [
+    "\"It was a large and wellordered mansion, and was occupied by his children for many years after his death.\"",
+    "\"From the fumes all the people of the place died, leaving no one behind to represent the family. Others who entered the house died also, so that the place became cursed, and was left in desolation.\""
+   ],
+   "contradicted_lines": [
+    "\"It was a large and wellordered mansion, and was occupied by his children for many years after his death.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_204",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_205",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Launcelot was one of the knights sent though not as the chief, reflecting his respected but not dominant role among the knights.\""
+   ],
+   "contradicted_lines": [
+    "\"King Arthur gathered into his Order of the Round Table knights whose peers shall never be found in any age; and foremost amongst them all was Sir Launcelot du Lac.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_206",
+   "error": true,
+   "score": 0.4,
+   "error_lines": [
+    "\"Without a word he turned and rushed forth madly through the city and the gate, over the fields into the park.\""
+   ],
+   "contradicted_lines": [
+    "\"One day as he wandered through the wood he saw an ancient oak tree, trembling and about to fall.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_207",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"The coon watched, until he saw that the fox was resting uncomfortably on the rocks, his eyes weary from the constant vigilance.\""
+   ],
+   "contradicted_lines": [
+    "\"The fox lay down on the soft pine needles and waited for the coon to come down.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_208",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_209",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_210",
+   "error": false,
+   "score": 0.6,
+   "error_lines": [
+    "\"Have you got your big cat with you still?\" \"Yes, that I have,\" said Halvor; \"she's lying at home under the stove, and what's more, she has now got seven kittens, far bigger and fiercer than she is herself.\""
+   ],
+   "contradicted_lines": [
+    "Once on a time there was a man up in Finnmark who had caught a great white bear, which he was going to take to the King of Denmark."
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_211",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"My children are forty years old.\"",
+    "\"Three pitched battles have I fought.\""
+   ],
+   "contradicted_lines": [
+    "\"The Count's son was already full forty years old.\"",
+    "\"The enemy came up for battle. The Count defeated them, and delivered the city.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_212",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_213",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_214",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_215",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"despite the local availability of specialists, it was decided he would benefit from a more focused environment\""
+   ],
+   "contradicted_lines": [
+    "\"West Hartford does not employ specialists, and so the stroke came unheralded, with all the suddenness of apoplexy.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_216",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_217",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Just then a café employee called out, 'Last call for orders!'\" and \"And before I could get the inventor's address he had left the café.\""
+   ],
+   "contradicted_lines": [
+    "\"The man in the seat next to mewe were on the elevatedsaid: 'I'll do away with all those accidents soon.'\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_218",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_219",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_220",
+   "error": true,
+   "score": 0.8,
+   "error_lines": [
+    "\"She glanced around at the unfamiliar walls adorned with a new, bright wallpaper that she did not recognize from the day before\""
+   ],
+   "contradicted_lines": [
+    "\"as if she were trying to remember for certain whether this was the same wallpaper, the same window she had seen last night before Warner switched off the light\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_221",
+   "error": true,
+   "score": 0.6,
+   "error_lines": [
+    "\"He returned from the meeting in a troubled mood to his castle\"",
+    "\"what had happened while he was away at the council meeting\""
+   ],
+   "contradicted_lines": [
+    "\"One day Llewelyn went to the chase and blew his horn in front of his castle.\"",
+    "\"He had little sport that day because Gellert was not there, the swiftest and boldest of his hounds.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_222",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_223",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"After seriously considering it for several years,\" said Kitchener, \"you still wish to marry?\""
+   ],
+   "contradicted_lines": [
+    "\"The year passed.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_224",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_225",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Guess that's my train; s'pose I'll be headin' to New York now; goodbye; hope to see you all soon, maybe even in New York, if you kin, ev'ry one of ye\""
+   ],
+   "contradicted_lines": [
+    "\"some of you folks have made it purty warm fer me since I've bin here in New York\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_226",
+   "error": true,
+   "score": 0.2,
+   "error_lines": [
+    "\"The president had turned his back toward her, aware of the curious glances from a couple of workers passing by the open office door.\""
+   ],
+   "contradicted_lines": [
+    "\"The hush of Saturday afternoon had settled over the deserted works. Instead of the rumble of trucks, the tattoo of steam hammers, and the shrill of signal whistles, a fly droned at the window screen and birds twittered from the eaves.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_227",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"On this occasion, he descended briefly among the Confederate lines, stirring a commotion before realizing his error and returning to the Union side.\""
+   ],
+   "contradicted_lines": [
+    "\"In what way he distinguished the two hostile armies so accurately that he was never once known to mistake the gray for the blue, no one can tell. But so it was, that he was never known to alight save in his own camp, and amongst his own men.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_228",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_229",
+   "error": false,
+   "score": 1.0,
+   "error_lines": [
+    "\"the boat sank, carrying the stubborn but now toolaterepentant travelers, together with their screaming wives and virgin daughters, to the very bottom of the sea.\""
+   ],
+   "contradicted_lines": [
+    "\"Once upon a time a dozen or so curious travelers rented a boat for a cruise out to an enchanted island\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_230",
+   "error": false,
+   "score": 0.4,
+   "error_lines": [
+    "\"Next, the deerskin cords that bound the sling shots were cut in two\"",
+    "\"Their bows had no strings; their arrows, no wings; their slings, no cords.\""
+   ],
+   "contradicted_lines": [
+    "\"The chiefs painted their bodies, donned their war shirts, sharpened their tomahawks, tipped their arrows, and tightened their bowstrings.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_231",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"Herein he showed his great liberality, which was greater in him than in any other knight.\""
+   ],
+   "contradicted_lines": [
+    "\"Riccar Loghercio descended from his steed, and mounted on a mule, and the Count said: What does this mean, Riccar? Messer, I wish to show that I am good neither for pursuit nor for flight.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_232",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_233",
+   "error": false,
+   "score": 0.4,
+   "error_lines": [
+    "\"He was fresh and strong, for he had been riding all day.\""
+   ],
+   "contradicted_lines": [
+    "\"A hound was chasing a hare through the woods.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_234",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_235",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_236",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_237",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_238",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"At the end of the ten years, a king's son heard of the castle and the enchanted princess who lay asleep there and determined to rescue her.\""
+   ],
+   "contradicted_lines": [
+    "\"her gift should be that the princess should not really die, but only fall into a deep sleep, which should last for a hundred years, and at the end of that time she should be awakened by a king's son.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_239",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Because, answered the superintendent, a flood of wild geese has rained upon the land, and although the crops are untouched, I fear they may be blamed without cause.\""
+   ],
+   "contradicted_lines": [
+    "\"On a certain year a large flock of wild geese descended on its fields and devoured first the corn, and then the green blades.\"",
+    "\"this year the nuns will have to fast continually, for there will be no food.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_240",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_241",
+   "error": true,
+   "score": 0.8,
+   "error_lines": [
+    "\"When the knight had drained it of its bitter contents, instead of returning the horn, he thrust it into his bosom, and rode hastily away.\""
+   ],
+   "contradicted_lines": [
+    "\"bearing in his outstretched hand a large drinkinghorn richly ornamented with gold and precious jewels, and full of the most delicious, unknown beverage.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_242",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"The inhabitants, still distant and engaged in their own routines, hardly took notice of these formalities, leaving Columbus and his men to proceed without interference.\""
+   ],
+   "contradicted_lines": [
+    "\"Though apparently uncultivated it was populous, for the inhabitants were seen issuing from all parts of the woods and running to the shore. They were perfectly naked, and, as they stood gazing at the ships, appeared by their attitudes and gestures to be lost in astonishment.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_243",
+   "error": true,
+   "score": 0.8,
+   "error_lines": [
+    "\"they not only kept the house in their possession but also managed to enhance their father's other holdings, increasing their wealth substantially.\""
+   ],
+   "contradicted_lines": [
+    "\"There was once a man who had three sons, and nothing else in the world but the house in which he lived.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_244",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"First, they carefully slid off the table to the ground, making their way towards the brook.\""
+   ],
+   "contradicted_lines": [
+    "\"When she was emptying the beans into the pan, one dropped without her observing it, and lay on the ground beside a straw, and soon afterwards a burning coal from the fire leapt down to the two.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_245",
+   "error": false,
+   "score": 0.4,
+   "error_lines": [
+    "\"Its beam had ceased to play on the battleship and was lifting swiftly toward him.\""
+   ],
+   "contradicted_lines": [
+    "\"The central searchlight of the fortress was playing on a French cruiser which had crept up recklessly close to the fort and was pouring shells in rapid salvos up into the battlements on the hill.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_246",
+   "error": true,
+   "score": 0.8,
+   "error_lines": [
+    "\"He, who had never suspected her, was now a victim!\""
+   ],
+   "contradicted_lines": [
+    "\"She was a thief, and he knew it. He had followed her in her travels, where she posed as a saleswoman.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_247",
+   "error": true,
+   "score": 0.8,
+   "error_lines": [
+    "\"He continued to dwell in the shrine on the hilltop, using his wealth to further aid his people, and his people were grateful to him, and made him many offerings.\""
+   ],
+   "contradicted_lines": [
+    "\"Of all the poor people of the village, he was the very poorest, for he gave away nearly all that was given to him; and he was often hungry.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_248",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_249",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"The Icebergs, recalling their past encounters, felt the warmth creeping into their cores, causing them to hesitate as they approached the ship.\""
+   ],
+   "contradicted_lines": [
+    "\"The Icebergs believed old North Wind, for they had never been away from North Pole Land and did not know anything about the warm South Wind, or how warm and melting Mr. Sun could be.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_250",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Upon hearing the news of the princess's sensitivity to the pea, the prince hastened his return from his travels, eager to meet the one who had proven herself to be a real princess.\""
+   ],
+   "contradicted_lines": [
+    "\"So at last he had to come home again, and he was very sad because he wanted a real princess so badly.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_251",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_252",
+   "error": true,
+   "score": 0.8,
+   "error_lines": [
+    "\"The two men, keeping a steady pace on foot, managed to stay a short distance behind him, giving him occasional friendly 'chaff' or encouragement, as the spirit moved them.\""
+   ],
+   "contradicted_lines": [
+    "\"He set out at once, the man with whom he had made the bet—whose name is not remembered—accompanied by Barham Wise, a linen draper, and Hamerson Burns, a photographer, I think, following in a light cart or wagon.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_253",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"He told her that he had once fought on her side, and was now hiding from the soldiers of the 'Blue Rose.'\""
+   ],
+   "contradicted_lines": [
+    "\"Then the other gentleman tore a red rose from another bush, and said: 'Let him who will stand by me pluck a red rose, and wear it as his badge.'\"",
+    "\"The leaders of the 'Red Rose' sided with King Henry the Sixth and his wife, Queen Margaret, who were fighting for the English throne.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_254",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_255",
+   "error": true,
+   "score": 0.6,
+   "error_lines": [
+    "\"Some time after this the farmer expressed a wish to go and visit his daughter.\""
+   ],
+   "contradicted_lines": [
+    "\"A daughter was once born to a Brahmin and his wife, and from the day of its birth a dog came daily and laid down in the house.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_256",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_257",
+   "error": true,
+   "score": 0.6,
+   "error_lines": [
+    "\"The woman feverishly put back the loose masses of brown hair from her serene face.\""
+   ],
+   "contradicted_lines": [
+    "\"Her eyes were bright with fever; her face, once beautiful, was thin and pain drawn.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_258",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_259",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_260",
+   "error": true,
+   "score": 0.2,
+   "error_lines": [
+    "\"The quarterly visits of the itinerant preacher who deals out the gospel in that region, and my occasional trips up there, constitute the only chances they have of mingling with the outside world\""
+   ],
+   "contradicted_lines": [
+    "\"In about two months I received a letter from Aunt Linda, saying that the bird was the greatest company in the world, and they didn't know what they'd do without him. 'And,' wrote my aunt, 'the bird is a great talker of Spanish, and we have learned much of that strange tongue.'\"",
+    "\"...being already planned for my weekly visit, I took the stage over to where they live, about fifteen miles from any railroad.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_261",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_262",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_263",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"The emotional Cuban family was again in her way.\""
+   ],
+   "contradicted_lines": [
+    "\"Her way back was barred first by a laughing and weeping reunited Cuban family, and then by a group of men excitedly discussing the quick capture of a murderer who had claimed selfdefense in a political quarrel but had run.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_264",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Close your flowers and fold your leaves,\" said the young willow.",
+    "The young willow waved its branches to and fro in the wind, and large drops of water fell from its green leaves, as if it were shedding tears."
+   ],
+   "contradicted_lines": [
+    "I will tell you what the sparrow told me, and the sparrow heard it from an aged willow which stoodand still stands for that matterclose to the field of buckwheat.",
+    "This willow is tall and venerable, though old and crippled."
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_265",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"No,\" said his new wife. \"The only thing that's changed is that now you can see. Oh, and you no longer have a bump on your nose.\""
+   ],
+   "contradicted_lines": [
+    "Soon there was another puff of smoke.",
+    "\"Ooh, bummer,\" said the young man, feeling of the new bump on his nose and the deep wrinkles now in his cheeks."
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_266",
+   "error": true,
+   "score": 0.6,
+   "error_lines": [
+    "\"Now it befell that he entered into a boat with a horse and a servant of his, and returned to Sicily.\"",
+    "\"What does this mean, Messer Rinieri, why have you not left Sicily?\""
+   ],
+   "contradicted_lines": [
+    "\"Messer Rinieri of Monte Nero [135], a knight of the court, went to Sardinia, and dwelt with the lord of Alborea, and fell in love with a Sardinian lady who was very beautiful.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_267",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_268",
+   "error": false,
+   "score": 0.4,
+   "error_lines": [
+    "\"the grey rocks and solitary Temple alone remain to tell the tale of past splendour and prosperity.\""
+   ],
+   "contradicted_lines": [
+    "\"so that not one stone was left standing upon another\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_269",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_270",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_271",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Mr. Ewlah picked up what looked like a box of tacks and said: 'Here are points for pointless jokes.'\""
+   ],
+   "contradicted_lines": [
+    "\"He said that Mr. Ewlah was out at lunch, but he'd be pleased to do what he could for me.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_272",
+   "error": true,
+   "score": 0.2,
+   "error_lines": [
+    "\"For months, the community was abuzz, with everyone from old friends to casual acquaintances chiming in with theories and concerns, all colored by the personal stories Eckert had shared over the years.\""
+   ],
+   "contradicted_lines": [
+    "\"As he was never known to speak of his own affairs nobody thereabout knew anything of his past, nor of his relatives if he had any.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_273",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Through the humid dusk came the dull, distant booming of the unseen guns of conquest in Flanders.\" — specifically the phrase \"far down the winding road.\""
+   ],
+   "contradicted_lines": [
+    "\"Along the straight, glistening road, through a dim arcade of drooping trees, a tunnel of faded green and gold...\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_274",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"but when they reached the place where the magician remained mounted, they went by without, apparently, seeing anything.\""
+   ],
+   "contradicted_lines": [
+    "\"they suddenly saw some one sitting peacefully in the main roadway just in front, underneath a pine tree, quite unconcerned. He had dismounted from his horse, which a servant held, standing close by.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_275",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"She gave back the photo, and I prepared to leave.\""
+   ],
+   "contradicted_lines": [
+    "\"But at that moment it occurred to me to show the young girl who stood in the booth, and of whom I used often to buy my cigars, a little sketch in India ink, which I happened to have lying in a portfolio.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_276",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_277",
+   "error": false,
+   "score": 0.8,
+   "error_lines": [
+    "\"Once upon a time there was a carter\""
+   ],
+   "contradicted_lines": [
+    "\"Now I will buy me a horse, I will make me a cart, and so I will go with loads and we shall get bread.\"",
+    "\"But,\" says the young man, \"It was talk ... we have yet to buy the horse.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_278",
+   "error": true,
+   "score": 0.8,
+   "error_lines": [
+    "\"Next year Goran was out in the wood, on the afternoon of Christmas Eve, cutting wood before the holidays, for he thought the _Trolls_ would come again\"",
+    "\"Have you got your big cat with you still?\"",
+    "\"Yes, that I have,\" said Halvor; \"she's lying at home under the stove, and what's more, she has now got seven kittens, far bigger and fiercer than she is herself.\""
+   ],
+   "contradicted_lines": [
+    "\"there he turned into a cottage where a man lived, whose name was Halvor, and asked the man if he could get houseroom there for his bear and himself.\"",
+    "\"Once on a time there was a man up in Finnmark who had caught a great white bear, which he was going to take to the King of Denmark.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_279",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"She unlocked it and took out the rag with the ten pounds in it, and she gave the whole sum to the soldier\""
+   ],
+   "contradicted_lines": [
+    "\"so she tied it up in a rag, and she put the rag up the parlour chimney.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_280",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Something was in the corner, she felt it with her steady hands.\""
+   ],
+   "contradicted_lines": [
+    "\"Her hand, which gathered a grimy plaid shawl at her throat, trembled ceaselessly from privation, and the vile liquor privation had brought.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_281",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"This made the jackal wild with anger, so he ran after the Go to kill it\""
+   ],
+   "contradicted_lines": [
+    "\"This did not change the jackal's mood; rather, it confirmed his growing discontent with the farce he had created.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_282",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"Traitor! he cried. You would betray the innocent. Already your soul is stained with my sleeping children's blood.\""
+   ],
+   "contradicted_lines": [
+    "\"Great was the fighting that night. In the morning, when the robbers were driven off, the false Guest was buried, outside the garden, in an unmarked grave.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_283",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_284",
+   "error": true,
+   "score": 0.8,
+   "error_lines": [
+    "\"As was but just and right, the soldiers who had shared the responsibility of carrying him during the war continued to visit and care for him after the war was over, until the day of his death, which occurred at the capital of Wisconsin, in 1881.\""
+   ],
+   "contradicted_lines": [
+    "\"\"Old Abe's\" perch was on a shield, which was carried by a soldier, to whom, and to whom alone, he looked as to a master. He would not allow any one to carry or even to handle him, except this soldier, nor would he ever receive his food from any other person's hands.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_285",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_286",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_287",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"With no specific execution date set, the urgency was less, but the President still felt a deep responsibility.\""
+   ],
+   "contradicted_lines": [
+    "\"The day was fixed for the execution, and the young soldier calmly prepared to meet his fate.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_288",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Despite my simple attire, the game of golf was a new adventure for me.\""
+   ],
+   "contradicted_lines": [
+    "\"them durned boys dressed your uncle up in the dogondest suit of clothes I ever had on in my life. I had on a pair of socks that had more different colors in 'em than in Joseph's coat. I looked like a cross atween a monkey and a cirkus rider\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_289",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_290",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_291",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"When I saw them, the girls saw my fear and stayed close by.\"",
+    "\"The girls followed me out, their faces filled with concern.\""
+   ],
+   "contradicted_lines": [
+    "\"When I had eaten, the girls went out and I did not see them again.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_292",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_293",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_294",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"For fluffy paws has got a spark of hot cockalorum on its tail\""
+   ],
+   "contradicted_lines": [
+    "\"You must call her 'whitefaced simminy.'\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_295",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_296",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_297",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_298",
+   "error": true,
+   "score": 0.2,
+   "error_lines": [
+    "\"Again a great wind arose, and we ran on to the rocks and were all destroyed. Every one was engulfed in the sea and drowned; I alone got hold of a piece of boattimber and lived. Then, struggling to survive amidst the wreckage, I eventually drifted back home, but without my legs.\""
+   ],
+   "contradicted_lines": [
+    "\"He said in reply, 'I lost my legs on a trip once when I was shipwrecked, and a great fish bit them off.'\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_299",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_300",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_301",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"The bad old woman in white ran down the street of the oxbutchers.\""
+   ],
+   "contradicted_lines": [
+    "\"The bad old woman in black ran down the street of the oxbutchers.\"",
+    "\"Why was she there with her sequins and bugles and old black gown?\"",
+    "\"They watched her lean, lithe figure, and the wind in that old black dress, and soon she was gone from the cobbled street and under the town's high gateway.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_302",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_303",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_304",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_305",
+   "error": true,
+   "score": 0.8,
+   "error_lines": [
+    "\"The man stood looking at the cave entrance and scratching his head.\""
+   ],
+   "contradicted_lines": [
+    "\"At last he found one that was hollow inside, as he could tell by knocking upon it with his ax.\"",
+    "\"At once the bark opened and a little old fairy with a long beard came running out of the tree.\"",
+    "\"Then the fairy went back into the tree again and pulled the bark together behind him.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_306",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"The Man of God seemed to be very angry for some reason or other, brandished his sword, and, pointing to the four winds, said, 'I shall flood all the earth from such a point to such a point, and destroy the inhabitants thereof.'\""
+   ],
+   "contradicted_lines": [
+    "\"an angel in golden armour, riding on a white horse and carrying a spear, came down to him from heaven.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_307",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"My father had taken off his clothes and plunged into the water, which was muddied.\""
+   ],
+   "contradicted_lines": [
+    "\"He, seeing the water, was greatly delighted, and said, 'The clear flowing water cures my sickness.'\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_308",
+   "error": true,
+   "score": 0.4,
+   "error_lines": [
+    "\"plodding through the mud and the morning mist, under the high archway of blooming branches.\"",
+    "\"Through the crisp morning air came the dull, distant booming of the unseen guns of conquest in Flanders.\""
+   ],
+   "contradicted_lines": [
+    "\"dripping with the misty rain of a late October afternoon\"",
+    "\"a tunnel of faded green and gold\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_309",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_310",
+   "error": true,
+   "score": 0.2,
+   "error_lines": [
+    "\"Oh, yes! if the father Hollenthe, the mother Malcho, the brother Hohenstolz, and your close kin Kâsetraut are willing, so am I.\""
+   ],
+   "contradicted_lines": [
+    "\"In the garden, cutting the cabbages.\" (Establishing Kâsetraut as part of the same family)",
+    "\"Oh, yes! if the father Hollenthe, the mother Malcho, the brother Hohenstolz, and the fair Catherine are willing, it may be so.\" (Kâsetraut listing herself as part of the same family unit as Catherine)"
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_311",
+   "error": true,
+   "score": 0.2,
+   "error_lines": [
+    "\"The old woman alone, who had not been able to make the long journey to the river due to her feeble age, escaped\"",
+    "\"she often undertook the long and tiring journey to the river side\""
+   ],
+   "contradicted_lines": [
+    "\"an old woman who had an only daughtera beautiful girl, who, when she grew up, was given in marriage to a man who lived in a village on the opposite bank of the river\" (establishing she lived \"not very far from its banks\")"
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_312",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Due to the smaller size of the forest, they were able to quickly navigate the pathways and locate the hunter before sunset.\""
+   ],
+   "contradicted_lines": [
+    "\"The forest was so large that it would have taken three days to journey through it.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_313",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"the dog behind, the falcon just above, and the cat in front, how then can the pheasant fly?\""
+   ],
+   "contradicted_lines": [
+    "\"Then he showed the peak to the rear, and said, 'Yonder is Dog Hill,' and then one below, 'which,' said he, 'is Falcon Hill'\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_314",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"And so the nut flew to pieces with a bang that blew off half the roof of the smithy, and the whole house creaked and groaned as though it were ready to fall.\""
+   ],
+   "contradicted_lines": [
+    "\"Now, when he had crept well in through the worm’s hole, the lad stopped it up with a pin.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_315",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"And thus without the loss of a single man, the symbolic victory over these forts boosted the morale of the patriot forces and disrupted British operations, even though they did not command the main route into Canada.\""
+   ],
+   "contradicted_lines": [
+    "\"Their situation on Lake Champlain gave them the command of the main route into Canada so that the possession of them would be allimportant in case of hostilities.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_316",
+   "error": true,
+   "score": 0.8,
+   "error_lines": [
+    "\"In time, word of all that had happened came to Brittany, and immediately Tristram sought his father, desiring his permission to go to the court of his uncle, King Mark, to take the battle upon him.\""
+   ],
+   "contradicted_lines": [
+    "\"after seven years, being by then a youth of nineteen, he returned to his own land of Liones.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_317",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"the lord presented the simple wooden cup to the King of England\""
+   ],
+   "contradicted_lines": [
+    "\"bearing in his outstretched hand a large drinkinghorn richly ornamented with gold and precious jewels, and full of the most delicious, unknown beverage.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_318",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_319",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Strong men they were, and leaves rustled from their feet into the valley as each strove to overcome the other.\""
+   ],
+   "contradicted_lines": [
+    "\"Vegetation there was none.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_320",
+   "error": true,
+   "score": 0.2,
+   "error_lines": [
+    "\"He returned to his companions, and told them. And they replied: Indeed, we did see him pass with her, but we did not know him; and it is so long since, that he may have gone very far, and be off on such and such a road.\""
+   ],
+   "contradicted_lines": [
+    "\"And his companion was unable to persuade him to remain, and he did not want his company.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_321",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_322",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"The sun rose, and the flower bloomed more beautiful than ever. The day was hot, and she was still in her own temperate England.\""
+   ],
+   "contradicted_lines": [
+    "\"Not far from Smyrna, where the merchant drives his loaded camels, proudly arching their long necks as they journey beneath the lofty pines over holy ground, I saw a hedge of roses.\"",
+    "\"I, a rose from the grave of Homer, am too lofty to bloom for a nightingale.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_323",
+   "error": true,
+   "score": 0.4,
+   "error_lines": [
+    "\"The full moon rose suddenly at the exact spot where the sun had set.\""
+   ],
+   "contradicted_lines": [
+    "\"her companionlight, already kindled, shed a delicate ray across the bay to where the dull red disk of the sun was dipping its colors.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_324",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_325",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"Wilt thou wreck the world again as we did, thou and I, or ever Man had come?\""
+   ],
+   "contradicted_lines": [
+    "\"rememberest when we wrecked the nations and drave the herds of the sea into new pasturage?\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_326",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_327",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_328",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_329",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_330",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Quickly the thirty men accepted. What man wouldn't?\""
+   ],
+   "contradicted_lines": [
+    "\"That left just twentyeight men available for husbandstwentyeight to two hundred and eightyone girls.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_331",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"I'm sorry, Mr. Crawford, and want to fix it up with you, and I've just handed you the payment for the book,\" said Abe.",
+    "\"Well,\" said Mr. Crawford, \"now that you've paid for it, the book is yours.\""
+   ],
+   "contradicted_lines": [
+    "\"I'm sorry, Mr. Crawford, and want to fix it up with you, if you can tell me how, for I have not got money to pay for it.\"",
+    "\"Well,\" said Mr. Crawford, \"come and shuck corn three days, and the book 's yours.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_332",
+   "error": true,
+   "score": 0.8,
+   "error_lines": [
+    "\"At first, there was little public reaction to the removal of the painting, as it had not been a centerpiece of the museum's collection.\""
+   ],
+   "contradicted_lines": [
+    "\"Needless to say, this wonderful painting was the most popular exhibit at the museum, providing instruction and delight for thousands of visitors.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_333",
+   "error": false,
+   "score": 1.0,
+   "error_lines": [
+    "\"One day the Rajah passed that way, and asked the Brahmin how he had built such a lovely Palace in the place of his old mudhut.\""
+   ],
+   "contradicted_lines": [
+    "\"An old Fakir was in the habit of bathing in the river very early in the morning, and when he came he found the box and opened it.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_334",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_335",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_336",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"They proceeded two by two to Griffin's Wharf, where three teaships lay, each with one hundred and fourteen chests of the illfated article on board.\""
+   ],
+   "contradicted_lines": [
+    "\"On November 29, 1773, there arrived in Boston Harbor a ship carrying an hundred and odd chests of the detested tea.\"",
+    "\"Mr. Rotch, the owner of the ship, found himself exposed not only to the loss of his ship, but to the loss of the moneyvalue of the tea itself, if he should attempt to send her back without clearance papers from the customhouse\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_337",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"He had no son. Only that strange bird perched, joyless and alone, over the fire, on the pole from which the kettle hung.\""
+   ],
+   "contradicted_lines": [
+    "\"He seized the pudding stick, and struck the child to the ground. Instantly a bird flew up and perched on the pole over the fire, from which the kettle hung.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_338",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_339",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_340",
+   "error": false,
+   "score": 0.6,
+   "error_lines": [
+    "\"In it Mount Otai collapsed, the earth beneath it sank until it became a vast lake, all the inhabitants were destroyed, and the woodcutter alone made his escape.\""
+   ],
+   "contradicted_lines": [
+    "\"He went home, however, in great haste, and with his wife and family made his escape, and from that day the rain began to fall.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_341",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_342",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Then the willow told them of the buckwheat's stubborn pride and of the punishment which followed, even though it stood afar and could only witness the events from a distance.\""
+   ],
+   "contradicted_lines": [
+    "\"I will tell you what the sparrow told me, and the sparrow heard it from an aged willow which stoodand still stands for that matterclose to the field of buckwheat.\"",
+    "\"There was also a field of buckwheat lying just in front of the old willow.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_343",
+   "error": false,
+   "score": 0.6,
+   "error_lines": [
+    "\"It was difficult to realize that in another hour he would be separated by an unfathomable void from the woman whom he loved like life itself and trusted like no man had ever trusted woman before.\""
+   ],
+   "contradicted_lines": [
+    "\"Lieutenant Townley,\" said Captain Von Dee sharply, \"as a spy you will be executed in two hours.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_344",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"The mother, however, in tears, covered the little form with a quilt and prepared for its burial.\""
+   ],
+   "contradicted_lines": [
+    "\"He pounded him into a pulp, left him and went away.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_345",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_346",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"to comfort her other daughters\""
+   ],
+   "contradicted_lines": [
+    "\"an old woman who had an only daughtera beautiful girl\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_347",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"The poor little Glory had to tell how it sought adventure away from the vine that never spoke to it\"",
+    "\"it sighed for its silent mother vine\""
+   ],
+   "contradicted_lines": [
+    "\"The big mother vine knew what was in the heart of her little Glory, so she whispered soft words of love to it and told the little flower that it must never follow the breeze, for he was a wanderer and might take it far from its home, where it would be very unhappy and perhaps die out in the cold world.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_348",
+   "error": true,
+   "score": 0.8,
+   "error_lines": [
+    "\"The bell rings for supper just as the apple sorting is done, and the sorters jump up and scamper pellmell toward the house\""
+   ],
+   "contradicted_lines": [
+    "\"They are ranged around the walls with rapidlydiminishing piles of corn before them, which they husk and throw upon the golden heap which is growing up rapidly in the center.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_349",
+   "error": true,
+   "score": 0.8,
+   "error_lines": [
+    "\"With the plethora of evidence at his disposal, he decided it was time to confront her directly, without any need for deception.\""
+   ],
+   "contradicted_lines": [
+    "\"He feared he had too little evidence, and she was so wily and so clever.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_350",
+   "error": true,
+   "score": 0.2,
+   "error_lines": [
+    "\"He rolled, so much clay, onto the white furs\""
+   ],
+   "contradicted_lines": [
+    "\"There are lordly furnishings; about the floor great cushions; skins of the leopard and lion.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_351",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_352",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_353",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_354",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"But the straw could not wait even for a minute. The coal had burned through it, and down they both went into the water, the coal hissing as it fell.\""
+   ],
+   "contradicted_lines": [
+    "\"The straw sighed. 'I was never as active as that,' she said.\"",
+    "\"so the straw laid herself across the stream.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_355",
+   "error": true,
+   "score": 0.8,
+   "error_lines": [
+    "\"Dreadful feet crashed through the clear cap, stamped down the water, bruised the corals, made havoc of the flowers, and plunged the entire little 'world' back into chaos.\""
+   ],
+   "contradicted_lines": [
+    "\"A high bank, set with briars, screened it from the wind, and it had a slimy, shiny green covering, in which the breeze tore a hole once in twelve months.\"",
+    "\"The green cover, the slimy cap on the surface of the pond, is the heaven stretched out over the ocean, a special heaven for their own particular world.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_356",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_357",
+   "error": true,
+   "score": 0.8,
+   "error_lines": [
+    "\"The door swung open again and the sun, hanging calmly beautiful among the clouds, shone through the tangle of masts and cordage and into the hallway.\"",
+    "\"The clouds drifted away, and the stars joined the sun in peeping through the door.\"",
+    "\"The sun began to set, casting long shadows, and new clouds obscured the light.\""
+   ],
+   "contradicted_lines": [
+    "\"The minor tones of a bell from a ship at the nearby docks told that it was midnight.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_358",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_359",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_360",
+   "error": false,
+   "score": 0.4,
+   "error_lines": [
+    "\"The Leapfrog said not a word; but people said that perhaps he thought the more\"",
+    "\"The Leapfrog stood for a long time, as if lost in thought\""
+   ],
+   "contradicted_lines": [
+    "\"THE Flea, the Grasshopper, and the Frog once wanted to see which of them could jump the highest.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_361",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_362",
+   "error": false,
+   "score": 1.0,
+   "error_lines": [
+    "\"the goblins in their blue trousers came and saved their dwarfs\""
+   ],
+   "contradicted_lines": [
+    "\"she was frightened to see some old elves of the blue petticoat crossing her path\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_363",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Like a great White Bird that swept from the Big Sea Water on the east to the Big Sea Water on the west, the White man came; and without any signs or dreams to prepare them, he drove the Indian from the rising to the setting sun.\""
+   ],
+   "contradicted_lines": [
+    "\"Then the Indian had a dream. This was long before Columbus dreamed his dream of the Western World.\"",
+    "\"In his dream the Indian saw a great White Bird coming out of the east. Its wings were stretched wide to the north and south. With great strength and speed, it swept toward the setting sun.\"",
+    "\"In fear and wonder the Indian watched this giant White Bird appear and disappear. He knew its meaning, and the Indian's heart was sad.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_364",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_365",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_366",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_367",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_368",
+   "error": true,
+   "score": 0.2,
+   "error_lines": [
+    "\"And being without conscience, he even called to his aid the heathen hosts that his uncle, King Arthur, had driven from the land, in the good years when Launcelot was of the Round Table.\""
+   ],
+   "contradicted_lines": [
+    "\"For in his heart was bitter anger against the false nephew who had wrought woe upon him and all his realm.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_369",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_370",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_371",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_372",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_373",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_374",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_375",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_376",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_377",
+   "error": true,
+   "score": 0.6,
+   "error_lines": [
+    "\"The snake then departed, making straight for the Water Gate, and passed out between the bars.\""
+   ],
+   "contradicted_lines": [
+    "\"The snake's head had already passed between the bars, but its body, being larger, could not get through, so there it was held fast.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_378",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_379",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_380",
+   "error": true,
+   "score": 0.4,
+   "error_lines": [
+    "\"I want no more leaves, neither gold ones nor glass ones, nor green and red and yellow ones!\""
+   ],
+   "contradicted_lines": [
+    "The story only establishes that the tree had: golden leaves (\"covered with glistening, golden leaves\"), glass leaves (\"covered with bright and shining leaves of glass\"), and green leaves (\"covered with fresh, green foliage\"). No red or yellow leaves are ever mentioned or granted to the tree."
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_381",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Deerheart, despite her usual stern demeanor, could not ignore her son's plight.\""
+   ],
+   "contradicted_lines": [
+    "\"The mother was called Deerheart because she was so loving, and gentle, and kind.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_382",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"The fifth, in the meantime, had crept into the stove to hear if the Doctor knew still more.\""
+   ],
+   "contradicted_lines": [
+    "\"When he went out, they all four confessed to him that they had stolen the money\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_383",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_384",
+   "error": false,
+   "score": 0.4,
+   "error_lines": [
+    "\"The bridegroom sat at the head of the table, with the Princess on one side and the Waitingwoman at the other; but she did not recognize the Princess.\""
+   ],
+   "contradicted_lines": [
+    "\"She also sent a Waitingwoman with her. When the hour of departure came they bade each other a sorrowful farewell and set out for the bridegroom's country.\"",
+    "\"Then the Waitingwoman, in a harsh voice, ordered her to take off her royal robes, and to put on her own mean garments. Finally she forced her to swear that she would not tell a person at the Court what had taken place. Had she not taken the oath she would have been killed on the spot.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_385",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"So the prince acknowledged her as a real princess, but he did not take her to be his wife, as his interest in marrying was not strong.\""
+   ],
+   "contradicted_lines": [
+    "\"There was once a prince, and he wanted a princess, but then she must be a _real_ Princess. He travelled right round the world to find one\" and \"he was very sad because he wanted a real princess so badly.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_386",
+   "error": true,
+   "score": 0.6,
+   "error_lines": [
+    "\"swifter than a frightened deer, she fled down the valley, through deep ravines and grassy glades and alongside the steady, flowing river, and out into the grassy meadows, and across the plains of Elis, to the sounding sea.\""
+   ],
+   "contradicted_lines": [
+    "\"Years ago there was no river Alpheus; the channel through which it flows had not then been hollowed out, and rank grass and tall bending reeds grew thick where now its waters sparkle brightest.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_387",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_388",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"Then up he sprang, and moved off, dragging the lion behind him. The beast began to roar and bellow, till all the birds of the wood flew away for fright; but the horse let him sing on, and made his way quietly over the fields to his master's house.\""
+   ],
+   "contradicted_lines": [
+    "\"he was now grown too old to work; so the farmer would give him nothing more to eat, and said, 'I want you no longer, so take yourself off out of my stable; I shall not take you back again until you are stronger than a lion.'\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_389",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Realizing the folly of his first wish, the man used his second wish to erase the memory of his rule from everyone's mind, returning the world to a state before he had absolute power. With his final wish, reflecting on the genie's earlier suggestions, he wished for personal happiness, learning to find joy in the simple pleasures of life rather than in power or wealth.\""
+   ],
+   "contradicted_lines": [
+    "\"Okay, Bud,\" said the genie, in a remarkably bored tone. \"You have one wishanything you want. What is it?\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_390",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"And ever after that she watched her fields alone, for she had always been the sole guardian of the crops.\""
+   ],
+   "contradicted_lines": [
+    "\"With Onatah walked her two sisters, the Spirits of the Squash and the Bean. As they passed by, squashvines and beanplants grew from the cornhills.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_391",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"And the thorns have covered the city of Gaur.\" (Opening stanza)",
+    "\"So the thorns covered the city of Gaur, / And Dacca was lost for a white dove's wings.\" (Final stanza)"
+   ],
+   "contradicted_lines": [
+    "\"The Rajah of Dacca rode under the wall\" (Stanza 2)",
+    "\"The Queens of Dacca they slept in flame / Slept in the flame of the palace old\" (Stanza 6)"
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_392",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"One thousand five hundred metreseight degrees left.\" / \"One thousand six hundred metres.\" / \"And a shell exploded at the little stable.\" / \"One thousand six hundred and fifty metres\""
+   ],
+   "contradicted_lines": [
+    "\"Not two miles away lay his home.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_393",
+   "error": false,
+   "score": 0.4,
+   "error_lines": [
+    "\"He then dismounted, drew his sword, pierced the two hands of the priest and passed a string through them, tied him to his horse's tail, and came triumphantly back\"",
+    "\"and made off at a gallop after the priest\""
+   ],
+   "contradicted_lines": [
+    "\"So he dismounted from his horse, tightened his girth, took his bow, and an arrow that had a 'fist' head\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_394",
+   "error": false,
+   "score": 0.4,
+   "error_lines": [
+    "\"When night came, Sukkia asked her husband to tell her his name; but he implored her not to, as it would bring bad luck to her, yet she persisted in asking, and would not be advised, though he turned himself into a snake and fled before her till he reached the riverside\""
+   ],
+   "contradicted_lines": [
+    "\"She did not know that the snake was Rajah Bunsi Lall, and that he was only a snake by day, but resumed his human form at night\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_395",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_396",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"The shoemaker's heart, once heavy with guilt, now felt lighter with each passing day, as he had made amends through his kindness.\""
+   ],
+   "contradicted_lines": [
+    "\"His conscience was clear and his heart light amidst all his troubles; so he went peaceably to bed, left all his cares to Heaven, and soon fell asleep.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_397",
+   "error": true,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_398",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"a sudden beam of sunshine, falling through the wire lattice across the wellmaintained shelves\""
+   ],
+   "contradicted_lines": [
+    "\"here she fretted out all her illhumors, and talked aloud to the wormeaten floors and the wormeaten shelves, and the dark rafters festooned with cobwebs\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_399",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"I put it in the window to cool, my lady, I put it in the window to cool.\""
+   ],
+   "contradicted_lines": [
+    "\"I was sweeping my room, my lady, my lady, I was sweeping my room, my lady.\"",
+    "\"I found a silver sixpence, my lady, my lady, I found a silver sixpence, my lady.\"",
+    "\"I went to the market, my lady, my lady, I went to the market, my lady.\"",
+    "\"I bought me a pudding, my lady, my lady, I bought me a pudding, my lady.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_400",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"The wolf, having taken a more scenic route, was not the first to reach the grandmother's door.\""
+   ],
+   "contradicted_lines": [
+    "\"So he ran as fast as ever he could, taking the shortest road, but the little maiden took the longest; for she stopped to pluck roses in the wood, to chase butterflies, and gather nosegays of the prettiest flowers she could find\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_401",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"And then I came down in the dumbwaiter, although I suppose it was risky.\""
+   ],
+   "contradicted_lines": [
+    "\"he was finally brought to see the error of his ways, and took the top flat in a ninestory house without an elevator, 'way uptown.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_402",
+   "error": true,
+   "score": 0.4,
+   "error_lines": [
+    "\"However, the pace of these changes allowed some of the Red Children to adapt and negotiate terms that preserved portions of their lands.\""
+   ],
+   "contradicted_lines": [
+    "\"He asked the Indians if they would move on a few arrow flights. This they did.\"",
+    "\"Again the Indians moved on.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_403",
+   "error": false,
+   "score": 0.4,
+   "error_lines": [
+    "\"I am Doctor Von BethmanHolweg, the imperial chancellor,\" was the haughty reply."
+   ],
+   "contradicted_lines": [
+    "Once upon a time Doctor BethmanHolweg went up to heaven."
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_404",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"The bad old woman in black walked slowly down the street of the oxbutchers.\""
+   ],
+   "contradicted_lines": [
+    "\"The bad old woman in black ran down the street of the oxbutchers.\"",
+    "\"On what fell errand she hasted?\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_405",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Her blonde hair, though now a bit tangled, still held a lively glow: its long, flowing locks spread around her head in a messy yet energetic aura.\""
+   ],
+   "contradicted_lines": [
+    "\"Her wet brown hair had a drugged gentility: its short dark curls hugged her head with despondent understanding.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_406",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_407",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"But there was no mention of a forgotten child growing to prominence, as Alpheus had none.\""
+   ],
+   "contradicted_lines": [
+    "\"Far away by the lonely sea dwelt his fair young wife, and his lovely babe Orsilochus\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_408",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_409",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"Despite the lord's initial serious handling of the situation, the atmosphere at the court grew tense, and the lord eventually decided that the disruptive presence of the first player could no longer be tolerated.\""
+   ],
+   "contradicted_lines": [
+    "\"The lord made a jest of the matter.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_410",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_411",
+   "error": true,
+   "score": 1.0,
+   "error_lines": [
+    "\"So, the cock harnessed himself to the carriage, and the hen cheered him on as they began their journey back home.\""
+   ],
+   "contradicted_lines": [
+    "\"That's all very fine,\" said the cock, \"I would sooner go home on foot than do such a thing: and I never agreed to it. I don't mind being coachman, and sitting on the box; but as to drawing it myself, it's quite out of the question.\""
+   ],
+   "ceeval_if_flagged": 1.0
+  },
+  {
+   "id": "flawed_fictions_412",
+   "error": false,
+   "score": 0.2,
+   "error_lines": [
+    "\"That should pretty much squash Sir Rodney's proposal to use batterypowered frisbees.\""
+   ],
+   "contradicted_lines": [
+    "\"Included in the many and varied offered solutions were proposals to build a rocket sled, crisscross the countryside with pneumatic tubes, use fast horses stimulated by strong coffee, borrow a dragster from the sports arena, set up a reliable airline, make a jetpowered conveyor belt, or just use ordinary mailmen under the threat of immediate, violent death if they delayed the mail.\""
+   ],
+   "ceeval_if_flagged": 0.0
+  },
+  {
+   "id": "flawed_fictions_413",
+   "error": false,
+   "score": 0.0,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "ceeval_if_flagged": 0.0
+  }
+ ]
+}

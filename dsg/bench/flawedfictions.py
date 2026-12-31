@@ -240,11 +240,12 @@ def run_dsg(story: Story, llm, k: int = 3, votes: int = 3) -> dict:
             "pairs": checked}
 
 
-def run(stories: Sequence[Story], llm, system: str) -> dict:
+def run(stories: Sequence[Story], llm, system: str, max_tokens: int = 1500) -> dict:
     rows = []
     for s in stories:
         if system == "official":
-            raw = llm.ask([{"role": "user", "content": official_prompt(s)}], max_tokens=1500)
+            raw = llm.ask([{"role": "user", "content": official_prompt(s)}],
+                          max_tokens=max_tokens)
             got = parse_official(raw)
         else:
             got = run_dsg(s, llm)
@@ -278,15 +279,20 @@ def main(argv: Sequence[str] | None = None) -> int:
     ap.add_argument("--model", default="qwen3.5:4b")
     ap.add_argument("--system", choices=("official", "dsg"), default="dsg")
     ap.add_argument("--limit", type=int, default=None)
+    ap.add_argument("--max-tokens", type=int, default=1500,
+                    help="reply limit for the authors' prompt; a reply cut off before its "
+                         "decision is scored as 'no error found'")
     ap.add_argument("--out", type=Path, default=OUT)
     args = ap.parse_args(argv)
 
     from dsg.bench.llm import BenchLLM
 
     stories = balanced_subset(load(args.data), args.limit)
-    result = run(stories, BenchLLM(args.model, num_ctx=8192), args.system)
+    result = run(stories, BenchLLM(args.model, num_ctx=8192), args.system,
+                 args.max_tokens)
     payload = {"benchmark": "FlawedFictions (kahuja/flawed-fictions, main split)",
                "model": args.model, "system": args.system,
+               "max_tokens": args.max_tokens,
                "argv": list(sys.argv if argv is None else argv), **result}
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(payload, indent=1, ensure_ascii=False), encoding="utf-8")

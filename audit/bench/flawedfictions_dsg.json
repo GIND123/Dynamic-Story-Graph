@@ -1,0 +1,6715 @@
+{
+ "benchmark": "FlawedFictions (kahuja/flawed-fictions, main split)",
+ "model": "qwen3.5:4b",
+ "system": "dsg",
+ "max_tokens": 1500,
+ "argv": [
+  "--system",
+  "dsg",
+  "--out",
+  "audit/bench/flawedfictions_dsg.json"
+ ],
+ "stories": 414,
+ "accuracy": 0.5024,
+ "ceeval_full": 0.5,
+ "flagged_share": 0.0121,
+ "recall": 0.0145,
+ "false_positive_rate": 0.0097,
+ "rows": [
+  {
+   "id": "flawed_fictions_0",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.3333333333333333,
+   "pairs": [
+    {
+     "earlier": 43,
+     "later": 44,
+     "contradiction_share": 0.3333333333333333
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_1",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 29,
+     "later": 31,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_2",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 29,
+     "later": 30,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 29,
+     "later": 31,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_3",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.3333333333333333,
+   "pairs": [
+    {
+     "earlier": 17,
+     "later": 39,
+     "contradiction_share": 0.3333333333333333
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_4",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_5",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 26,
+     "later": 27,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_6",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_7",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 16,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_8",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 20,
+     "later": 48,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_9",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 9,
+     "later": 10,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_10",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 29,
+     "later": 30,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_11",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 4,
+     "later": 10,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 9,
+     "later": 25,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_12",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 16,
+     "later": 18,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_13",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 4,
+     "later": 22,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 29,
+     "later": 30,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_14",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 6,
+     "later": 12,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_15",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.3333333333333333,
+   "pairs": [
+    {
+     "earlier": 25,
+     "later": 26,
+     "contradiction_share": 0.3333333333333333
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_16",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 9,
+     "later": 13,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 18,
+     "later": 20,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_17",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.3333333333333333,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 9,
+     "contradiction_share": 0.3333333333333333
+    },
+    {
+     "earlier": 1,
+     "later": 23,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_18",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_19",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_20",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 5,
+     "later": 6,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_21",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 8,
+     "later": 19,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_22",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 35,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_23",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 9,
+     "later": 13,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 24,
+     "later": 25,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_24",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 14,
+     "later": 16,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_25",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 46,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_26",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 53,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_27",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 15,
+     "later": 32,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_28",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 9,
+     "later": 14,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_29",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.3333333333333333,
+   "pairs": [
+    {
+     "earlier": 4,
+     "later": 8,
+     "contradiction_share": 0.3333333333333333
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_30",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 10,
+     "later": 36,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_31",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 3,
+     "later": 15,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_32",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 12,
+     "later": 16,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_33",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 35,
+     "later": 36,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_34",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 31,
+     "later": 32,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_35",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 38,
+     "later": 52,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 38,
+     "later": 53,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_36",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 30,
+     "later": 32,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_37",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 19,
+     "later": 23,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_38",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 18,
+     "later": 29,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_39",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 29,
+     "later": 43,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_40",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 9,
+     "later": 14,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_41",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 32,
+     "later": 34,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_42",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 4,
+     "later": 12,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 6,
+     "later": 13,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_43",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 19,
+     "later": 20,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_44",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 10,
+     "later": 11,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_45",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 6,
+     "later": 10,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_46",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 19,
+     "later": 20,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_47",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 7,
+     "later": 26,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_48",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.3333333333333333,
+   "pairs": [
+    {
+     "earlier": 36,
+     "later": 42,
+     "contradiction_share": 0.3333333333333333
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_49",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.3333333333333333,
+   "pairs": [
+    {
+     "earlier": 12,
+     "later": 13,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 17,
+     "later": 19,
+     "contradiction_share": 0.3333333333333333
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_50",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 35,
+     "later": 41,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_51",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 12,
+     "later": 14,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_52",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 29,
+     "later": 30,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_53",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 4,
+     "later": 38,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 27,
+     "later": 40,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_54",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 2,
+     "later": 13,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_55",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.3333333333333333,
+   "pairs": [
+    {
+     "earlier": 12,
+     "later": 14,
+     "contradiction_share": 0.3333333333333333
+    },
+    {
+     "earlier": 12,
+     "later": 25,
+     "contradiction_share": 0.3333333333333333
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_56",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 39,
+     "later": 40,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_57",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 6,
+     "later": 27,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_58",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 16,
+     "later": 25,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_59",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.3333333333333333,
+   "pairs": [
+    {
+     "earlier": 8,
+     "later": 17,
+     "contradiction_share": 0.3333333333333333
+    },
+    {
+     "earlier": 30,
+     "later": 32,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_60",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 8,
+     "later": 19,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_61",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 23,
+     "later": 24,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_62",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 2,
+     "later": 8,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_63",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 36,
+     "later": 37,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_64",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_65",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 46,
+     "later": 47,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_66",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 23,
+     "later": 24,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_67",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 19,
+     "later": 21,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_68",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 80,
+     "later": 81,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_69",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_70",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 13,
+     "later": 14,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_71",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 3,
+     "later": 10,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_72",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 3,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_73",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 10,
+     "later": 29,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_74",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 23,
+     "later": 26,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_75",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 8,
+     "later": 15,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_76",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 19,
+     "later": 28,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_77",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.3333333333333333,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 45,
+     "contradiction_share": 0.3333333333333333
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_78",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 28,
+     "later": 31,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_79",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.3333333333333333,
+   "pairs": [
+    {
+     "earlier": 14,
+     "later": 25,
+     "contradiction_share": 0.3333333333333333
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_80",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 36,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_81",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_82",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 27,
+     "later": 31,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_83",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 17,
+     "later": 32,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_84",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 13,
+     "later": 16,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_85",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 16,
+     "later": 18,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_86",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 15,
+     "later": 16,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_87",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 27,
+     "later": 34,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_88",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_89",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_90",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 36,
+     "later": 41,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_91",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_92",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 17,
+     "later": 18,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_93",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 24,
+     "later": 30,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_94",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 18,
+     "later": 37,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_95",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 5,
+     "later": 28,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 8,
+     "later": 30,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_96",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.3333333333333333,
+   "pairs": [
+    {
+     "earlier": 52,
+     "later": 53,
+     "contradiction_share": 0.3333333333333333
+    },
+    {
+     "earlier": 53,
+     "later": 54,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 54,
+     "later": 55,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_97",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 10,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 19,
+     "later": 20,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_98",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 13,
+     "later": 24,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_99",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 29,
+     "later": 30,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_100",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 24,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_101",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 15,
+     "later": 27,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_102",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_103",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 17,
+     "later": 32,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 38,
+     "later": 45,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_104",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_105",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_106",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 7,
+     "later": 14,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 13,
+     "later": 15,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_107",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 39,
+     "later": 40,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_108",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 5,
+     "later": 6,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_109",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 6,
+     "later": 57,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_110",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 28,
+     "later": 29,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_111",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 3,
+     "later": 29,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_112",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 16,
+     "later": 21,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_113",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 17,
+     "later": 28,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_114",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 23,
+     "later": 24,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_115",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 30,
+     "later": 42,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_116",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 13,
+     "later": 14,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_117",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 42,
+     "later": 54,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_118",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_119",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.3333333333333333,
+   "pairs": [
+    {
+     "earlier": 18,
+     "later": 19,
+     "contradiction_share": 0.3333333333333333
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_120",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 2,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 8,
+     "later": 9,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 29,
+     "later": 30,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_121",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 34,
+     "later": 35,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_122",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_123",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 9,
+     "later": 10,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_124",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_125",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 6,
+     "later": 18,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_126",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_127",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 24,
+     "later": 25,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_128",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 17,
+     "later": 18,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_129",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 7,
+     "later": 12,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_130",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 14,
+     "later": 15,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_131",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 20,
+     "later": 21,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_132",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 19,
+     "later": 28,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 29,
+     "later": 30,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_133",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 11,
+     "later": 14,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 19,
+     "later": 20,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_134",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 15,
+     "later": 16,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 15,
+     "later": 18,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_135",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 26,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 24,
+     "later": 43,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_136",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_137",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 10,
+     "later": 12,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_138",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 16,
+     "later": 18,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_139",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 13,
+     "later": 14,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_140",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 17,
+     "later": 36,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_141",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 23,
+     "later": 24,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_142",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 8,
+     "later": 25,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_143",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_144",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 10,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_145",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 6,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_146",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 6,
+     "later": 10,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_147",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_148",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_149",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_150",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 16,
+     "later": 25,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_151",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_152",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_153",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 20,
+     "later": 21,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_154",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 10,
+     "later": 33,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_155",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 3,
+     "later": 28,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_156",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 37,
+     "later": 38,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 41,
+     "later": 42,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_157",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 7,
+     "later": 9,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_158",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 6,
+     "later": 29,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 17,
+     "later": 30,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_159",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_160",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 6,
+     "later": 11,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_161",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 6,
+     "later": 18,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_162",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 38,
+     "later": 45,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 39,
+     "later": 46,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_163",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 11,
+     "later": 12,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_164",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 37,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_165",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 36,
+     "later": 37,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_166",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 15,
+     "later": 18,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_167",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 5,
+     "later": 12,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_168",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 15,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_169",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 14,
+     "later": 15,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_170",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.3333333333333333,
+   "pairs": [
+    {
+     "earlier": 9,
+     "later": 10,
+     "contradiction_share": 0.3333333333333333
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_171",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 14,
+     "later": 15,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_172",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 26,
+     "later": 29,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_173",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 20,
+     "later": 25,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_174",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 13,
+     "later": 14,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_175",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 28,
+     "later": 30,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 28,
+     "later": 36,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_176",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 20,
+     "later": 39,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_177",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 10,
+     "later": 24,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_178",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 16,
+     "later": 27,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_179",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 19,
+     "later": 23,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 27,
+     "later": 28,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_180",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 18,
+     "later": 20,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_181",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_182",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 12,
+     "later": 13,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_183",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 15,
+     "later": 30,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_184",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 9,
+     "later": 10,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_185",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 5,
+     "later": 40,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 39,
+     "later": 41,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_186",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 59,
+     "later": 60,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_187",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 2,
+     "later": 54,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 26,
+     "later": 55,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_188",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 16,
+     "later": 17,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_189",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 17,
+     "later": 23,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_190",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_191",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.3333333333333333,
+   "pairs": [
+    {
+     "earlier": 6,
+     "later": 12,
+     "contradiction_share": 0.3333333333333333
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_192",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 23,
+     "later": 24,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_193",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 27,
+     "later": 28,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 27,
+     "later": 29,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_194",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 2,
+     "later": 54,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 26,
+     "later": 55,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_195",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 14,
+     "later": 16,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_196",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 13,
+     "later": 20,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_197",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 27,
+     "later": 30,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 30,
+     "later": 31,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_198",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.3333333333333333,
+   "pairs": [
+    {
+     "earlier": 6,
+     "later": 12,
+     "contradiction_share": 0.3333333333333333
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_199",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 3,
+     "later": 18,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_200",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 9,
+     "later": 10,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 31,
+     "later": 32,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_201",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 19,
+     "later": 40,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_202",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 26,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 1,
+     "later": 27,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_203",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 10,
+     "later": 12,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_204",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 4,
+     "later": 5,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_205",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 6,
+     "later": 8,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_206",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 19,
+     "later": 28,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 29,
+     "later": 30,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_207",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 9,
+     "later": 12,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 36,
+     "later": 37,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_208",
+   "error": false,
+   "flagged": true,
+   "error_lines": [
+    "Turkey Buzzard promised and set out toward the setting sun."
+   ],
+   "contradicted_lines": [
+    "Turkey Buzzard promised and set out toward the setting sun."
+   ],
+   "score": 0.6666666666666666,
+   "pairs": [
+    {
+     "earlier": 17,
+     "later": 18,
+     "contradiction_share": 0.6666666666666666
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_209",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 19,
+     "later": 20,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_210",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 15,
+     "later": 16,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_211",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 29,
+     "later": 30,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_212",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 16,
+     "later": 39,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_213",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 6,
+     "later": 13,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 16,
+     "later": 21,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_214",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 29,
+     "later": 35,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_215",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 8,
+     "later": 27,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_216",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 6,
+     "later": 10,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_217",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 34,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_218",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 8,
+     "later": 14,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 16,
+     "later": 17,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_219",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_220",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 31,
+     "later": 35,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_221",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 3,
+     "later": 19,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_222",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_223",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 8,
+     "later": 12,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_224",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 23,
+     "later": 24,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_225",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 13,
+     "later": 14,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_226",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 47,
+     "later": 48,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_227",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 14,
+     "later": 15,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_228",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 9,
+     "later": 10,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_229",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_230",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 29,
+     "later": 34,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_231",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_232",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 35,
+     "later": 36,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_233",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 35,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_234",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 25,
+     "later": 37,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_235",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 16,
+     "later": 17,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_236",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 56,
+     "later": 57,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_237",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_238",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 7,
+     "later": 8,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_239",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 29,
+     "later": 31,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 30,
+     "later": 40,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_240",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 13,
+     "later": 24,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 24,
+     "later": 25,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_241",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 4,
+     "later": 12,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_242",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_243",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 35,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 34,
+     "later": 36,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_244",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 19,
+     "later": 21,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_245",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 28,
+     "later": 39,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_246",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 29,
+     "later": 31,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_247",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 9,
+     "later": 41,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_248",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_249",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 18,
+     "later": 19,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_250",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 4,
+     "later": 21,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 4,
+     "later": 22,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_251",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 19,
+     "later": 20,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_252",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_253",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 7,
+     "later": 28,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_254",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 18,
+     "later": 19,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_255",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 6,
+     "later": 13,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_256",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 14,
+     "later": 15,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_257",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 49,
+     "later": 52,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_258",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 19,
+     "later": 25,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_259",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.3333333333333333,
+   "pairs": [
+    {
+     "earlier": 7,
+     "later": 16,
+     "contradiction_share": 0.3333333333333333
+    },
+    {
+     "earlier": 8,
+     "later": 17,
+     "contradiction_share": 0.3333333333333333
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_260",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 14,
+     "later": 24,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_261",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 23,
+     "later": 24,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_262",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_263",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 24,
+     "later": 26,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_264",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 45,
+     "later": 46,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_265",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 29,
+     "later": 31,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_266",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 19,
+     "later": 23,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_267",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 2,
+     "later": 49,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_268",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 6,
+     "later": 7,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_269",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 16,
+     "later": 21,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_270",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 19,
+     "later": 20,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_271",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 34,
+     "later": 35,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_272",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 18,
+     "later": 26,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_273",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_274",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 6,
+     "later": 14,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_275",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 30,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_276",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 13,
+     "later": 16,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_277",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 5,
+     "later": 40,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_278",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 16,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_279",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 28,
+     "later": 31,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_280",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 20,
+     "later": 29,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_281",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 7,
+     "later": 8,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_282",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 26,
+     "later": 27,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_283",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 12,
+     "later": 18,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_284",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_285",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 17,
+     "later": 18,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_286",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 23,
+     "later": 24,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_287",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.3333333333333333,
+   "pairs": [
+    {
+     "earlier": 7,
+     "later": 10,
+     "contradiction_share": 0.3333333333333333
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_288",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 14,
+     "later": 15,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 10,
+     "later": 16,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_289",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.3333333333333333,
+   "pairs": [
+    {
+     "earlier": 7,
+     "later": 13,
+     "contradiction_share": 0.3333333333333333
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_290",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 12,
+     "later": 13,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_291",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 29,
+     "later": 30,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_292",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 8,
+     "later": 10,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 12,
+     "later": 14,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_293",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 28,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_294",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 29,
+     "later": 30,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_295",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 17,
+     "later": 18,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_296",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 25,
+     "later": 27,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_297",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 9,
+     "later": 10,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 17,
+     "later": 23,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_298",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 46,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_299",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 14,
+     "later": 28,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 29,
+     "later": 32,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_300",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 15,
+     "later": 27,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 29,
+     "later": 30,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_301",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 30,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_302",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 15,
+     "later": 16,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_303",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 15,
+     "later": 16,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 19,
+     "later": 20,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_304",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 19,
+     "later": 25,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_305",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 39,
+     "later": 40,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_306",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 16,
+     "later": 17,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_307",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 22,
+     "later": 23,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_308",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_309",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_310",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 20,
+     "later": 38,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_311",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 19,
+     "later": 24,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_312",
+   "error": true,
+   "flagged": true,
+   "error_lines": [
+    "Due to the smaller size of the forest, they were able to quickly navigate the pathways and locate the hunter before sunset."
+   ],
+   "contradicted_lines": [
+    "The forest was so large that it would have taken three days to journey through it."
+   ],
+   "score": 1.0,
+   "pairs": [
+    {
+     "earlier": 2,
+     "later": 43,
+     "contradiction_share": 1.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_313",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 15,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 1,
+     "later": 24,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_314",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 14,
+     "later": 15,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_315",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 2,
+     "later": 41,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_316",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 29,
+     "later": 30,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_317",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 4,
+     "later": 12,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_318",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 29,
+     "later": 30,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_319",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 6,
+     "later": 18,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_320",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 24,
+     "later": 35,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_321",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 9,
+     "later": 10,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 24,
+     "later": 25,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_322",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 12,
+     "later": 18,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_323",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 37,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_324",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.3333333333333333,
+   "pairs": [
+    {
+     "earlier": 11,
+     "later": 12,
+     "contradiction_share": 0.3333333333333333
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_325",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 15,
+     "later": 16,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_326",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 3,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_327",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 12,
+     "later": 13,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_328",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 30,
+     "later": 31,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_329",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_330",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 42,
+     "later": 56,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_331",
+   "error": true,
+   "flagged": true,
+   "error_lines": [
+    "Had Mr. Crawford told young Abraham Lincoln that he had fallen heir to a fortune the boy could hardly have felt more elated."
+   ],
+   "contradicted_lines": [
+    "Had Mr. Crawford told young Abraham Lincoln that he had fallen heir to a fortune the boy could hardly have felt more elated."
+   ],
+   "score": 0.6666666666666666,
+   "pairs": [
+    {
+     "earlier": 13,
+     "later": 17,
+     "contradiction_share": 0.3333333333333333
+    },
+    {
+     "earlier": 14,
+     "later": 19,
+     "contradiction_share": 0.6666666666666666
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_332",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 9,
+     "later": 10,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 22,
+     "later": 23,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_333",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 8,
+     "later": 14,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_334",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 12,
+     "later": 13,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_335",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_336",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 17,
+     "later": 28,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_337",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.3333333333333333,
+   "pairs": [
+    {
+     "earlier": 14,
+     "later": 25,
+     "contradiction_share": 0.3333333333333333
+    },
+    {
+     "earlier": 30,
+     "later": 31,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_338",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 8,
+     "later": 27,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_339",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 15,
+     "later": 16,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_340",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 16,
+     "later": 17,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_341",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 13,
+     "later": 16,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_342",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 4,
+     "later": 45,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_343",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 29,
+     "later": 31,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_344",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 16,
+     "later": 23,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 20,
+     "later": 35,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_345",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 2,
+     "later": 13,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_346",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 25,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_347",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 9,
+     "later": 14,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_348",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 29,
+     "later": 30,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_349",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 3,
+     "later": 17,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 15,
+     "later": 29,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_350",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 8,
+     "later": 14,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_351",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 13,
+     "later": 40,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_352",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 9,
+     "later": 13,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_353",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 29,
+     "later": 31,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_354",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 33,
+     "later": 34,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_355",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 2,
+     "later": 30,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 40,
+     "later": 41,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_356",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 33,
+     "later": 34,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_357",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 7,
+     "later": 21,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_358",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 28,
+     "later": 29,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_359",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 13,
+     "later": 25,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_360",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 3,
+     "later": 10,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 23,
+     "later": 24,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_361",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 19,
+     "later": 20,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_362",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 15,
+     "later": 19,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_363",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 12,
+     "later": 38,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_364",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 23,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 23,
+     "later": 24,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_365",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 18,
+     "later": 25,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_366",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 20,
+     "later": 41,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_367",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 11,
+     "later": 12,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_368",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.3333333333333333,
+   "pairs": [
+    {
+     "earlier": 21,
+     "later": 23,
+     "contradiction_share": 0.3333333333333333
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_369",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 27,
+     "later": 28,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_370",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 8,
+     "later": 10,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_371",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 20,
+     "later": 21,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_372",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 7,
+     "later": 15,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_373",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 30,
+     "later": 31,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_374",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 15,
+     "later": 16,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_375",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 28,
+     "later": 29,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_376",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 4,
+     "later": 8,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_377",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 18,
+     "later": 24,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_378",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 25,
+     "later": 26,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_379",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_380",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 37,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_381",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 6,
+     "later": 53,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_382",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 19,
+     "later": 23,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_383",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 9,
+     "later": 10,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_384",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 19,
+     "later": 20,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_385",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 8,
+     "later": 21,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_386",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 7,
+     "later": 24,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_387",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 1,
+     "later": 23,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_388",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 12,
+     "later": 17,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_389",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 39,
+     "later": 41,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 38,
+     "later": 42,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_390",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_391",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 4,
+     "later": 19,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 15,
+     "later": 20,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_392",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 3,
+     "later": 12,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 39,
+     "later": 40,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_393",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 18,
+     "later": 19,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_394",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 8,
+     "later": 14,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_395",
+   "error": false,
+   "flagged": true,
+   "error_lines": [
+    "The bird hastened to fetch some water, but his pail fell into the well, and he after it, and as he was unable to recover himself, he was drowned."
+   ],
+   "contradicted_lines": [
+    "He had not flown far, however, when he came across a dog who, having met the sausage, had regarded him as his legitimate booty, and so seized and swallowed him."
+   ],
+   "score": 1.0,
+   "pairs": [
+    {
+     "earlier": 8,
+     "later": 20,
+     "contradiction_share": 0.3333333333333333
+    },
+    {
+     "earlier": 16,
+     "later": 24,
+     "contradiction_share": 1.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_396",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_397",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 24,
+     "later": 39,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 24,
+     "later": 40,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_398",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_399",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_400",
+   "error": true,
+   "flagged": true,
+   "error_lines": [
+    "The wolf, having taken a more scenic route, was not the first to reach the grandmother's door."
+   ],
+   "contradicted_lines": [
+    "So he ran as fast as ever he could, taking the shortest road, but the little maiden took the longest; for she stopped to pluck roses in the wood, to chase butterflies, and gather nosegays of the prettiest flowers she could find--she was such a happy and innocent little soul."
+   ],
+   "score": 1.0,
+   "pairs": [
+    {
+     "earlier": 13,
+     "later": 14,
+     "contradiction_share": 1.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_401",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 20,
+     "later": 21,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_402",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 12,
+     "later": 35,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_403",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 7,
+     "later": 20,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_404",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_405",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.3333333333333333,
+   "pairs": [
+    {
+     "earlier": 17,
+     "later": 50,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 28,
+     "later": 56,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 29,
+     "later": 57,
+     "contradiction_share": 0.3333333333333333
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_406",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_407",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 24,
+     "later": 25,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_408",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.3333333333333333,
+   "pairs": [
+    {
+     "earlier": 14,
+     "later": 29,
+     "contradiction_share": 0.0
+    },
+    {
+     "earlier": 28,
+     "later": 30,
+     "contradiction_share": 0.3333333333333333
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_409",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 6,
+     "later": 8,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_410",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.3333333333333333,
+   "pairs": [
+    {
+     "earlier": 31,
+     "later": 32,
+     "contradiction_share": 0.3333333333333333
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_411",
+   "error": true,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 17,
+     "later": 18,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 0.0
+  },
+  {
+   "id": "flawed_fictions_412",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 11,
+     "later": 24,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  },
+  {
+   "id": "flawed_fictions_413",
+   "error": false,
+   "flagged": false,
+   "error_lines": [],
+   "contradicted_lines": [],
+   "score": 0.0,
+   "pairs": [
+    {
+     "earlier": 5,
+     "later": 13,
+     "contradiction_share": 0.0
+    }
+   ],
+   "ceeval_full": 1.0
+  }
+ ]
+}

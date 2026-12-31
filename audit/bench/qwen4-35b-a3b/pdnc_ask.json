@@ -1,0 +1,254 @@
+{
+  "protocol": {
+    "model": "qwen4-35b-a3b",
+    "tau": 1.01,
+    "k": 7,
+    "label_tau": 0.99,
+    "before": 2000,
+    "after": 600,
+    "mode": "full",
+    "metadata": "text",
+    "cast": "speaking"
+  },
+  "dev_novels": [
+    "APassageToIndia",
+    "HardTimes",
+    "MansfieldPark",
+    "OliverTwist",
+    "WhereAngelsFearToTread",
+    "WinnieThePooh"
+  ],
+  "test_novels": [
+    "AHandfulOfDust",
+    "ARoomWithAView",
+    "AlicesAdventuresInWonderland",
+    "AnneOfGreenGables",
+    "DaisyMiller",
+    "Emma",
+    "HowardsEnd",
+    "NightAndDay",
+    "NorthangerAbbey",
+    "Persuasion",
+    "PrideAndPrejudice",
+    "SenseAndSensibility",
+    "TheAgeOfInnocence",
+    "TheAwakening",
+    "TheGambler",
+    "TheInvisibleMan",
+    "TheManWhoWasThursday",
+    "TheMysteriousAffairAtStyles",
+    "ThePictureOfDorianGray",
+    "TheSignOfTheFour",
+    "TheSportOfTheGods",
+    "TheSunAlsoRises"
+  ],
+  "chosen": {
+    "gamma": 1.5,
+    "floor": 0.01,
+    "dev_graph": {
+      "novels": 6,
+      "quotes": 8961,
+      "macro": 0.7601560516053123,
+      "micro": 0.7630844771788863,
+      "by_kind_micro": {
+        "Explicit": 0.9377948113207547,
+        "Anaphoric": 0.6297743055555556,
+        "Implicit": 0.6760996616425715
+      },
+      "per_novel": {
+        "APassageToIndia": 0.6124,
+        "HardTimes": 0.861,
+        "MansfieldPark": 0.6807,
+        "OliverTwist": 0.851,
+        "WhereAngelsFearToTread": 0.8229,
+        "WinnieThePooh": 0.7328
+      }
+    },
+    "dev_asked": {
+      "novels": 6,
+      "quotes": 8961,
+      "macro": 0.907285709161275,
+      "micro": 0.9004575382211807,
+      "by_kind_micro": {
+        "Explicit": 0.9817216981132075,
+        "Anaphoric": 0.8446180555555556,
+        "Implicit": 0.8560442940633651
+      },
+      "per_novel": {
+        "APassageToIndia": 0.8092,
+        "HardTimes": 0.9569,
+        "MansfieldPark": 0.9076,
+        "OliverTwist": 0.9166,
+        "WhereAngelsFearToTread": 0.9406,
+        "WinnieThePooh": 0.9128
+      }
+    },
+    "grid": {
+      "0.25,0.01": 0.8677907568746902,
+      "0.25,0.03": 0.8537788009713948,
+      "0.25,0.1": 0.8361657571726613,
+      "0.5,0.01": 0.8923684752134341,
+      "0.5,0.03": 0.8825819484131738,
+      "0.5,0.1": 0.8686642473521112,
+      "0.75,0.01": 0.9010047028854474,
+      "0.75,0.03": 0.8951264878140104,
+      "0.75,0.1": 0.8827146742897533,
+      "1.0,0.01": 0.9060207246707814,
+      "1.0,0.03": 0.9003663882529578,
+      "1.0,0.1": 0.8915167702965766,
+      "1.5,0.01": 0.907285709161275,
+      "1.5,0.03": 0.9054936395849342,
+      "1.5,0.1": 0.899822391376505,
+      "2.0,0.01": 0.9031161115298617,
+      "2.0,0.03": 0.9068378679614967,
+      "2.0,0.1": 0.9040455410093404
+    }
+  },
+  "test": {
+    "graph": {
+      "novels": 22,
+      "quotes": 26714,
+      "macro": 0.7507084459541375,
+      "micro": 0.7453395223478326,
+      "by_kind_micro": {
+        "Explicit": 0.9357351509250244,
+        "Anaphoric": 0.6877133105802048,
+        "Implicit": 0.6689111638227867
+      },
+      "per_novel": {
+        "AHandfulOfDust": 0.6055,
+        "ARoomWithAView": 0.6665,
+        "AlicesAdventuresInWonderland": 0.9052,
+        "AnneOfGreenGables": 0.8998,
+        "DaisyMiller": 0.9071,
+        "Emma": 0.7122,
+        "HowardsEnd": 0.7811,
+        "NightAndDay": 0.8834,
+        "NorthangerAbbey": 0.7348,
+        "Persuasion": 0.6748,
+        "PrideAndPrejudice": 0.7017,
+        "SenseAndSensibility": 0.7225,
+        "TheAgeOfInnocence": 0.7369,
+        "TheAwakening": 0.7433,
+        "TheGambler": 0.622,
+        "TheInvisibleMan": 0.8238,
+        "TheManWhoWasThursday": 0.804,
+        "TheMysteriousAffairAtStyles": 0.6861,
+        "ThePictureOfDorianGray": 0.8856,
+        "TheSignOfTheFour": 0.6678,
+        "TheSportOfTheGods": 0.6333,
+        "TheSunAlsoRises": 0.7184
+      }
+    },
+    "graph_asked": {
+      "novels": 22,
+      "quotes": 26714,
+      "macro": 0.9401596546452727,
+      "micro": 0.9285767762222056,
+      "by_kind_micro": {
+        "Explicit": 0.9844206426484907,
+        "Anaphoric": 0.9416692522494571,
+        "Implicit": 0.891345933124187
+      },
+      "per_novel": {
+        "AHandfulOfDust": 0.8116,
+        "ARoomWithAView": 0.9161,
+        "AlicesAdventuresInWonderland": 0.9924,
+        "AnneOfGreenGables": 0.9929,
+        "DaisyMiller": 0.9796,
+        "Emma": 0.9383,
+        "HowardsEnd": 0.9045,
+        "NightAndDay": 0.9719,
+        "NorthangerAbbey": 0.9538,
+        "Persuasion": 0.9558,
+        "PrideAndPrejudice": 0.9523,
+        "SenseAndSensibility": 0.9473,
+        "TheAgeOfInnocence": 0.9522,
+        "TheAwakening": 0.9715,
+        "TheGambler": 0.878,
+        "TheInvisibleMan": 0.956,
+        "TheManWhoWasThursday": 0.9695,
+        "TheMysteriousAffairAtStyles": 0.9303,
+        "ThePictureOfDorianGray": 0.9555,
+        "TheSignOfTheFour": 0.9342,
+        "TheSportOfTheGods": 0.93,
+        "TheSunAlsoRises": 0.89
+      }
+    },
+    "model_alone": {
+      "asked_in_item_set": 26713,
+      "gold_among_options": 0.9807958671807734,
+      "model_choice_right": 0.8886684385879534
+    },
+    "graph_votes_e1_items": {
+      "novels": 22,
+      "quotes": 24758,
+      "macro": 0.8359591439026489,
+      "micro": 0.8284594878423136,
+      "by_kind_micro": {
+        "Explicit": 0.9623893805309734,
+        "Anaphoric": 0.7967329067025934,
+        "Implicit": 0.7685977890449671
+      },
+      "per_novel": {
+        "AHandfulOfDust": 0.7314,
+        "ARoomWithAView": 0.7472,
+        "AlicesAdventuresInWonderland": 0.9373,
+        "AnneOfGreenGables": 0.9619,
+        "DaisyMiller": 0.9442,
+        "Emma": 0.8564,
+        "HowardsEnd": 0.8301,
+        "NightAndDay": 0.9253,
+        "NorthangerAbbey": 0.8078,
+        "Persuasion": 0.8516,
+        "PrideAndPrejudice": 0.8836,
+        "SenseAndSensibility": 0.8504,
+        "TheAgeOfInnocence": 0.7942,
+        "TheAwakening": 0.9216,
+        "TheGambler": 0.634,
+        "TheInvisibleMan": 0.8805,
+        "TheManWhoWasThursday": 0.8674,
+        "TheMysteriousAffairAtStyles": 0.8028,
+        "ThePictureOfDorianGray": 0.8587,
+        "TheSignOfTheFour": 0.7599,
+        "TheSportOfTheGods": 0.7791,
+        "TheSunAlsoRises": 0.7659
+      }
+    },
+    "graph_votes_asked_e1_items": {
+      "novels": 22,
+      "quotes": 24758,
+      "macro": 0.9450950083616644,
+      "micro": 0.9338799579933759,
+      "by_kind_micro": {
+        "Explicit": 0.9876106194690265,
+        "Anaphoric": 0.9493095318288987,
+        "Implicit": 0.8959354999584407
+      },
+      "per_novel": {
+        "AHandfulOfDust": 0.8227,
+        "ARoomWithAView": 0.9147,
+        "AlicesAdventuresInWonderland": 0.9939,
+        "AnneOfGreenGables": 0.9956,
+        "DaisyMiller": 0.9888,
+        "Emma": 0.944,
+        "HowardsEnd": 0.904,
+        "NightAndDay": 0.9776,
+        "NorthangerAbbey": 0.9562,
+        "Persuasion": 0.9562,
+        "PrideAndPrejudice": 0.958,
+        "SenseAndSensibility": 0.952,
+        "TheAgeOfInnocence": 0.9646,
+        "TheAwakening": 0.9786,
+        "TheGambler": 0.8901,
+        "TheInvisibleMan": 0.9534,
+        "TheManWhoWasThursday": 0.9765,
+        "TheMysteriousAffairAtStyles": 0.9415,
+        "ThePictureOfDorianGray": 0.9551,
+        "TheSignOfTheFour": 0.9293,
+        "TheSportOfTheGods": 0.9435,
+        "TheSunAlsoRises": 0.8959
+      }
+    }
+  }
+}
